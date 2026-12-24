@@ -52,16 +52,16 @@ window.LESSON_DETAILS = {
             <rect x="474" y="12" width="430" height="132" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
             <text x="490" y="36" font-size="14" font-weight="800" fill="#047857">② 라우터 (Router · 게이트웨이) — 서로 다른 네트워크 연결 &amp; 길 안내</text>
             <!-- Router Illustration -->
-            <line x1="514" y1="68" x2="504" y2="42" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="604" y1="68" x2="614" y2="42" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M 498 44 Q 492 38 498 32" fill="none" stroke="#10B981" stroke-width="1.8"/>
-            <path d="M 620 44 Q 626 38 620 32" fill="none" stroke="#10B981" stroke-width="1.8"/>
-            <rect x="496" y="64" width="126" height="32" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
-            <circle cx="512" cy="80" r="3.5" fill="#10B981"/><circle cx="524" cy="80" r="3.5" fill="#38BDF8"/>
-            <rect x="544" y="73" width="18" height="13" rx="2" fill="#F59E0B"/>
-            <rect x="568" y="73" width="14" height="13" rx="2" fill="#3B82F6"/>
-            <rect x="588" y="73" width="14" height="13" rx="2" fill="#3B82F6"/>
-            <text x="559" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">WAN(외부) + LAN(내부) + 무선</text>
+            <line x1="514" y1="74" x2="506" y2="52" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="604" y1="74" x2="612" y2="52" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M 500 56 Q 494 51 500 46" fill="none" stroke="#10B981" stroke-width="1.8"/>
+            <path d="M 618 56 Q 624 51 618 46" fill="none" stroke="#10B981" stroke-width="1.8"/>
+            <rect x="496" y="70" width="126" height="30" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+            <circle cx="512" cy="85" r="3.5" fill="#10B981"/><circle cx="524" cy="85" r="3.5" fill="#38BDF8"/>
+            <rect x="544" y="78" width="18" height="13" rx="2" fill="#F59E0B"/>
+            <rect x="568" y="78" width="14" height="13" rx="2" fill="#3B82F6"/>
+            <rect x="588" y="78" width="14" height="13" rx="2" fill="#3B82F6"/>
+            <text x="559" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">WAN(외부) + LAN(내부) + 무선</text>
             <!-- Router explanation -->
             <text x="636" y="64" font-size="12" font-weight="700" fill="#0F172A">• 역할: 서로 다른 서브넷·인터넷(WAN) 연결</text>
             <text x="636" y="83" font-size="12" fill="#334155">• 기준: IP 주소 보고 최적 경로(라우팅) 선택</text>
