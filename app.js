@@ -573,7 +573,7 @@
             ${det.flow.map((f) => `<div class="flow-step"><strong>${esc(f.phase)}</strong>${esc(f.text)}</div>`).join('')}
           </div>
           ${det.visualHtml ? det.visualHtml : ''}
-          ${det.inlineLab && det.labId && window.PORTAL_LABS ? window.PORTAL_LABS.renderLabShell(det.labId) : ''}
+          ${det.inlineLabs && window.PORTAL_LABS ? det.inlineLabs.map((lid) => window.PORTAL_LABS.renderLabShell(lid)).join('') : (det.inlineLab && det.labId && window.PORTAL_LABS ? window.PORTAL_LABS.renderLabShell(det.labId) : '')}
           <div class="deep-note-grid">
             ${det.deepNotes.map((n) => `
               <div class="deep-note-card">
