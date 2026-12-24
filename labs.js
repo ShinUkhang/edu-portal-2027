@@ -10,6 +10,7 @@
 
   const LAB_META = {
     'info': [
+      { id: 'info-network', unit: 'Ⅰ-1', title: 'IPv4(32비트) & IPv6(128비트) 실시간 비트 계산기', desc: 'IPv4 4개 옥텟(0~255)을 8비트 2진수 자릿값(128·64·…·1)으로 직접 켜고 끄며 계산하고, IPv6 16진수 블록의 16비트·128비트 구조를 체험합니다.' },
       { id: 'info-iot', unit: 'Ⅰ-2', title: '스마트 교실 IoT 센서·액추에이터 시뮬레이터', desc: '인체감지(PIR)·조도·온도 센서 입력에 따라 LED·환기팬이 자동 제어되는 MicroPython 로직을 실시간으로 체험합니다.' },
       { id: 'info-crypto', unit: 'Ⅱ-1', title: '데이터 압축(RLE) & 시저 암호 체험기', desc: '런렝스(RLE) 무손실 압축률과 시저 치환 암호의 암호화·복호화 과정을 실시간으로 실험합니다.' },
       { id: 'info-sort', unit: 'Ⅲ-1', title: '정렬(버블/삽입) & 탐색(순차/이진) 시각화 스텝퍼', desc: '정렬과 탐색 알고리즘의 단계별 동작과 비교·교환 횟수를 막대 그래프로 비교 분석합니다.' }
@@ -27,6 +28,7 @@
   }
 
   function renderLabShell(labId) {
+    if (labId === 'info-network') return htmlInfoNetwork();
     if (labId === 'info-iot') return htmlInfoIot();
     if (labId === 'info-crypto') return htmlInfoCrypto();
     if (labId === 'info-sort') return htmlInfoSort();
@@ -41,7 +43,8 @@
     if (!root) return;
     root.querySelectorAll('[data-lab-mount]').forEach((box) => {
       const id = box.getAttribute('data-lab-mount');
-      if (id === 'info-iot') bindInfoIot(box);
+      if (id === 'info-network') bindInfoNetwork(box);
+      else if (id === 'info-iot') bindInfoIot(box);
       else if (id === 'info-crypto') bindInfoCrypto(box);
       else if (id === 'info-sort') bindInfoSort(box);
       else if (id === 'am-perceptron') bindAmPerceptron(box);
@@ -49,6 +52,131 @@
       else if (id === 'am-matrix') bindAmMatrix(box);
       else if (id === 'am-gd') bindAmGd(box);
     });
+  }
+
+  // ==================== 0. INFO: IPv4 (32-bit) & IPv6 (128-bit) Bit Calculator ====================
+  function htmlInfoNetwork() {
+    return `
+      <div class="lab-box" data-lab-mount="info-network">
+        <div class="lab-head">
+          <strong>🌐 IPv4 (32비트) &amp; IPv6 (128비트) 인터랙티브 비트 계산기 (Ⅰ-1)</strong>
+          <div class="pill-row">
+            <button class="btn sm" data-ip4-preset="192.168.1.130">교과서 예: 192.168.1.130</button>
+            <button class="btn sm" data-ip4-preset="110.165.22.169">DNS 예: 110.165.22.169</button>
+            <button class="btn sm" data-ip4-preset="255.255.255.0">서브넷: 255.255.255.0</button>
+          </div>
+        </div>
+        <div class="lab-grid-2">
+          <div class="lab-panel">
+            <h4 style="margin:0 0 8px;">1) IPv4 (8비트 × 4옥텟 = 32비트) 변환 &amp; 비트 토글</h4>
+            <div class="ip4-inputs">
+              <input type="number" min="0" max="255" value="192" data-ip4-oct="0" aria-label="첫 번째 옥텟" /><span>.</span>
+              <input type="number" min="0" max="255" value="168" data-ip4-oct="1" aria-label="두 번째 옥텟" /><span>.</span>
+              <input type="number" min="0" max="255" value="1" data-ip4-oct="2" aria-label="세 번째 옥텟" /><span>.</span>
+              <input type="number" min="0" max="255" value="130" data-ip4-oct="3" aria-label="네 번째 옥텟" />
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin:8px 0 6px;">아래 첫 번째~네 번째 옥텟의 <strong>비트 버튼(0/1)을 직접 클릭</strong>하면 10진수 합산 과정을 확인할 수 있습니다.</div>
+            <div data-ip4-oct-tabs class="pill-row" style="margin-bottom:8px;"></div>
+            <div class="bit-row" data-ip4-bits></div>
+            <div class="lab-result" data-ip4-out></div>
+          </div>
+
+          <div class="lab-panel">
+            <h4 style="margin:0 0 8px;">2) IPv6 (16진수 4자리 × 8블록 = 128비트) 계산</h4>
+            <div class="pill-row" style="margin-bottom:8px;">
+              <button class="btn sm" data-ip6-preset="2001">2001</button>
+              <button class="btn sm" data-ip6-preset="0db8">0db8</button>
+              <button class="btn sm" data-ip6-preset="8a2e">8a2e</button>
+              <button class="btn sm" data-ip6-preset="ffff">ffff</button>
+            </div>
+            <label style="font-size:12.5px;font-weight:700;">IPv6 1개 블록 (16진수 4자리 입력: 0~9, a~f)</label>
+            <input type="text" class="lab-input" maxlength="4" value="0db8" data-ip6-in style="font-family:var(--font-mono);font-weight:700;letter-spacing:0.12em;margin-top:4px;" />
+            <div class="lab-result" data-ip6-out></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindInfoNetwork(box) {
+    const octInputs = Array.from(box.querySelectorAll('[data-ip4-oct]'));
+    const tabsEl = box.querySelector('[data-ip4-oct-tabs]');
+    const bitsEl = box.querySelector('[data-ip4-bits]');
+    const ip4Out = box.querySelector('[data-ip4-out]');
+    const ip6In = box.querySelector('[data-ip6-in]');
+    const ip6Out = box.querySelector('[data-ip6-out]');
+    const WEIGHTS = [128, 64, 32, 16, 8, 4, 2, 1];
+    let activeOct = 0;
+
+    function getOcts() {
+      return octInputs.map((el) => Math.max(0, Math.min(255, parseInt(el.value, 10) || 0)));
+    }
+
+    function renderIp4() {
+      const octs = getOcts();
+      const val = octs[activeOct];
+      const binStr = val.toString(2).padStart(8, '0');
+
+      tabsEl.innerHTML = octs.map((v, idx) =>
+        `<button type="button" class="btn sm ${idx === activeOct ? 'primary' : ''}" data-sel-oct="${idx}">${idx + 1}옥텟 (${v})</button>`
+      ).join('');
+      tabsEl.querySelectorAll('[data-sel-oct]').forEach((b) => {
+        b.addEventListener('click', () => { activeOct = Number(b.getAttribute('data-sel-oct')); renderIp4(); });
+      });
+
+      bitsEl.innerHTML = WEIGHTS.map((w, bi) => {
+        const on = binStr[bi] === '1';
+        return `<button type="button" class="bit-btn ${on ? 'on' : ''}" data-flip-bit="${bi}"><small>${w}</small><strong>${on ? 1 : 0}</strong></button>`;
+      }).join('');
+      bitsEl.querySelectorAll('[data-flip-bit]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const bi = Number(b.getAttribute('data-flip-bit'));
+          const next = octs[activeOct] ^ WEIGHTS[bi];
+          octInputs[activeOct].value = next;
+          renderIp4();
+        });
+      });
+
+      const activeTerms = WEIGHTS.filter((w, bi) => binStr[bi] === '1');
+      const sumExpr = activeTerms.length ? activeTerms.join(' + ') + ' = ' + val : '0';
+      const full32 = octs.map((v) => v.toString(2).padStart(8, '0')).join('.');
+      ip4Out.innerHTML =
+        `<div><strong>${activeOct + 1}번째 옥텟 계산:</strong> ${sumExpr} → <code class="mono-hl">${binStr}</code> (8비트)</div>` +
+        `<div style="margin-top:6px;"><strong>전체 32비트 표현:</strong><br/><code style="font-family:var(--font-mono);font-size:12px;word-break:break-all;">${full32}</code></div>` +
+        `<div style="margin-top:4px;font-size:12px;color:var(--muted);">총 경우의 수 = 2⁸ × 2⁸ × 2⁸ × 2⁸ = <strong>2³² = 4,294,967,296개</strong> (약 43억 개)</div>`;
+    }
+
+    function renderIp6() {
+      const clean = (ip6In.value || '').toLowerCase().replace(/[^0-9a-f]/g, '').padStart(4, '0').slice(0, 4);
+      const digits = clean.split('');
+      const rows = digits.map((ch) => {
+        const d = parseInt(ch, 16);
+        const b4 = d.toString(2).padStart(4, '0');
+        return `<div class="hex-chip"><span class="hex-d">${ch.toUpperCase()}</span><small>10진 ${d}</small><code class="mono-hl">${b4}</code></div>`;
+      }).join('');
+      const b16 = digits.map((ch) => parseInt(ch, 16).toString(2).padStart(4, '0')).join(' ');
+      ip6Out.innerHTML =
+        `<div style="font-size:12.5px;margin-bottom:6px;"><strong>16진수 1자리 = 4비트 → 4자리(1블록) = 16비트</strong></div>` +
+        `<div class="hex-grid">${rows}</div>` +
+        `<div style="margin-top:8px;"><strong>16비트 이진수:</strong> <code style="font-family:var(--font-mono);font-size:12px;">${b16}</code></div>` +
+        `<div style="margin-top:6px;font-size:12px;color:var(--muted);">IPv6 전체 8블록 예시: <code>2001:${esc(clean)}:85a3:0000:0000:8a2e:0370:7334</code><br/>전체 비트 = 16비트 × 8블록 = <strong>128비트 (2¹²⁸ ≈ 3.4×10³⁸개)</strong></div>`;
+    }
+
+    octInputs.forEach((el, idx) => el.addEventListener('input', () => { activeOct = idx; renderIp4(); }));
+    box.querySelectorAll('[data-ip4-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.getAttribute('data-ip4-preset').split('.').forEach((v, i) => { octInputs[i].value = v; });
+        activeOct = 0;
+        renderIp4();
+      });
+    });
+    ip6In.addEventListener('input', renderIp6);
+    box.querySelectorAll('[data-ip6-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => { ip6In.value = btn.getAttribute('data-ip6-preset'); renderIp6(); });
+    });
+
+    renderIp4();
+    renderIp6();
   }
 
   // ==================== 1. INFO: IoT Simulator ====================
