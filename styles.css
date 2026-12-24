@@ -1096,6 +1096,69 @@ table.data-table select {
 .hex-chip .hex-d { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: #059669; }
 .hex-chip small { font-size: 11px; color: var(--muted); }
 
+/* School PC Windows Network Screen & 6-step Google Flow */
+.win-net-card {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.win-net-head {
+  background: #F1F5F9;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1E293B;
+  border-bottom: 1px solid #E2E8F0;
+}
+.win-net-list {
+  display: flex;
+  flex-direction: column;
+}
+.win-net-row {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 8px;
+  padding: 7px 12px;
+  border: none;
+  border-bottom: 1px solid #F1F5F9;
+  background: #FFFFFF;
+  text-align: left;
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background .12s;
+}
+.win-net-row:last-child { border-bottom: none; }
+.win-net-row:hover { background: #F8FAFC; }
+.win-net-row.active { background: #EFF6FF; }
+.win-net-k { color: #334155; font-weight: 600; }
+.win-net-v { color: #0F172A; font-family: var(--font-mono); font-weight: 600; word-break: break-all; }
+.win-net-row.active .win-net-v { color: #1D4ED8; }
+
+.gf-steps-bar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.gf-step-pill {
+  padding: 7px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .15s;
+}
+.gf-step-pill.done { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
+.gf-step-pill.active { background: #2563EB; border-color: #1D4ED8; color: #fff; box-shadow: var(--shadow-sm); }
+@media (max-width: 900px) {
+  .gf-steps-bar { grid-template-columns: repeat(3, 1fr); }
+}
+
 /* ==================== Printable Student Worksheet Modal ==================== */
 .modal-backdrop {
   position: fixed;
