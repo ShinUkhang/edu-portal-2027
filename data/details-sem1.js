@@ -3,23 +3,188 @@
 window.LESSON_DETAILS = {
   // ==================== 2학년 1학기: 정보 ====================
   'info-1-1': {
+    labId: 'info-network',
+    inlineLab: true,
     flow: [
       { phase: '도입 (5분)', text: '교실 PC·스마트폰이 멀리 있는 친구와 사진을 주고받는 경로를 생각 열기 질문으로 탐색' },
-      { phase: '전개 (35분)', text: '유·무선 네트워크 특성 비교 → IP·라우터·프로토콜 핵심 구조 도식화 → 교실 공유 폴더/클라우드 협업 실습' },
-      { phase: '정리 (10분)', text: '네트워크 구성 요소 체크 퀴즈 및 맞춤 활동(p.22)으로 핵심 정리' }
+      { phase: '전개 (35분)', text: '스위치·라우터 역할 비교 및 서브넷 구성도(pp.14~15) → IPv4(32비트)/IPv6(128비트) 비트 계산 실습 → DNS·DHCP·ping/ipconfig 환경 확인(pp.16~17)' },
+      { phase: '정리 (10분)', text: '네트워크 구성 요소·IP 비트 계산 퀴즈 및 맞춤 활동(p.22)으로 핵심 정리' }
     ],
+    visualHtml: `
+      <div class="visual-card">
+        <div class="visual-card-head">
+          <strong>🖼️ 그림으로 이해하는 스위치(Switch) vs 라우터(Router) & 교실 네트워크 구성도 (교과서 pp. 13~15)</strong>
+          <span class="pill">내부 연결(LAN) vs 외부 길 안내(WAN)</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 920 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="스위치와 라우터 비교 및 학교 간 네트워크 패킷 전송 구성도">
+            <defs>
+              <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+              </marker>
+              <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+              </marker>
+            </defs>
+
+            <!-- Top Row: Hardware visual comparison -->
+            <!-- Switch Box -->
+            <rect x="16" y="12" width="430" height="132" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+            <text x="32" y="36" font-size="14" font-weight="800" fill="#1D4ED8">① 스위치 (Switch) — 같은 네트워크(교실·서브넷) 내부 연결</text>
+            <!-- Switch Illustration -->
+            <rect x="34" y="50" width="158" height="44" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+            <circle cx="48" cy="64" r="3" fill="#22C55E"/><circle cx="58" cy="64" r="3" fill="#22C55E"/><circle cx="68" cy="64" r="3" fill="#FACC15"/>
+            <rect x="44" y="74" width="14" height="12" rx="2" fill="#3B82F6"/>
+            <rect x="64" y="74" width="14" height="12" rx="2" fill="#3B82F6"/>
+            <rect x="84" y="74" width="14" height="12" rx="2" fill="#3B82F6"/>
+            <rect x="104" y="74" width="14" height="12" rx="2" fill="#3B82F6"/>
+            <rect x="124" y="74" width="14" height="12" rx="2" fill="#60A5FA"/>
+            <rect x="144" y="74" width="14" height="12" rx="2" fill="#60A5FA"/>
+            <rect x="164" y="74" width="14" height="12" rx="2" fill="#94A3B8"/>
+            <text x="113" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">다수의 LAN 포트 (RJ-45)</text>
+            <!-- Switch explanation -->
+            <text x="206" y="64" font-size="12" font-weight="700" fill="#0F172A">• 역할: 같은 교실(LAN) PC·프린터 연결</text>
+            <text x="206" y="83" font-size="12" fill="#334155">• 기준: 기기 고유 주소(MAC)로 전달</text>
+            <text x="206" y="102" font-size="12" fill="#334155">• 비유: 아파트 같은 동 안의 우편함 분배</text>
+            <text x="206" y="121" font-size="11.5" font-weight="700" fill="#1D4ED8">→ 서로 다른 외부 네트워크로는 못 나감</text>
+
+            <!-- Router Box -->
+            <rect x="474" y="12" width="430" height="132" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+            <text x="490" y="36" font-size="14" font-weight="800" fill="#047857">② 라우터 (Router · 게이트웨이) — 서로 다른 네트워크 연결 &amp; 길 안내</text>
+            <!-- Router Illustration -->
+            <line x1="514" y1="68" x2="504" y2="42" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="604" y1="68" x2="614" y2="42" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M 498 44 Q 492 38 498 32" fill="none" stroke="#10B981" stroke-width="1.8"/>
+            <path d="M 620 44 Q 626 38 620 32" fill="none" stroke="#10B981" stroke-width="1.8"/>
+            <rect x="496" y="64" width="126" height="32" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+            <circle cx="512" cy="80" r="3.5" fill="#10B981"/><circle cx="524" cy="80" r="3.5" fill="#38BDF8"/>
+            <rect x="544" y="73" width="18" height="13" rx="2" fill="#F59E0B"/>
+            <rect x="568" y="73" width="14" height="13" rx="2" fill="#3B82F6"/>
+            <rect x="588" y="73" width="14" height="13" rx="2" fill="#3B82F6"/>
+            <text x="559" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">WAN(외부) + LAN(내부) + 무선</text>
+            <!-- Router explanation -->
+            <text x="636" y="64" font-size="12" font-weight="700" fill="#0F172A">• 역할: 서로 다른 서브넷·인터넷(WAN) 연결</text>
+            <text x="636" y="83" font-size="12" fill="#334155">• 기준: IP 주소 보고 최적 경로(라우팅) 선택</text>
+            <text x="636" y="102" font-size="12" fill="#334155">• 비유: 고속도로 분기점 · 내비게이션</text>
+            <text x="636" y="121" font-size="11.5" font-weight="700" fill="#047857">→ 가정용 Wi-Fi 공유기 = 라우터+스위치+AP</text>
+
+            <!-- Bottom Row: Classroom Subnet -> Router -> WAN -> Other School Subnet -->
+            <rect x="16" y="160" width="888" height="178" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="32" y="184" font-size="13.5" font-weight="800" fill="#0F172A">③ A학교 1반(서브넷)에서 B학교 1반(서브넷)으로 데이터가 이동하는 전체 흐름</text>
+
+            <!-- School A LAN -->
+            <rect x="30" y="198" width="235" height="124" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text x="42" y="216" font-size="11.5" font-weight="700" fill="#1D4ED8">A학교 1반 서브넷 (LAN · 192.168.1.x)</text>
+            <rect x="42" y="228" width="76" height="44" rx="6" fill="#EFF6FF" stroke="#3B82F6"/>
+            <text x="80" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">💻 학생 PC</text>
+            <text x="80" y="264" text-anchor="middle" font-size="10" fill="#475569">192.168.1.130</text>
+            <rect x="42" y="280" width="76" height="30" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+            <text x="80" y="299" text-anchor="middle" font-size="10.5" fill="#334155">💻 친구 PC</text>
+            <rect x="158" y="244" width="94" height="44" rx="7" fill="#1D4ED8"/>
+            <text x="205" y="264" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">스위치</text>
+            <text x="205" y="280" text-anchor="middle" font-size="10" fill="#DBEAFE">교실 내부 분배</text>
+            <line x1="118" y1="250" x2="156" y2="262" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+            <line x1="118" y1="295" x2="156" y2="274" stroke="#94A3B8" stroke-width="1.5"/>
+
+            <!-- Router A -->
+            <rect x="292" y="240" width="96" height="52" rx="8" fill="#059669"/>
+            <text x="340" y="262" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">라우터 A</text>
+            <text x="340" y="279" text-anchor="middle" font-size="10" fill="#D1FAE5">게이트웨이 .1.1</text>
+            <line x1="252" y1="266" x2="288" y2="266" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+
+            <!-- WAN Cloud -->
+            <ellipse cx="460" cy="266" rx="52" ry="34" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+            <text x="460" y="262" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400E">인터넷</text>
+            <text x="460" y="278" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">(WAN · 패킷)</text>
+            <line x1="388" y1="266" x2="405" y2="266" stroke="#059669" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+
+            <!-- Router B -->
+            <rect x="532" y="240" width="96" height="52" rx="8" fill="#059669"/>
+            <text x="580" y="262" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">라우터 B</text>
+            <text x="580" y="279" text-anchor="middle" font-size="10" fill="#D1FAE5">경로 수신</text>
+            <line x1="512" y1="266" x2="528" y2="266" stroke="#059669" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+
+            <!-- School B LAN -->
+            <rect x="655" y="198" width="235" height="124" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text x="667" y="216" font-size="11.5" font-weight="700" fill="#1D4ED8">B학교 1반 서브넷 (LAN · 172.16.2.x)</text>
+            <rect x="668" y="244" width="94" height="44" rx="7" fill="#1D4ED8"/>
+            <text x="715" y="264" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">스위치</text>
+            <text x="715" y="280" text-anchor="middle" font-size="10" fill="#DBEAFE">교실 내부 전달</text>
+            <rect x="794" y="242" width="84" height="48" rx="6" fill="#EFF6FF" stroke="#3B82F6"/>
+            <text x="836" y="263" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">💻 수신 PC</text>
+            <text x="836" y="279" text-anchor="middle" font-size="10" fill="#475569">172.16.2.45</text>
+            <line x1="628" y1="266" x2="664" y2="266" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+            <line x1="762" y1="266" x2="790" y2="266" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="visual-card">
+        <div class="visual-card-head">
+          <strong>🔢 IPv4 (32비트) vs IPv6 (128비트) 주소 예시 및 비트(Bit) 계산 완벽 정리</strong>
+          <span class="pill mono">2³² ≈ 43억 개 vs 2¹²⁸ ≈ 3.4×10³⁸ 개</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:95px;">구분</th>
+                <th style="width:120px;">전체 비트 수</th>
+                <th>표기 구조 &amp; 실제 예시</th>
+                <th>비트(Bit) 계산 풀이</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:#2563EB;">IPv4</strong></td>
+                <td><span class="pill mono">32비트</span><br/><small>(8비트 × 4칸)</small></td>
+                <td>
+                  10진수 <code>0~255</code> 4개 영역을 마침표(<code>.</code>)로 구분<br/>
+                  • 예시 1 (교과서 p.16): <code class="mono-hl">192.168.1.130</code><br/>
+                  • 예시 2 (DNS 변환): <code class="mono-hl">110.165.22.169</code>
+                </td>
+                <td>
+                  • 1칸(옥텟) = 8비트 → 2⁸ = <strong>256가지</strong> (0 ~ 255)<br/>
+                  • <code>192</code> = 128+64 = <code>11000000</code>₂<br/>
+                  • <code>168</code> = 128+32+8 = <code>10101000</code>₂<br/>
+                  • <code>1</code> = 1 = <code>00000001</code>₂, <code>130</code> = 128+2 = <code>10000010</code>₂<br/>
+                  • 전체 주소 수: <strong>2³² = 4,294,967,296개</strong> (약 43억 개 → 고갈!)
+                </td>
+              </tr>
+              <tr>
+                <td><strong style="color:#059669;">IPv6</strong></td>
+                <td><span class="pill mono">128비트</span><br/><small>(16비트 × 8블록)</small></td>
+                <td>
+                  16진수(<code>0~9, a~f</code>) 4자리씩 8블록을 콜론(<code>:</code>)으로 구분<br/>
+                  • 전체 표기: <code class="mono-hl">2001:0db8:85a3:0000:0000:8a2e:0370:7334</code><br/>
+                  • 축약 표기: <code>2001:db8:85a3::8a2e:370:7334</code> (연속 0 생략)
+                </td>
+                <td>
+                  • 16진수 1자리 = 2⁴(16가지) = <strong>4비트</strong> (예: <code>d</code>=13=<code>1101</code>₂)<br/>
+                  • 1블록(4자리) = 4비트 × 4 = <strong>16비트</strong><br/>
+                  &nbsp;&nbsp;예) <code>2001</code>₁₆ = <code>0010 0000 0000 0001</code>₂<br/>
+                  • 8블록 전체 = 16비트 × 8 = <strong>128비트</strong><br/>
+                  • 전체 주소 수: <strong>2¹²⁸ ≈ 3.4 × 10³⁸개</strong> (거의 무한대!)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `,
     deepNotes: [
       { title: '유선 vs 무선 네트워크 비교', items: ['유선(LAN·광케이블): 전기·빛 신호 전송, 속도와 보안·안정성이 높으나 이동성 제한', '무선(Wi-Fi·5G·블루투스): 전파 신호 전송, 이동성과 확장성이 뛰어나나 간섭·보안 관리 필수'] },
-      { title: '컴퓨팅 시스템 간 통신 핵심 요소', items: ['IP 주소: 네트워크에 연결된 기기를 구분하는 고유 주소', '라우터(공유기): 패킷이 목적지까지 가는 최적 경로를 중계하는 장치', '프로토콜(TCP/IP, HTTP): 기기끼리 데이터를 주고받기 위해 정한 통신 약속'] }
+      { title: '네트워크 환경 설정 핵심 5용어 (교과서 p.16 표 Ⅰ-1)', items: ['IP 주소 (예: 192.168.1.130): 네트워크에서 기기를 구분하는 고유 주소', '서브넷 마스크 (예: 255.255.255.0): IP 주소 중 네트워크 영역과 호스트 영역을 구분하는 기준', '게이트웨이 (예: 192.168.1.1): 외부 네트워크로 나가는 출입구 주소(보통 라우터 주소)', 'DNS 서버: 도메인 이름(ebs.co.kr)을 IP 주소(110.165.22.169)로 자동 변환', 'DHCP: 네트워크 접속 시 IP 주소와 DNS 서버 주소를 자동으로 할당해 주는 프로토콜'] }
     ],
     codeExample: {
-      title: '파이썬으로 내 컴퓨터 네트워크 이름·IP 확인하기 (실습 참고)',
+      title: '명령 프롬프트(cmd) & 파이썬 — 내 PC IP·게이트웨이·연결 상태 확인 (교과서 p.17)',
       lang: 'python',
-      code: `import socket\n\nhost = socket.gethostname()\nip_addr = socket.gethostbyname(host)\nprint("호스트 이름:", host)\nprint("로컬 IP 주소:", ip_addr)`
+      code: `# [윈도 명령 프롬프트(cmd) 실습]\n# 1) 내 PC의 IPv4 주소·서브넷 마스크·기본 게이트웨이 확인:\n#    ipconfig\n# 2) 외부 서버(DNS/통신) 연결 테스트:\n#    ping ebs.co.kr\n\n# [파이썬으로 도메인 → IPv4 주소 변환(DNS 조회) 확인]\nimport socket\n\ndomain = "www.ebs.co.kr"\nprint(domain, "→ IP 주소:", socket.gethostbyname(domain))`
     },
     quiz: [
-      { q: '네트워크에 연결된 기기들이 데이터를 올바르게 주고받기 위해 정한 통신 규칙(약속)을 무엇이라 하는가?', options: ['라우터', '프로토콜', '액추에이터', '컴파일러'], ans: 1, exp: '프로토콜(Protocol)은 서로 다른 컴퓨팅 시스템 간 원활한 데이터 교환을 위한 표준 통신 규약입니다.' },
-      { q: '무선 네트워크의 특징으로 가장 적절한 것은?', options: ['항상 케이블 연결이 필요하다', '이동성이 높고 다양한 기기 연결에 유리하다', '보안 설정이 전혀 필요 없다', '전파 간섭이 전혀 발생하지 않는다'], ans: 1, exp: '무선 네트워크는 이동성과 접근성이 뛰어나지만 전파 간섭과 보안(암호화) 설정에 유의해야 합니다.' }
+      { q: '같은 교실(LAN) 내부의 여러 컴퓨터를 연결해 데이터를 분배하는 장치와, 서로 다른 네트워크를 연결해 최적 경로를 안내하는 장치를 순서대로 짝지은 것은?', options: ['라우터 - 스위치', '스위치 - 라우터', 'DNS - DHCP', '허브 - 프로토콜'], ans: 1, exp: '스위치는 같은 네트워크(교실·서브넷) 내부 기기들을 연결하고, 라우터(게이트웨이)는 서로 다른 네트워크를 연결하며 패킷의 최적 경로를 안내합니다.' },
+      { q: 'IPv4 주소의 각 영역(1옥텟)은 8비트로 구성된다. 10진수 192를 8비트 2진수로 바르게 표현한 것은?', options: ['10101000', '11000000', '11100000', '10000010'], ans: 1, exp: '8비트 자릿값(128, 64, 32, 16, 8, 4, 2, 1)에서 192 = 128 + 64이므로 상위 2비트만 1인 11000000₂가 됩니다.' },
+      { q: 'IPv6 주소는 16진수 4자리로 이루어진 8개 블록으로 구성된다. IPv6의 전체 주소 길이(비트)는?', options: ['32비트', '64비트', '128비트', '256비트'], ans: 2, exp: '16진수 1자리는 4비트이므로 1블록은 4×4 = 16비트이며, 8블록 전체는 16×8 = 128비트(2¹²⁸개 주소)입니다.' }
     ]
   },
   'info-1-2': {
