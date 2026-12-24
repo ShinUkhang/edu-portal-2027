@@ -28,7 +28,7 @@
       currentTab: 'lessons', // 'lessons' | 'labs' | 'plan' | 'assessment' | 'study'
       unitFilter: 'all',
       winterFilter: 'all',
-      expandedLessons: {},
+      expandedLessons: { 'info-1-1': true },
       lessonStatus: {},
       lessonChecks: {},
       lessonMemos: {},
@@ -572,6 +572,8 @@
           <div class="flow-strip">
             ${det.flow.map((f) => `<div class="flow-step"><strong>${esc(f.phase)}</strong>${esc(f.text)}</div>`).join('')}
           </div>
+          ${det.visualHtml ? det.visualHtml : ''}
+          ${det.inlineLab && det.labId && window.PORTAL_LABS ? window.PORTAL_LABS.renderLabShell(det.labId) : ''}
           <div class="deep-note-grid">
             ${det.deepNotes.map((n) => `
               <div class="deep-note-card">
