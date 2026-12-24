@@ -1010,6 +1010,92 @@ table.data-table select {
   place-items: center;
 }
 
+/* Visual Diagrams & IP Bit Calculator */
+.visual-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+.visual-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: #FFFFFF;
+  border-radius: var(--radius-sm);
+}
+.svg-wrap svg {
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+  display: block;
+}
+.ip4-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ip4-inputs input {
+  width: 70px;
+  padding: 7px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  background: #fff;
+}
+.ip4-inputs span { font-weight: 800; font-size: 18px; color: var(--muted); }
+.bit-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+.bit-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  transition: all .15s;
+}
+.bit-btn small { font-size: 10px; color: var(--muted); }
+.bit-btn strong { font-size: 15px; color: var(--ink); }
+.bit-btn.on { background: #2563EB; border-color: #1D4ED8; }
+.bit-btn.on small { color: #DBEAFE; }
+.bit-btn.on strong { color: #FFFFFF; }
+.hex-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.hex-chip {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.hex-chip .hex-d { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: #059669; }
+.hex-chip small { font-size: 11px; color: var(--muted); }
+
 /* ==================== Printable Student Worksheet Modal ==================== */
 .modal-backdrop {
   position: fixed;
