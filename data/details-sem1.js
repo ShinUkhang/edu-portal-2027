@@ -4,7 +4,7 @@ window.LESSON_DETAILS = {
   // ==================== 2학년 1학기: 정보 ====================
   'info-1-1': {
     labId: 'info-network',
-    inlineLab: true,
+    inlineLabs: ['info-google-flow', 'info-network'],
     flow: [
       { phase: '도입 (5분)', text: '교실 PC·스마트폰이 멀리 있는 친구와 사진을 주고받는 경로를 생각 열기 질문으로 탐색' },
       { phase: '전개 (35분)', text: '스위치·라우터 역할 비교 및 서브넷 구성도(pp.14~15) → IPv4(32비트)/IPv6(128비트) 비트 계산 실습 → DNS·DHCP·ping/ipconfig 환경 확인(pp.16~17)' },
