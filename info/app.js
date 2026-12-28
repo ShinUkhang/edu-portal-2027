@@ -127,7 +127,7 @@ def _run(code):
   }
   // ---------- 고정 영역 ----------
   const cell = (id, text) => id ? `<button class="linkish" data-go="${id}">${esc(text)}</button>` : esc(text);
-  $('#weeks').innerHTML = `<tr><th>주</th><th>진도 (2시간)</th><th>파이썬 (1시간)</th></tr>` + D.progressWeeks.map(([c, t, p, id], i) => { const [pt, pp, pid] = D.pythonHours[i]; return `<tr><td>${i + 1}주</td><td><b>${c}</b> ${cell(id, t)} <small>${p}</small></td><td>${cell(pid, pt)} <small>${pp}</small></td></tr>`; }).join('');
+  $('#weeks').innerHTML = `<tr><th>주</th><th>진도 (2시간)</th><th>파이썬 (1시간)</th></tr>` + D.progressWeeks.map(([c, t, p, id], i) => { const [pt, pp, pid] = D.pythonHours[i]; return `<tr><td>${i + 1}주</td><td>${Array.isArray(id) ? id.map(k => `<b>${D.blocks[k].chapter}</b> ${cell(k, D.blocks[k].title)} <small>1교시 · ${D.blocks[k].pages}</small>`).join('<br>') : `<b>${c}</b> ${cell(id, t)} <small>${p}</small>`}</td><td>${cell(pid, pt)} <small>${pp}</small></td></tr>`; }).join('');
   const item = (id, no, title, meta) => `<li><button data-go="${id}"><b>${no}</b><span>${esc(title)}<small>${esc(meta)}</small></span></button></li>`;
   const units = [...new Set(BLOCKS.map(k => D.blocks[k].chapter[0]))];
   $('#toc').innerHTML = `<div><h3>진도 · 주 2시간</h3>${units.map(u => `<h4>${u}단원</h4><ol>${BLOCKS.filter(k => D.blocks[k].chapter[0] === u).map(k => item(k, D.blocks[k].chapter, D.blocks[k].title, `2시간 · ${D.blocks[k].pages}`)).join('')}</ol>`).join('')}</div>

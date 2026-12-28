@@ -307,6 +307,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'info-4-1': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>작은 단원별 2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#g1">지능 에이전트의 개념과 특성</a> <a class="btn sm primary" href="info/index.html#g2">인간과 인공지능의 역할</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '일반 자판기 vs 개인 취향을 학습해 추천하는 쇼핑·자율주행 시스템 비교' },
       { phase: '전개 (35분)', text: '지능 에이전트의 4단계(인식·학습·추론·행동) 분석 → 인간과 인공지능의 상호보완적 협력 역할 토의' },
@@ -320,6 +321,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'info-4-2': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>작은 단원별 2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#g3">기계학습의 개념과 유형</a> <a class="btn sm primary" href="info/index.html#g4">지도학습: 분류와 회귀</a> <a class="btn sm primary" href="info/index.html#g5">비지도학습: 군집</a> <a class="btn sm primary" href="info/index.html#g6">기계학습 활용</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '스마트폰 꽃 이름 인식(분류) vs 내일 초미세먼지 수치 예측(회귀)의 출력 형태 차이 질문' },
       { phase: '전개 (35분)', text: '지도학습(분류·회귀)과 비지도학습(k-평균 군집) 비교 → Orange3 실습(은하 분류·기계학습 모델 비교)' },
@@ -333,6 +335,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'info-5-1': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>작은 단원별 2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#k1">디지털 기술의 영향</a> <a class="btn sm primary" href="info/index.html#k2">디지털 기술의 발전과 진로 설계</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '축사 온·습도 센서와 AI로 가축 건강을 관리하는 스마트 축산 사례(p.210) 탐색' },
       { phase: '전개 (35분)', text: '디지털 전환에 따른 산업·직업 변화 분석 → 나의 희망 진로 + 디지털 기술(IoT·빅데이터·AI) 융합 설계' },
@@ -346,6 +349,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'info-5-2': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>작은 단원별 2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#k3">정보 보호와 정보 공유</a> <a class="btn sm primary" href="info/index.html#k4">정보 보안</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '스마트폰 이상 징후(미설치 앱·배터리 급감) 사례로 정보 보안 위협 체감' },
       { phase: '전개 (35분)', text: '보호할 정보 vs 공유할 정보 구분 → 개인정보 자기 결정권·보안 수칙 탐구 → 청소년 개인정보 보호 카드뉴스 기획' },
