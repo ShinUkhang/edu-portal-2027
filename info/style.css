@@ -192,3 +192,20 @@ pre.show { font-family: var(--mono); font-size: .88rem; background: #0f172a; col
   .sheet { border: 0; margin: 0; padding: 0; max-width: none; }
   @page { size: A4; margin: 15mm; }
 }
+
+/* 파일과 사진 공유하기 */
+.guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+.guides > div { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.guides ol { padding-left: 20px; margin: 8px 0; font-size: .93rem; display: grid; gap: 5px; }
+.guides p { font-size: .86rem; color: var(--muted); }
+.lab .btn[aria-pressed=true] { border-color: var(--primary); background: #dbeafe; }
+.s-ok { background: #dcfce7; font-weight: 700; } .s-no { background: #fee2e2; font-weight: 700; } .s-maybe { background: #fef9c3; font-weight: 700; }
+.s-ok, .s-no, .s-maybe { white-space: nowrap; }
+.s-steps { margin: 8px 0; } .s-done { padding-left: 24px; font-weight: 700; }
+.s-race { display: grid; gap: 10px; margin: 12px 0; }
+.s-race > div { display: grid; grid-template-columns: 150px 1fr 110px; gap: 10px; align-items: center; font-size: .92rem; }
+.s-race i { display: block; height: 22px; background: var(--alt); border-radius: 6px; overflow: hidden; }
+.s-race em { display: block; height: 100%; width: 0; background: var(--primary); }
+.s-map { display: block; width: 100%; min-width: 520px; max-width: 760px; margin: 0 auto; }
+.s-map text { font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--text); }
+@media (max-width: 600px) { .s-race > div { grid-template-columns: 1fr auto; } .s-race i { grid-row: 2; grid-column: 1 / -1; } }

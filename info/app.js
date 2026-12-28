@@ -94,6 +94,7 @@ def _run(code):
       <h4>핵심 정리</h4><div class="concepts">${l.concepts.map(([t, p]) => `<div><strong>${esc(t)}</strong><p>${esc(p)}</p></div>`).join('')}</div>
       ${l.cases ? `<h4>사례로 따져 보기</h4><div class="table-wrap"><table><tr><th>사례</th><th>얻는 것</th><th>내주는 것</th><th>대처 방안</th></tr>${l.cases.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
       ${l.wiring ? wiring : ''}
+      ${l.guides ? `<h4>따라 하기</h4><div class="guides">${l.guides.map(([t, s, n]) => `<div><strong>${esc(t)}</strong><ol>${s.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${esc(n)}</p></div>`).join('')}</div>` : ''}
       ${(l.labs || []).map(k => `<div data-lab="${k}"></div>`).join('')}
       ${l.practice ? practiceHtml(l.practice) : ''}
       ${l.code ? `<h4>코드 실습</h4>${l.code.map(runner).join('')}` : ''}
@@ -133,7 +134,7 @@ def _run(code):
 
   document.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
-    if ('go' in t.dataset) location.hash = t.dataset.go;
+    if ('go' in t.dataset && !t.closest('.lab')) location.hash = t.dataset.go;
     else if ('run' in t.dataset) runCode(t.closest('.runner'));
     else if ('reset' in t.dataset && t.closest('.runner')) t.closest('.runner').querySelector('textarea').value = t.dataset.reset;
     else if (t.closest('[data-quiz]')) {

@@ -171,6 +171,25 @@ window.LESSON_DETAILS = {
           </table>
         </div>
       </div>
+
+      <div class="visual-card">
+        <div class="visual-card-head">
+          <strong>📤 파일과 사진 공유하기 — 블루투스 · 카카오톡 · 클라우드 (교과서 18~21쪽)</strong>
+          <a class="btn sm primary" href="info/index.html#b1s">2시간 수업 열기</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>방법</th><th>학교 와이파이에서</th><th>이럴 때 알맞다</th><th>주의할 점</th></tr></thead>
+            <tbody>
+              <tr><td><strong>블루투스</strong></td><td>와이파이와 상관없이 됨</td><td>옆자리 친구에게 사진 몇 장</td><td>느린 편. 아이폰은 에어드롭 사용</td></tr>
+              <tr><td><strong>퀵쉐어·에어드롭</strong></td><td>인터넷 없이도 됨. 와이파이와 블루투스는 켜기</td><td>가까운 친구에게 큰 사진과 영상</td><td>공개 대상을 쓰고 나서 되돌리기</td></tr>
+              <tr><td><strong>카카오톡</strong></td><td>인터넷이 되고 학교에서 막지 않으면 됨</td><td>멀리 있는 친구에게 빠르게</td><td>일반 화질은 용량과 화질이 줄어듦</td></tr>
+              <tr><td><strong>클라우드</strong></td><td>인터넷이 되고 학교에서 막지 않으면 됨</td><td>여러 명이 많은 파일을 함께 쓸 때</td><td>대상과 역할(뷰어·댓글·편집자)을 확인하기</td></tr>
+              <tr><td><strong>공유 폴더(PC)</strong></td><td>같은 네트워크이고 기기끼리 통신이 될 때만</td><td>컴퓨터실에서 수업 파일 나누기</td><td>학교에서 기기끼리 통신을 막아 두면 안 됨</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     `,
     deepNotes: [
       { title: '유선 vs 무선 네트워크 비교', items: ['유선(LAN·광케이블): 전기·빛 신호 전송, 속도와 보안·안정성이 높으나 이동성 제한', '무선(Wi-Fi·5G·블루투스): 전파 신호 전송, 이동성과 확장성이 뛰어나나 간섭·보안 관리 필수'] },
