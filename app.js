@@ -546,7 +546,7 @@
         <strong>🧪 브라우저 즉시 실행 교실 실습실:</strong> 별도 프로그램 설치 없이 학생 노트북·태블릿과 전자칠판에서 바로 조작하며 <strong>${esc(subj.name)}</strong> 핵심 원리를 체험할 수 있습니다.
       </div>
       ${labs.map((lab) => `
-        <div style="margin-bottom:6px;font-size:13px;color:var(--muted);">
+        <div id="sim-${lab.id}" class="lab-anchor" style="margin-bottom:6px;font-size:13px;color:var(--muted);">
           <span class="pill mono">${esc(lab.unit)}</span> ${esc(lab.desc)}
         </div>
         ${window.PORTAL_LABS.renderLabShell(lab.id)}
@@ -564,7 +564,7 @@
           <button class="btn sm ${isOpen ? 'primary' : ''}" data-toggle-detail="${l.id}">
             ${isOpen ? '▾ 상세 수업·핵심정리·퀴즈 접기' : '▸ 상세 수업 흐름 · 핵심 정리 · 코드 · 형성 퀴즈 펼치기'}
           </button>
-          ${det.labId ? `<button class="btn sm" data-switch-tab="labs">🧪 이 단원 시뮬레이터 열기</button>` : ''}
+          ${det.labId ? `<button class="btn sm" data-switch-tab="labs" data-lab-target="${det.inlineLabs ? det.inlineLabs[0] : det.labId}">🧪 이 단원 시뮬레이터 열기</button>` : ''}
         </div>
         <span style="font-size:12px;color:var(--muted);">수업 흐름 · 핵심 정리${det.codeExample ? ' · 실습 코드' : ''}${det.quiz ? ' · 형성퀴즈 ' + det.quiz.length + '문항' : ''}</span>
       </div>
@@ -1179,6 +1179,8 @@
         state.currentTab = el.getAttribute('data-switch-tab');
         saveState();
         render();
+        const sim = document.getElementById('sim-' + el.getAttribute('data-lab-target'));
+        if (sim) sim.scrollIntoView({ block: 'start' });
       });
     });
 

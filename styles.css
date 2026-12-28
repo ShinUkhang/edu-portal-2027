@@ -172,7 +172,7 @@ body.student-mode .teacher-only { display: none !important; }
 /* Workspace Grid */
 .workspace-grid {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   min-height: calc(100vh - 64px);
 }
 
@@ -315,7 +315,7 @@ body.student-mode .teacher-only { display: none !important; }
 /* Subject Cards Grid */
 .subject-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
   gap: 16px;
 }
 .subject-card {
@@ -551,7 +551,7 @@ body.student-mode .teacher-only { display: none !important; }
 .lesson-title { font-weight: 700; font-size: 15.5px; color: var(--ink); }
 .lesson-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-top: 10px;
 }
@@ -766,7 +766,7 @@ table.data-table select {
 }
 .flow-strip {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 .flow-step {
@@ -785,7 +785,7 @@ table.data-table select {
 }
 .deep-note-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 10px;
 }
 .deep-note-card {
@@ -891,7 +891,7 @@ table.data-table select {
 }
 .lab-grid-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 .lab-panel {
@@ -1009,6 +1009,10 @@ table.data-table select {
   display: grid;
   place-items: center;
 }
+
+.detail-body > *, .lab-panel { min-width: 0; }
+.lab-anchor { scroll-margin-top: 80px; }
+.ip-msg { font-size: 12.5px; font-weight: 700; color: var(--danger); min-height: 20px; margin-top: 4px; }
 
 /* Visual Diagrams & IP Bit Calculator */
 .visual-card {
@@ -1228,14 +1232,16 @@ table.data-table select {
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .workspace-grid { grid-template-columns: 1fr; }
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
   .timeline-grid { grid-template-columns: repeat(2, 1fr); }
-  .lesson-grid, .lab-grid-2, .flow-strip { grid-template-columns: 1fr; }
+  .lesson-grid, .lab-grid-2, .flow-strip { grid-template-columns: minmax(0, 1fr); }
   .main-canvas { padding: 18px 16px 48px; }
 }
 @media (max-width: 640px) {
-  .topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+  .topbar { position: static; height: auto; padding: 10px 14px; flex-wrap: wrap; }
+  .topbar-right { flex-wrap: wrap; flex-shrink: 1; }
+  .topbar-left, .brand-btn { max-width: 100%; }
   .topbar-center { order: 3; max-width: 100%; width: 100%; }
   .timeline-grid, .sim-metric-row { grid-template-columns: 1fr; }
   .worksheet-paper { padding: 18px; }
