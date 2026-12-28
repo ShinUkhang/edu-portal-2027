@@ -103,28 +103,37 @@ def _run(code):
 
   function render(id) {
     const block = D.blocks[id], x = block || L[id];
-    const ids = block ? Object.keys(D.blocks) : PYTHON;
-    const unitOf = k => block ? D.blocks[k].chapter[0] : '';
-    $('#tabs').innerHTML = ids.map((k, i) => `${block && unitOf(k) !== unitOf(ids[i - 1] || k) || block && !i ? `<span class="unit">${unitOf(k)}단원</span>` : ''}<button data-go="${k}" aria-pressed="${k === id}">${block ? `${D.blocks[k].chapter} · ${esc(D.blocks[k].title)}` : `${i + 1}차시 · ${esc(L[k].title)}`}</button>`).join('');
-    document.querySelectorAll('[data-track]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.track === 'progress') === !!block));
-    const std = block ? [...new Set(block.parts.flatMap(p => L[p].std))] : x.std;
+    const ids = block ? Object.keys(D.blocks) : PYTHON, at = ids.indexOf(id);
+    const move = (k, text) => k ? `<button class="btn small" data-go="${k}">${text}</button>` : '';
+    document.querySelectorAll('[data-lesson-nav]').forEach(n => n.innerHTML = move(ids[at - 1], '이전 차시') + '<button class="btn small" data-go="">목차</button>' + move(ids[at + 1], '다음 차시'));    const std = block ? [...new Set(block.parts.flatMap(p => L[p].std))] : x.std;
     $('#panel').innerHTML = `<div class="panel-top"><div><div class="kicker">${block ? `챕터 ${x.chapter} · 2시간(100분)` : `파이썬 ${x.no}차시 · 50분`} · 교과서 ${esc(x.pages)}</div><h3>${esc(x.title)}</h3><p class="part-meta">성취기준 ${std.join(', ')}</p></div><div class="actions"><a class="btn" href="worksheet.html?id=${id}" target="_blank" rel="noopener">활동지 열기</a></div></div>` +
       (block
-        ? `<div class="hours">${x.hours.map(([t, s]) => `<div class="hour"><h5>${esc(t)}</h5><ol>${s.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>`).join('')}</div>${x.parts.map(p => `<section class="part"><h3>${esc(L[p].title)}</h3><p class="part-meta">${esc(L[p].pages)} · 생각하는 원리: ${esc(L[p].thinking)}</p>${body(p)}</section>`).join('')}<section class="part">${moreHtml(x.more)}</section>`
+        ? `<div class="hours">${x.hours.map(([t, s]) => `<div class="hour"><h5>${esc(t)}</h5><ol>${s.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>`).join('')}</div>${x.parts.map(p => `<section class="part" id="part-${p}"><h3>${esc(L[p].title)}</h3><p class="part-meta">${esc(L[p].pages)} · 생각하는 원리: ${esc(L[p].thinking)}</p>${body(p)}</section>`).join('')}<section class="part">${moreHtml(x.more)}</section>`
         : `<div class="hours one"><div class="hour wide"><h5>50분 수업 흐름</h5><ol>${x.timeline.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></div>${body(id)}${moreHtml(x.more)}`);
     document.querySelectorAll('[data-lab]').forEach(el => window.INFO_LABS[el.dataset.lab](el));
   }
-  const open = (id, scroll) => { history.replaceState(null, '', '#' + id); render(id); if (scroll) $('#lessons').scrollIntoView(); };
-
+  // 주소의 # 뒤를 보고 목차, 차시, 운영표, 원리 가운데 하나만 보여 준다.
+  function route() {
+    const h = location.hash.slice(1), owner = Object.keys(D.blocks).find(k => D.blocks[k].parts.includes(h));
+    const id = isBlock(h) || PYTHON.includes(h) ? h : owner;
+    const view = id ? 'lesson' : h === 'plan' || h === 'thinking' ? h : 'toc';
+    document.querySelectorAll('[data-view]').forEach(s => s.hidden = s.dataset.view !== view);
+    if (id) render(id);
+    const part = owner && document.getElementById('part-' + h);
+    if (part) part.scrollIntoView({ behavior: 'instant' }); else window.scrollTo({ top: 0, behavior: 'instant' });
+  }
   // ---------- 고정 영역 ----------
-  const cell = (id, text) => id ? `<button class="linkish" data-go="${id}" data-scroll>${esc(text)}</button>` : esc(text);
+  const cell = (id, text) => id ? `<button class="linkish" data-go="${id}">${esc(text)}</button>` : esc(text);
   $('#weeks').innerHTML = `<tr><th>주</th><th>진도 (2시간)</th><th>파이썬 (1시간)</th></tr>` + D.progressWeeks.map(([c, t, p, id], i) => { const [pt, pp, pid] = D.pythonHours[i]; return `<tr><td>${i + 1}주</td><td><b>${c}</b> ${cell(id, t)} <small>${p}</small></td><td>${cell(pid, pt)} <small>${pp}</small></td></tr>`; }).join('');
+  const item = (id, no, title, meta) => `<li><button data-go="${id}"><b>${no}</b><span>${esc(title)}<small>${esc(meta)}</small></span></button></li>`;
+  const units = [...new Set(Object.values(D.blocks).map(b => b.chapter[0]))];
+  $('#toc').innerHTML = `<div><h3>진도 · 주 2시간</h3>${units.map(u => `<h4>${u}단원</h4><ol>${Object.entries(D.blocks).filter(([, b]) => b.chapter[0] === u).map(([k, b]) => item(k, b.chapter, b.title, `2시간 · ${b.pages}`)).join('')}</ol>`).join('')}</div>
+    <div><h3>파이썬 · 주 1시간</h3><h4>3단원</h4><ol>${PYTHON.map((k, i) => item(k, `${i + 1}차시`, L[k].title, `1시간 · ${L[k].pages}`)).join('')}</ol></div>`;
   $('#principles').innerHTML = D.principles.map(([t, p, w]) => `<div><h3>${esc(t)}</h3><p>${esc(p)}</p><small>${esc(w)}</small></div>`).join('');
 
   document.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
-    if (t.dataset.go) open(t.dataset.go, 'scroll' in t.dataset);
-    else if (t.dataset.track) open(t.dataset.track === 'progress' ? 'b1' : 'p1');
+    if ('go' in t.dataset) location.hash = t.dataset.go;
     else if ('run' in t.dataset) runCode(t.closest('.runner'));
     else if ('reset' in t.dataset && t.closest('.runner')) t.closest('.runner').querySelector('textarea').value = t.dataset.reset;
     else if (t.closest('[data-quiz]')) {
@@ -138,7 +147,6 @@ def _run(code):
     if (e.key !== 'Tab' || e.shiftKey || !e.target.matches('.runner textarea')) return;
     e.preventDefault(); e.target.setRangeText('    ', e.target.selectionStart, e.target.selectionEnd, 'end');
   });
-  const fromHash = () => { const h = location.hash.slice(1); return isBlock(h) || PYTHON.includes(h) ? h : null; };
-  window.addEventListener('hashchange', () => { const h = fromHash(); if (h) render(h); });
-  render(fromHash() || 'b1');
+  window.addEventListener('hashchange', route);
+  route();
 })();

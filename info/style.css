@@ -40,12 +40,16 @@ code { font-family: var(--mono); background: #e2e8f0; padding: 1px 6px; border-r
 .section > .container > h2 { font-size: 1.65rem; margin-bottom: 6px; }
 .lead { color: var(--muted); margin-bottom: 24px; max-width: 720px; }
 
-.track-switch, .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.track-switch button { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-weight: 800; cursor: pointer; }
-.track-switch button[aria-pressed=true] { background: var(--text); color: #fff; border-color: var(--text); }
-.tabs button { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: .9rem; color: var(--muted); cursor: pointer; }
-.tabs button[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: #fff; }
-
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.toc h3 { font-size: 1.15rem; border-bottom: 2px solid var(--text); padding-bottom: 8px; }
+.toc h4 { font-size: .95rem; color: var(--teal); margin: 16px 0 6px; }
+.toc ol { list-style: none; display: grid; gap: 8px; }
+.toc button { display: grid; grid-template-columns: 58px 1fr; gap: 8px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-weight: 700; cursor: pointer; }
+.toc button:hover { border-color: var(--primary); }
+.toc b { color: var(--primary); }
+.toc small { display: block; font-weight: 400; color: var(--muted); }
+.lesson-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 14px; }
+[hidden] { display: none !important; }
 .panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; }
 .panel-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .kicker { color: var(--teal); font-weight: 700; font-size: .88rem; }
@@ -129,7 +133,7 @@ body.teacher .tip { display: block; }
 footer { padding: 28px 0; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--border); }
 
 @media (max-width: 760px) {
-  .hero-grid, .hours, .concepts, .pir { grid-template-columns: 1fr; }
+  .hero-grid, .hours, .concepts, .pir, .toc { grid-template-columns: 1fr; }
   .hero { padding: 32px 0; } .hero h1 { font-size: 1.7rem; }
   .panel { padding: 20px 16px; } .section { padding: 40px 0; }
   .hour.wide li { grid-template-columns: 1fr; gap: 0; }
@@ -138,7 +142,6 @@ footer { padding: 28px 0; color: var(--muted); font-size: .88rem; border-top: 1p
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .room { transition: none; } }
 
 /* 2단원 */
-.tabs .unit { flex-basis: 100%; font-weight: 800; font-size: .92rem; margin-top: 6px; }
 pre.show { font-family: var(--mono); font-size: .88rem; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 12px 0; overflow-x: auto; line-height: 1.6; }
 .frame { display: grid; grid-template-columns: repeat(5, 34px); gap: 3px; margin: 12px 0; }
 .frame span { height: 34px; background: #e2e8f0; border-radius: 4px; }

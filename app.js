@@ -201,13 +201,13 @@
     });
   }
 
-  function navigate(view, tab) {
+  function navigate(view, tab, lessonId) {
     if (state.mode === 'student' && (view === 'winter' || view === 'overview-eval')) {
       view = 'home';
     }
     state.currentView = view;
     if (tab) state.currentTab = tab;
-    state.unitFilter = 'all';
+    state.unitFilter = lessonId || 'all';
     saveState();
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -557,7 +557,7 @@
   function renderLessonDetailBlock(l, subj) {
     const det = (window.LESSON_DETAILS || {})[l.id];
     if (!det) return '';
-    const isOpen = !!state.expandedLessons[l.id];
+    const isOpen = state.expandedLessons[l.id] !== false; // 한 소단원만 보이므로 처음부터 펼쳐 둔다
     return `
       <div class="detail-toggle-row no-print">
         <div class="pill-row">
@@ -615,22 +615,22 @@
 
   // Tab 1: Lessons Hub
   function renderTabLessons(subj) {
-    const filter = state.unitFilter || 'all';
-    const units = filter === 'all' ? subj.units : subj.units.filter((u) => u.id === filter);
+    const all = subj.units.flatMap((u) => u.lessons);
+    const at = all.findIndex((l) => l.id === state.unitFilter);
+    const units = at < 0 ? [] : subj.units.filter((u) => u.lessons.includes(all[at])).map((u) => Object.assign({}, u, { lessons: [all[at]] }));
+    const move = (l, text) => l ? `<button class="btn" data-unit-filter="${l.id}">${text}</button>` : '';
+    const nav = at < 0 ? '' : `<div class="pill-row no-print" style="margin-bottom:14px;">${move(all[at - 1], '이전')}<button class="btn" data-unit-filter="all">목차</button>${move(all[at + 1], '다음')}</div>`;
+    const toc = `
+      <div class="card">
+        <div class="card-title-row"><h3>목차</h3><span style="font-size:12.5px;color:var(--muted);">누른 소단원만 화면에 나옵니다. 모두 ${all.length}개</span></div>
+        ${subj.units.map((u) => `
+          <h4 class="toc-unit">${esc(u.code)}. ${esc(u.title)}</h4>
+          ${u.lessons.map((l) => `<button class="toc-item" data-unit-filter="${l.id}"><strong style="color:${subj.accent};">${esc(l.code)}</strong><span>${esc(l.title)}</span><small>${esc(l.pages)} · 약 ${l.hours}차시</small></button>`).join('')}
+        `).join('')}
+      </div>`;
 
     return `
-      <div class="card no-print" style="padding:14px 18px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-          <div class="pill-row">
-            <button class="btn sm ${filter === 'all' ? 'primary' : ''}" data-unit-filter="all">전체 대단원 (${subj.units.length})</button>
-            ${subj.units.map((u) => `
-              <button class="btn sm ${filter === u.id ? 'primary' : ''}" data-unit-filter="${u.id}">${esc(u.code)}. ${esc(u.title)}</button>
-            `).join('')}
-          </div>
-          <span style="font-size:12.5px;color:var(--muted);">총 ${subj.units.reduce((a, u) => a + u.lessons.length, 0)}개 소단원</span>
-        </div>
-      </div>
-
+      ${at < 0 ? toc : nav}
       ${units.map((u) => `
         <section class="unit-block" style="--subj-accent:${subj.accent};">
           <div class="unit-head">
@@ -706,8 +706,9 @@
           </div>
         </section>
       `).join('')}
+      ${nav}
 
-      <div class="card">
+      <div class="card ${at < 0 ? '' : 'hidden'}">
         <div class="card-title-row"><h3>🛠️ 이 과목 주요 실습 도구 및 소프트웨어</h3></div>
         <div class="table-wrap">
           <table class="data-table">
@@ -1079,7 +1080,7 @@
       s.units.forEach((u) => {
         u.lessons.forEach((l) => {
           items.push({
-            type: '단원',
+            type: '단원', lessonId: l.id,
             subjId: s.id,
             tab: 'lessons',
             title: `[${s.shortName}] ${l.code} ${l.title}`,
@@ -1142,7 +1143,7 @@
             const h = hits[idx];
             dropdown.classList.add('hidden');
             input.value = '';
-            navigate('subject:' + h.subjId, h.tab);
+            navigate('subject:' + h.subjId, h.tab, h.lessonId);
           });
         });
       }
@@ -1187,7 +1188,10 @@
     canvas.querySelectorAll('[data-unit-filter]').forEach((el) => {
       el.addEventListener('click', () => {
         state.unitFilter = el.getAttribute('data-unit-filter');
+        saveState();
         render();
+        const tabs = document.querySelector('.tab-bar');
+        if (tabs) window.scrollTo(0, tabs.offsetTop - 70);
       });
     });
 
@@ -1383,7 +1387,7 @@
     canvas.querySelectorAll('[data-toggle-detail]').forEach((el) => {
       el.addEventListener('click', () => {
         const lid = el.getAttribute('data-toggle-detail');
-        state.expandedLessons[lid] = !state.expandedLessons[lid];
+        state.expandedLessons[lid] = state.expandedLessons[lid] === false;
         saveState();
         render();
       });
