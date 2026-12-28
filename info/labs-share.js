@@ -117,9 +117,17 @@
       talk: ['카카오톡', ['a', 'ap', 'sv', 'ap2', 'b'], '회사의 서버를 거쳐 상대에게 갑니다. 일반 화질이면 사진이 작아집니다.'],
       cloud: ['클라우드', ['a', 'ap', 'sv', 'ap2', 'b'], '서버에 원본을 저장해 두고, 권한이 있는 사람이 링크로 엽니다. 올린 파일은 서버에 남습니다.']
     };
+    // 거리: [그림에 쓸 말, 표에 쓸 설명]. 제품이 안내하는 값과 흔한 실내 환경을 바탕으로 한 어림값이다.
+    const FAR = {
+      bt: ['약 10m 안', '벽이나 사람이 가로막으면 더 짧아집니다.'],
+      near: ['약 10m 안', '블루투스로 상대를 찾으므로 가까이 있어야 합니다.'],
+      folder: ['같은 공유기 안 (실내 약 20~50m)', '와이파이가 닿는 곳까지입니다. 유선 랜으로 이어져 있으면 더 멀어도 됩니다.'],
+      talk: ['거리 제한 없음', '두 사람 모두 인터넷이 되어야 합니다.'],
+      cloud: ['거리 제한 없음', '두 사람 모두 인터넷이 되어야 합니다.']
+    };
     const phone = ([x, y], name) => `<rect x="${x - 26}" y="${y - 44}" width="52" height="88" rx="9" fill="#0f172a"/><rect x="${x - 21}" y="${y - 36}" width="42" height="68" rx="3" fill="#dbeafe"/><text x="${x}" y="${y + 64}">${name}</text>`;
     const router = ([x, y], name) => `<path d="M${x - 16} ${y - 12}v-22M${x + 16} ${y - 12}v-22" stroke="#0f766e" stroke-width="4"/><rect x="${x - 34}" y="${y - 14}" width="68" height="28" rx="7" fill="#0f766e"/><circle cx="${x - 18}" cy="${y}" r="4" fill="#fff"/><circle cx="${x - 4}" cy="${y}" r="4" fill="#fff"/><text x="${x}" y="${y + 34}" data-lab-r>${name}</text>`;
-    const $ = box(el, '사진이 지나가는 길', '방법을 누르면 사진이 움직입니다. 어디를 거치는지, 어디에 사본이 남는지 살펴보세요.',
+    const $ = box(el, '사진이 지나가는 길', '방법을 누르면 사진이 움직입니다. 어디를 거치는지, 얼마나 멀리 보낼 수 있는지, 어디에 사본이 남는지 살펴보세요.',
       `<div class="row">${Object.entries(WAY).map(([k, w]) => `<button class="btn small" data-w="${k}">${w[0]}</button>`).join('')}</div>
        <div class="cat-wrap"><svg class="s-map" viewBox="0 0 680 310" role="img" aria-label="보내는 휴대폰, 공유기, 서버, 받는 휴대폰을 잇는 그림">
         <polyline data-line fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
@@ -127,7 +135,10 @@
         <g><path d="M300 66a20 20 0 0 1 4-39 28 28 0 0 1 53-6 23 23 0 0 1 23 45z" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3"/><text x="340" y="54">서버</text></g>
         <g data-copy><rect x="396" y="24" width="36" height="28" rx="4" fill="#fff" stroke="#c2410c" stroke-width="3"/><path d="M400 47l9-11 7 7 5-5 7 9z" fill="#c2410c"/><text x="478" y="44" style="fill:#c2410c">사본 저장</text></g>
         <g data-photo><rect x="-18" y="-14" width="36" height="28" rx="4" fill="#fff" stroke="#c2410c" stroke-width="3"/><path d="M-14 9l9-11 7 7 5-5 7 9z" fill="#c2410c"/><circle cx="8" cy="-6" r="3" fill="#c2410c"/></g>
-       </svg></div><div class="out" data-o aria-live="polite"></div>`);
+        <g><path d="M136 274H544M146 267l-10 7 10 7M534 267l10 7-10 7" fill="none" stroke="#475569" stroke-width="2.5"/><rect data-fr y="259" height="30" rx="15" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/><text x="340" y="279" data-ft></text></g>
+       </svg></div><div class="out" data-o aria-live="polite"></div>
+       <div class="table-wrap" style="margin-top:12px"><table><tr><th>방법</th><th>전송 가능 거리</th><th>알아 둘 점</th></tr>${Object.keys(WAY).map(k => `<tr data-tr="${k}"><td><b>${WAY[k][0]}</b></td><td>${FAR[k][0]}</td><td>${FAR[k][1]}</td></tr>`).join('')}</table></div>
+       <p><small>거리는 장애물이 적을 때의 어림값이며 기종과 장소에 따라 다릅니다.</small></p>`);
     let anim;
     const show = k => {
       const [, way, text, direct] = WAY[k], pts = way.map(p => P[p]), svr = way.includes('sv');
@@ -140,7 +151,10 @@
       const last = at(P.b, small ? .6 : 1), ph = $('[data-photo]');
       ph.style.transform = last;
       if (!calm()) anim = ph.animate(pts.map((p, i) => ({ transform: at(p, small && i >= 2 ? .6 : 1) })), { duration: direct ? 1800 : pts.length * 800, easing: 'linear' });
-      say($('[data-o]'), `${WAY[k][0]}: ${text}`);
+      const w = k === 'folder' ? 270 : 170;
+      $('[data-fr]').setAttribute('x', 340 - w / 2); $('[data-fr]').setAttribute('width', w); $('[data-ft]').textContent = FAR[k][0];
+      el.querySelectorAll('[data-tr]').forEach(r => r.style.background = r.dataset.tr === k ? '#dbeafe' : '');
+      say($('[data-o]'), `${WAY[k][0]}: ${text}\n전송 가능 거리: ${FAR[k][0]}. ${FAR[k][1]}`);
     };
     el.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) show(b.dataset.w); });
     show('bt');
