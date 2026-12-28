@@ -2,7 +2,9 @@
   const D = window.INFO, L = D.lessons;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PYTHON = Object.keys(L).filter(k => L[k].track === '파이썬');
+  // py가 있는 묶음은 파이썬 목차에 넣는다.
+  const BLOCKS = Object.keys(D.blocks).filter(k => !D.blocks[k].py);
+  const PYTHON = [...Object.keys(L).filter(k => L[k].track === '파이썬'), ...Object.keys(D.blocks).filter(k => D.blocks[k].py)];
   const isBlock = id => !!D.blocks[id];
 
   // ---------- 파이썬 실행기 (Pyodide) ----------
@@ -104,10 +106,10 @@ def _run(code):
 
   function render(id) {
     const block = D.blocks[id], x = block || L[id];
-    const ids = block ? Object.keys(D.blocks) : PYTHON, at = ids.indexOf(id);
+    const ids = PYTHON.includes(id) ? PYTHON : BLOCKS, at = ids.indexOf(id);
     const move = (k, text) => k ? `<button class="btn small" data-go="${k}">${text}</button>` : '';
     document.querySelectorAll('[data-lesson-nav]').forEach(n => n.innerHTML = move(ids[at - 1], '이전 차시') + '<button class="btn small" data-go="">목차</button>' + move(ids[at + 1], '다음 차시'));    const std = block ? [...new Set(block.parts.flatMap(p => L[p].std))] : x.std;
-    $('#panel').innerHTML = `<div class="panel-top"><div><div class="kicker">${block ? `챕터 ${x.chapter} · 2시간(100분)` : `파이썬 ${x.no}차시 · 50분`} · 교과서 ${esc(x.pages)}</div><h3>${esc(x.title)}</h3><p class="part-meta">성취기준 ${std.join(', ')}</p></div><div class="actions"><a class="btn" href="worksheet.html?id=${id}" target="_blank" rel="noopener">활동지 열기</a></div></div>` +
+    $('#panel').innerHTML = `<div class="panel-top"><div><div class="kicker">${block ? `${x.py ? `파이썬 ${x.py}` : `챕터 ${x.chapter}`} · 2시간(100분)` : `파이썬 ${x.no}차시 · 50분`} · 교과서 ${esc(x.pages)}</div><h3>${esc(x.title)}</h3><p class="part-meta">성취기준 ${std.join(', ')}</p></div><div class="actions"><a class="btn" href="worksheet.html?id=${id}" target="_blank" rel="noopener">활동지 열기</a></div></div>` +
       (block
         ? `<div class="hours">${x.hours.map(([t, s]) => `<div class="hour"><h5>${esc(t)}</h5><ol>${s.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>`).join('')}</div>${x.parts.map(p => `<section class="part" id="part-${p}"><h3>${esc(L[p].title)}</h3><p class="part-meta">${esc(L[p].pages)} · 생각하는 원리: ${esc(L[p].thinking)}</p>${body(p)}</section>`).join('')}<section class="part">${moreHtml(x.more)}</section>`
         : `<div class="hours one"><div class="hour wide"><h5>50분 수업 흐름</h5><ol>${x.timeline.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></div>${body(id)}${moreHtml(x.more)}`);
@@ -127,9 +129,9 @@ def _run(code):
   const cell = (id, text) => id ? `<button class="linkish" data-go="${id}">${esc(text)}</button>` : esc(text);
   $('#weeks').innerHTML = `<tr><th>주</th><th>진도 (2시간)</th><th>파이썬 (1시간)</th></tr>` + D.progressWeeks.map(([c, t, p, id], i) => { const [pt, pp, pid] = D.pythonHours[i]; return `<tr><td>${i + 1}주</td><td><b>${c}</b> ${cell(id, t)} <small>${p}</small></td><td>${cell(pid, pt)} <small>${pp}</small></td></tr>`; }).join('');
   const item = (id, no, title, meta) => `<li><button data-go="${id}"><b>${no}</b><span>${esc(title)}<small>${esc(meta)}</small></span></button></li>`;
-  const units = [...new Set(Object.values(D.blocks).map(b => b.chapter[0]))];
-  $('#toc').innerHTML = `<div><h3>진도 · 주 2시간</h3>${units.map(u => `<h4>${u}단원</h4><ol>${Object.entries(D.blocks).filter(([, b]) => b.chapter[0] === u).map(([k, b]) => item(k, b.chapter, b.title, `2시간 · ${b.pages}`)).join('')}</ol>`).join('')}</div>
-    <div><h3>파이썬 · 주 1시간</h3><h4>3단원</h4><ol>${PYTHON.map((k, i) => item(k, `${i + 1}차시`, L[k].title, `1시간 · ${L[k].pages}`)).join('')}</ol></div>`;
+  const units = [...new Set(BLOCKS.map(k => D.blocks[k].chapter[0]))];
+  $('#toc').innerHTML = `<div><h3>진도 · 주 2시간</h3>${units.map(u => `<h4>${u}단원</h4><ol>${BLOCKS.filter(k => D.blocks[k].chapter[0] === u).map(k => item(k, D.blocks[k].chapter, D.blocks[k].title, `2시간 · ${D.blocks[k].pages}`)).join('')}</ol>`).join('')}</div>
+    <div><h3>파이썬 · 주 1시간</h3><h4>3단원</h4><ol>${PYTHON.map(k => D.blocks[k] ? item(k, D.blocks[k].py, D.blocks[k].title, `2시간 · ${D.blocks[k].pages}`) : item(k, `${L[k].no}차시`, L[k].title, `1시간 · ${L[k].pages}`)).join('')}</ol></div>`;
   $('#principles').innerHTML = D.principles.map(([t, p, w]) => `<div><h3>${esc(t)}</h3><p>${esc(p)}</p><small>${esc(w)}</small></div>`).join('');
 
   document.addEventListener('click', e => {
