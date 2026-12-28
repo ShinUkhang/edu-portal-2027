@@ -22,10 +22,10 @@
         { t: '1. 같은 동네일까?', d: '세 번째 칸이 1과 2로 다르니 다른 동네입니다. 직접 갈 수 없어서 동네 출입문인 게이트웨이(라우터)에 맡깁니다.', mac: ['AA', '?'], path: ['me'], hi: ['rt'] },
         { t: '2. 출입문의 맥 주소 물어보기', d: '"192.168.1.1 쓰는 분, 맥 주소가 뭐예요?" 라우터가 "R1이요!" 하고 대답합니다. 외치는 소리는 라우터를 넘어가지 않아서, 2반 서버의 맥 주소는 알 수 없습니다.', mac: ['AA', 'R1'], path: ['me'], ring: 1, hi: ['rt'] },
         { t: '3. 라우터까지 가기', d: '조끼의 IP는 최종 목적지인 2반 서버, 목걸이의 맥은 바로 다음에 들를 라우터입니다. 두 주소가 가리키는 곳이 다릅니다.', mac: ['AA', 'R1'], path: ['me', 'sw1', 'rt'], hi: ['rt'] },
-        { t: '4. 목걸이 갈아 끼우기', d: '라우터는 조끼의 IP를 보고 2반 쪽으로 보낼지 정합니다. 그리고 목걸이를 R2 → CC로 갈아 끼웁니다. 조끼는 그대로입니다.', mac: ['R2', 'CC'], path: ['rt'], hi: ['rt'] },
+        { t: '4. 목걸이 갈아 끼우기', d: '라우터는 조끼의 IP를 보고 2반 쪽으로 보낼지 정합니다. 그리고 목걸이를 R2 → CC로 갈아 끼웁니다. 조끼는 그대로입니다.', swap: 1, mac: ['R2', 'CC'], path: ['rt'], hi: ['rt'] },
         { t: '5. 2반 서버에 도착', d: '2반 스위치가 맥 주소 CC를 보고 서버로 보냅니다. 출발할 때와 비교하면 IP는 같고 맥만 바뀌었습니다.', mac: ['R2', 'CC'], path: ['rt', 'sw2', 'dst'], hi: ['dst'] },
         { t: '6. 답장: 라우터까지', d: '서버도 1반이 다른 동네임을 알고, 자기 동네 출입문인 R2로 답장을 보냅니다.', back: 1, mac: ['CC', 'R2'], path: ['dst', 'sw2', 'rt'], hi: ['rt'] },
-        { t: '7. 답장: 우리 집까지', d: '라우터가 목걸이를 R1 → AA로 다시 갈아 끼웁니다. 답장이 도착했습니다.', back: 1, mac: ['R1', 'AA'], path: ['rt', 'sw1', 'me'], hi: ['me'] }
+        { t: '7. 답장: 우리 집까지', d: '라우터가 목걸이를 R1 → AA로 다시 갈아 끼웁니다. 답장이 도착했습니다.', back: 1, swap: 1, mac: ['R1', 'AA'], path: ['rt', 'sw1', 'me'], hi: ['me'] }
       ]
     }
   };
@@ -35,16 +35,9 @@
     <text x="${x}" y="${y + 47}" class="nm">${name}</text><text x="${x}" y="${y + 63}" class="ipt">${ip}</text><text x="${x}" y="${y + 78}" class="mct">맥 ${mac}</text></g>`;
   const sw = (id, x, y) => `<g data-n="${id}"><rect class="glow" x="${x - 46}" y="${y - 24}" width="92" height="48" rx="12"/><rect x="${x - 38}" y="${y - 17}" width="76" height="34" rx="7" fill="#334155"/><text x="${x}" y="${y + 6}" class="nm" style="fill:#fff">스위치</text></g>`;
 
-  const CAT = `<g data-flip><g class="cat">
-      <path class="tail" d="M-24 2 C-42 -2 -40 -24 -30 -26" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
-      <g stroke="#d97706" stroke-width="7" stroke-linecap="round"><path class="leg a" d="M-16 12 V25"/><path class="leg b" d="M-8 12 V25"/><path class="leg b" d="M9 12 V25"/><path class="leg a" d="M17 12 V25"/></g>
-      <ellipse cx="0" cy="4" rx="27" ry="14" fill="#fbbf24"/>
-      <path d="M-13 -9 H9 V17 Q-2 20 -13 17 Z" fill="#2563eb"/><text x="-2" y="8" class="vest">IP</text>
-      <path d="M14 -22 L17 -37 L26 -28 Z M31 -28 L41 -37 L42 -21 Z" fill="#f59e0b"/><circle cx="28" cy="-15" r="15" fill="#fbbf24"/>
-      <path d="M13 -24 Q28 -36 43 -24 Z" fill="#1e3a8a"/><path d="M33 -24 H49" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="24" cy="-15" r="2.2" fill="#1f2937"/><circle cx="35" cy="-15" r="2.2" fill="#1f2937"/><path d="M27 -9 Q29.500 -6 30 -9 Q32 -6 34 -9" fill="none" stroke="#1f2937" stroke-width="1.500"/>
-      <path d="M17 -4 Q26 3 36 -2" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="4" r="5" fill="#fb923c" stroke="#ea580c" stroke-width="1.500"/>
-    </g></g>`;
+  // 제미나이가 그린 고양이 다섯 장. 발끝(y = 27)과 몸 크기가 같아 보이도록 높이와 자리를 맞춘다.
+  const pose = (name, x, w, h) => `<image class="p-${name}" href="img/cat-${name}.png" x="${x}" y="${27 - h}" width="${w}" height="${h}"/>`;
+  const CAT = `<g data-flip><g class="cat" data-pose="stand">${pose('stand', -45, 90, 80)}${pose('walk1', -45, 91, 80)}${pose('walk2', -45, 92, 80)}${pose('ask', -45, 96, 80)}${pose('collar', -45, 115, 86)}</g></g>`;
 
   function cat(el) {
     const $ = box(el, '우편배달 고양이', '고양이는 패킷입니다. 조끼의 IP 주소는 최종 목적지, 목걸이의 맥 주소는 바로 다음에 들를 곳을 알려 줍니다.',
@@ -60,7 +53,7 @@
         ${house('me', 90, 118, '우리 집', MY, 'AA', '#2563eb')}${house('friend', 90, 308, '친구 집', FR, 'BB', '#0891b2')}${house('dst', 830, 118, '2반 서버', DST, 'CC', '#16a34a')}${house('etc', 830, 308, '2반 학생', '192.168.2.40', 'DD', '#65a30d')}
         ${sw('sw1', 265, 225)}${sw('sw2', 655, 225)}
         <g data-n="rt"><rect class="glow" x="366" y="184" width="188" height="128" rx="12"/><rect x="418" y="196" width="84" height="54" rx="8" fill="#7c3aed"/><text x="460" y="229" class="nm" style="fill:#fff">라우터</text><text x="460" y="268" class="nm">게이트웨이(출입문)</text><text x="460" y="286" class="mct">1반 쪽 192.168.1.1 · 맥 R1</text><text x="460" y="303" class="mct">2반 쪽 192.168.2.1 · 맥 R2</text></g>
-        <g data-cat>${CAT}<g transform="translate(0 -66)"><rect x="-78" y="-23" width="156" height="43" rx="9" fill="#fff" stroke="#475569" stroke-width="1.500"/><text y="-6" class="ipt" data-bi></text><text y="12" class="mct" data-bm></text></g></g>
+        <g data-cat>${CAT}<g transform="translate(0 -80)"><rect x="-78" y="-23" width="156" height="43" rx="9" fill="#fff" stroke="#475569" stroke-width="1.500"/><text y="-6" class="ipt" data-bi></text><text y="12" class="mct" data-bm></text></g></g>
       </svg></div>
       <div class="row"><button class="btn small" data-prev>이전</button><button class="btn primary small" data-next>다음</button><button class="btn small" data-again>이 장면 다시 보기</button></div>
       <div class="out" data-o aria-live="polite"></div>
@@ -69,20 +62,25 @@
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let key = 'same', n = 0, solved = false, run = 0;
     const put = ([x, y]) => $('[data-cat]').setAttribute('transform', `translate(${x} ${y})`);
-    const walk = path => {
+    const look = name => { $('[data-pose]').dataset.pose = name; };
+    // 장면마다 처음 자세(first)로 잠깐 서 있다가 걷고, 다 걸으면 멈춘 자세가 된다.
+    const walk = (path, first = 'stand') => {
       const id = ++run, pts = path.map(p => AT[p]), g = $('[data-cat]');
       let i = 0, start = null;
-      g.classList.remove('walk');
+      look(first);
       if (calm || pts.length < 2) return put(pts[pts.length - 1]);
-      put(pts[0]); g.classList.add('walk');
+      put(pts[0]);
+      let wait = first === 'stand' ? 0 : 1400;
       const face = () => $('[data-flip]').setAttribute('transform', pts[i + 1][0] < pts[i][0] ? 'scale(-1 1)' : '');
       face();
       const frame = now => {
         if (id !== run) return;
         if (start === null) start = now;
+        if (wait) { if (now - start < wait) return requestAnimationFrame(frame); wait = 0; start = now; }
+        look('walk');
         const [a, b] = [pts[i], pts[i + 1]], ms = Math.hypot(b[0] - a[0], b[1] - a[1]) * 9, k = Math.min(1, (now - start) / ms);
         put([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
-        if (k === 1) { i++; start = null; if (i === pts.length - 1) return g.classList.remove('walk'); face(); }
+        if (k === 1) { i++; start = null; if (i === pts.length - 1) return look('stand'); face(); }
         requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
@@ -108,7 +106,7 @@
       $('[data-rm]').innerHTML = `<th>목걸이 · 맥 주소</th><td>${mac[0]}</td><td>${mac[1]}</td><td class="${changed ? 'diff' : ''}">${mac[1] === '?' ? '아직 모름' : changed ? '라우터에서 바뀜' : s.back ? '답장용으로 새로 씀' : '그대로'}</td>`;
       if (!solved) { walk(['me']); return say($('[data-o]'), '위 표에서 마스크가 255인 칸끼리 비교하고 답을 골라 보세요.'); }
       say($('[data-o]'), `${s.t}\n${s.d}`, n === m.steps.length - 1 ? 'good' : '');
-      walk(s.path);
+      walk(s.path, s.ring ? 'ask' : s.swap ? 'collar' : 'stand');
     };
     el.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { key = b.dataset.m; n = 0; solved = false; draw(); }));
     el.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => {

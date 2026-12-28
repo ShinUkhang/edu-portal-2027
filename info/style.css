@@ -155,23 +155,24 @@ pre.show { font-family: var(--mono); font-size: .88rem; background: #0f172a; col
 .lab figcaption { font-size: .86rem; color: var(--muted); }
 
 /* 우편배달 고양이 */
+.lab .btn.primary[aria-pressed=true] { background: #2563eb; color: #fff; }
 .cat-wrap { overflow-x: auto; margin: 10px 0; }
 .cat-map { display: block; width: 100%; min-width: 680px; }
 .cat-map text { font-size: 14px; text-anchor: middle; }
 .cat-map .town { font-size: 17px; font-weight: 800; text-anchor: start; }
 .cat-map .nm { font-weight: 800; } .cat-map .ipt { fill: #1d4ed8; font-weight: 700; } .cat-map .mct { fill: #c2410c; font-weight: 700; }
-.cat-map .vest { font-size: 12px; font-weight: 800; fill: #fff; }
 .cat-map .glow { fill: none; } .cat-map .on .glow { fill: #fef9c3; stroke: #eab308; stroke-width: 3; }
 .cat-map [data-ring] circle { r: 0; fill: none; stroke: #f59e0b; stroke-width: 4; opacity: 0; }
 .cat-map [data-ring].on circle { animation: cat-ring 2.4s ease-out infinite; }
 .cat-map [data-ring].on circle + circle { animation-delay: 1.2s; }
 @keyframes cat-ring { from { r: 20px; opacity: .9; } to { r: 420px; opacity: .1; } }
-.cat-map .walk .cat { animation: cat-bob .36s ease-in-out infinite alternate; }
-.cat-map .leg { transform-box: fill-box; transform-origin: top center; }
-.cat-map .walk .leg.a { animation: cat-leg .36s ease-in-out infinite alternate; }
-.cat-map .walk .leg.b { animation: cat-leg .36s ease-in-out infinite alternate-reverse; }
+.cat-map .cat image { display: none; }
+.cat-map [data-pose=stand] .p-stand, .cat-map [data-pose=ask] .p-ask, .cat-map [data-pose=collar] .p-collar, .cat-map [data-pose=walk] .p-walk1, .cat-map [data-pose=walk] .p-walk2 { display: inline; }
+.cat-map [data-pose=walk] { animation: cat-bob .24s ease-in-out infinite alternate; }
+.cat-map [data-pose=walk] .p-walk1 { animation: cat-swap .48s step-end infinite; }
+.cat-map [data-pose=walk] .p-walk2 { animation: cat-swap .48s step-end -.24s infinite; }
 @keyframes cat-bob { to { transform: translateY(-3px); } }
-@keyframes cat-leg { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+@keyframes cat-swap { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
 .cat-ip { max-width: 560px; } .cat-ip td { text-align: center; font-family: var(--mono); }
 .same { background: #dcfce7; } .diff { background: #fee2e2; font-weight: 700; }
 .cat-tag { margin-top: 10px; }
