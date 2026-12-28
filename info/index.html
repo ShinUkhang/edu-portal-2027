@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2학년 1학기 정보 수업</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#">2학년 1학기 정보</a>
+      <a href="#lessons">수업</a>
+      <a href="#plan">17주 운영표</a>
+      <a href="#thinking">생각하는 원리</a>
+      <a href="../index.html">통합 포털</a>
+      <button class="btn small" id="teacher" aria-pressed="false">교사용 메모 보기</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>개념은 깊게,<br><span>파이썬은 매주 꾸준히</span></h1>
+        <p>일주일 3시간 중 2시간은 교과서 진도를 나가고, 1시간은 학기 내내 3단원 알고리즘과 프로그래밍을 파이썬으로 배웁니다.</p>
+        <div class="actions"><button class="btn primary" data-go="b1" data-scroll>진도 수업 시작</button><button class="btn" data-go="p1" data-scroll>파이썬 수업 시작</button></div>
+      </div>
+      <div class="rhythm">
+        <h2>일주일 수업의 흐름</h2>
+        <dl>
+          <dt>진도 1교시</dt><dd>질문으로 시작해 핵심을 배우고 실험실에서 확인하기</dd>
+          <dt>진도 2교시</dt><dd>배운 것을 적용하고 토의하며 설명 검증하기</dd>
+          <dt>파이썬</dt><dd>예측하기 → 실행하기 → 고치기 → 만들기</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="lessons">
+      <div class="container">
+        <h2>수업</h2>
+        <p class="lead">진도 수업은 챕터별 2시간 묶음, 파이썬 수업은 1시간 단위입니다. 파이썬은 설치 없이 이 화면에서 바로 실행됩니다.</p>
+        <div class="track-switch"><button data-track="progress">진도 · 주 2시간</button><button data-track="python">파이썬 · 주 1시간</button></div>
+        <div class="tabs" id="tabs"></div>
+        <article class="panel" id="panel"></article>
+      </div>
+    </section>
+
+    <section class="section alt" id="plan">
+      <div class="container">
+        <h2>17주 운영표</h2>
+        <p class="lead">밑줄이 있는 수업은 자료가 준비되어 있습니다. 시험과 학교 행사 일정에 맞춰 조정하세요.</p>
+        <div class="table-wrap"><table id="weeks"></table></div>
+      </div>
+    </section>
+
+    <section class="section" id="thinking">
+      <div class="container">
+        <h2>이 수업에서 가져갈 생각하는 원리</h2>
+        <p class="lead">용어와 문법은 다시 찾아볼 수 있습니다. 문제를 바라보는 방법은 오래 남습니다.</p>
+        <div class="principles" id="principles"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">씨마스 『정보』 교과서의 단원과 쪽수를 기준으로 재구성했습니다. 교과서 원문과 그림은 싣지 않았습니다.</div></footer>
+
+  <script src="data.js"></script>
+  <script src="data-unit2.js"></script>
+  <script src="data-python2.js"></script>
+  <script src="labs.js"></script>
+  <script src="labs-unit2.js"></script>
+  <script src="labs-python2.js"></script>
+  <script src="labs-cat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

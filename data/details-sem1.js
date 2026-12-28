@@ -200,7 +200,7 @@ window.LESSON_DETAILS = {
     codeExample: {
       title: 'MicroPython — 인체감지(PIR) 센서 기반 자동 전등 제어 패턴',
       lang: 'python',
-      code: `from machine import Pin\nimport time\n\npir = Pin(14, Pin.IN)      # 인체감지 센서 입력\nled = Pin(2, Pin.OUT)      # LED(전등) 출력\n\nwhile True:\n    if pir.value() == 1:   # 움직임 감지 시\n        led.value(1)       # 전등 켜기\n        print("사람 감지 → 전등 ON")\n    else:\n        led.value(0)       # 전등 끄기\n    time.sleep(0.5)`
+      code: `from machine import Pin\nimport time\n\npir = Pin(13, Pin.IN)      # 인체감지 센서 입력\nled = Pin(2, Pin.OUT)      # LED(전등) 출력\n\nwhile True:\n    if pir.value() == 1:   # 움직임 감지 시\n        led.value(1)       # 전등 켜기\n        print("사람 감지 → 전등 ON")\n    else:\n        led.value(0)       # 전등 끄기\n    time.sleep(0.5)`
     },
     quiz: [
       { q: '사물 인터넷 시스템에서 주변의 빛·온도·움직임을 감지해 전기 신호로 바꾸는 입력 장치는?', options: ['센서(Sensor)', '액추에이터(Actuator)', '라우터(Router)', '모니터(Monitor)'], ans: 0, exp: '센서는 외부 물리량을 감지하는 입력 장치이고, 액추에이터는 LED·모터처럼 결과를 물리적으로 실행하는 출력 장치입니다.' }

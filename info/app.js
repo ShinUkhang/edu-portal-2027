@@ -1,0 +1,144 @@
+(() => {
+  const D = window.INFO, L = D.lessons;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PYTHON = Object.keys(L).filter(k => L[k].track === '파이썬');
+  const isBlock = id => !!D.blocks[id];
+
+  // ---------- 파이썬 실행기 (Pyodide) ----------
+  const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+  // input()은 브라우저 입력 창으로 바꾸고, 반복문마다 시간을 확인해 3초가 넘으면 멈춘다(입력을 기다린 시간은 뺀다).
+  const HELPER = `
+import ast, builtins, sys, time, js
+
+class 반복멈춤(Exception):
+    pass
+
+_limit = {"end": 0}
+
+def _ask(message=""):
+    sys.stdout.flush()
+    start = time.time()
+    value = js.infoAsk(str(message))
+    _limit["end"] += time.time() - start
+    if value is None:
+        raise KeyboardInterrupt("입력을 취소했습니다")
+    print(f"{message}{value}")
+    return str(value)
+
+builtins.input = _ask
+
+def _tick():
+    if time.time() > _limit["end"]:
+        raise 반복멈춤("3초가 지나도 반복이 끝나지 않았습니다. 언제 끝나는지 확인하세요.")
+
+class _Guard(ast.NodeTransformer):
+    def _loop(self, node):
+        self.generic_visit(node)
+        call = ast.Expr(ast.Call(ast.Name("_tick", ast.Load()), [], []))
+        node.body.insert(0, ast.copy_location(call, node))
+        return node
+    visit_For = visit_While = _loop
+
+def _run(code):
+    tree = ast.fix_missing_locations(_Guard().visit(ast.parse(code, "<exec>")))
+    program = compile(tree, "<exec>", "exec")
+    _limit["end"] = time.time() + 3
+    exec(program, {"__name__": "__main__", "_tick": _tick})
+`;
+  let pyReady;
+  function loadPython() {
+    pyReady = pyReady || new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = PYODIDE + 'pyodide.js';
+      s.onload = () => window.loadPyodide({ indexURL: PYODIDE }).then(py => { py.runPython(HELPER, { filename: 'helper.py' }); ok(py); }).catch(fail);
+      s.onerror = () => fail(new Error('network'));
+      document.head.append(s);
+    }).catch(e => { pyReady = null; throw e; });
+    return pyReady;
+  }
+  const shorten = (lines, count) => count > 200 ? [...lines.slice(0, 100), `… (${(count - 100).toLocaleString()}줄 줄임)`] : lines;
+  async function runCode(box) {
+    const btn = box.querySelector('[data-run]'), out = box.querySelector('pre');
+    btn.disabled = true; out.className = '';
+    out.textContent = window.loadPyodide ? '실행 중입니다.' : '파이썬을 준비하고 있습니다. 처음에는 시간이 조금 걸립니다.';
+    let py;
+    try { py = await loadPython(); }
+    catch (e) { out.className = 'err'; out.textContent = '파이썬을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'; btn.disabled = false; return; }
+    const lines = []; let seen = 0, count = 0;
+    py.setStdout({ batched: t => { count++; if (lines.length < 5000) lines.push(t); } });
+    // 실행이 끝나야 결과가 화면에 나오므로, 지난 입력 뒤에 나온 출력을 입력 창에 함께 보여 준다.
+    window.infoAsk = message => { const v = prompt([...lines.slice(seen).slice(-10), message].join('\n')); seen = lines.length + 1; return v; };
+    const run = py.globals.get('_run');
+    try { run(box.querySelector('textarea').value); out.textContent = shorten(lines, count).join('\n') || '(출력이 없습니다. print()를 썼는지 확인하세요.)'; }
+    catch (e) {
+      const msg = String(e.message).trim().split('\n'), line = msg.filter(x => /File "<exec>", line \d+/.test(x)).pop();
+      out.className = 'err';
+      out.textContent = [...shorten(lines, count), (line ? line.match(/line (\d+)/)[1] + '번째 줄에서 멈췄습니다.' : '오류가 났습니다.'), msg[msg.length - 1]].join('\n');
+    } finally { run.destroy(); btn.disabled = false; }
+  }
+  // ---------- 조각 ----------
+  const claimHtml = c => `<div class="claim"><strong>검증 카드: 이 설명, 믿어도 될까?</strong><p>${esc(c.text)}</p>${c.code ? runner(['검증하기', '실행 전에 맞는지 판단하고, 고쳐서 다시 실행해 보세요.', c.code]) : ''}${c.show ? `<pre class="show">${esc(c.show)}</pre>` : ''}<details><summary>판단하고 나서 확인하기</summary><div class="answer">${esc(c.answer)}</div></details></div>`;
+  const quizHtml = (q, key) => `<div class="quiz" data-quiz="${key}"><b>${esc(q.q)}</b><div class="opts">${q.o.map((o, i) => `<button class="btn small" data-o="${i}">${esc(o)}</button>`).join('')}</div><div aria-live="polite"></div></div>`;
+  const moreHtml = m => `<h4>일찍 끝났을 때</h4><ol class="more">${m.map(([q, a]) => `<li>${esc(q)}<details><summary>답과 안내</summary><div class="answer">${esc(a)}</div></details></li>`).join('')}</ol>`;
+  function runner([step, ask, code, answer]) {
+    return `<div class="runner"><header><b>${esc(step)}</b><p>${esc(ask)}</p></header><textarea spellcheck="false" autocapitalize="off" aria-label="파이썬 코드" rows="${code.split('\n').length + 1}">${esc(code)}</textarea><div class="bar"><button class="btn primary small" data-run>실행하기</button><button class="btn small" data-reset="${esc(code)}">처음 코드로</button></div><pre aria-live="polite">실행 결과가 여기에 나옵니다.</pre>${answer ? `<details><summary>예측하고 나서 확인하기</summary><div class="answer">${esc(answer)}</div></details>` : ''}</div>`;
+  }
+  const practiceHtml = p => `<h4>${esc(p.title)}</h4><ol class="more">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${p.code ? `<pre class="show">${esc(p.code)}</pre>` : ''}<details><summary>해 보고 나서 확인하기</summary><div class="answer">${esc(p.answer)}</div></details>`;
+  const wiring = `<h4>회로 연결 (저항이 들어 있는 LED 모듈 기준)</h4><div class="table-wrap"><table><tr><th>장치</th><th>V (전원)</th><th>G (접지)</th><th>S (신호)</th></tr><tr><td>인체 감지 센서</td><td>VIN</td><td>GND</td><td><b>D13</b></td></tr><tr><td>LED</td><td>3V3</td><td>GND</td><td><b>D2</b></td></tr></table></div>`;
+
+  function body(id) {
+    const l = L[id];
+    return `<p class="question">${esc(l.question)}</p>
+      <ul class="goals">${l.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
+      <h4>핵심 정리</h4><div class="concepts">${l.concepts.map(([t, p]) => `<div><strong>${esc(t)}</strong><p>${esc(p)}</p></div>`).join('')}</div>
+      ${l.cases ? `<h4>사례로 따져 보기</h4><div class="table-wrap"><table><tr><th>사례</th><th>얻는 것</th><th>내주는 것</th><th>대처 방안</th></tr>${l.cases.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
+      ${l.wiring ? wiring : ''}
+      ${(l.labs || []).map(k => `<div data-lab="${k}"></div>`).join('')}
+      ${l.practice ? practiceHtml(l.practice) : ''}
+      ${l.code ? `<h4>코드 실습</h4>${l.code.map(runner).join('')}` : ''}
+      <h4>검증과 확인</h4>${claimHtml(l.claim)}${l.quiz.map((q, i) => quizHtml(q, id + ':' + i)).join('')}
+      <div class="tip"><b>교사용 메모</b><br>${esc(l.tip)}</div>`;
+  }
+
+  function render(id) {
+    const block = D.blocks[id], x = block || L[id];
+    const ids = block ? Object.keys(D.blocks) : PYTHON;
+    const unitOf = k => block ? D.blocks[k].chapter[0] : '';
+    $('#tabs').innerHTML = ids.map((k, i) => `${block && unitOf(k) !== unitOf(ids[i - 1] || k) || block && !i ? `<span class="unit">${unitOf(k)}단원</span>` : ''}<button data-go="${k}" aria-pressed="${k === id}">${block ? `${D.blocks[k].chapter} · ${esc(D.blocks[k].title)}` : `${i + 1}차시 · ${esc(L[k].title)}`}</button>`).join('');
+    document.querySelectorAll('[data-track]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.track === 'progress') === !!block));
+    const std = block ? [...new Set(block.parts.flatMap(p => L[p].std))] : x.std;
+    $('#panel').innerHTML = `<div class="panel-top"><div><div class="kicker">${block ? `챕터 ${x.chapter} · 2시간(100분)` : `파이썬 ${x.no}차시 · 50분`} · 교과서 ${esc(x.pages)}</div><h3>${esc(x.title)}</h3><p class="part-meta">성취기준 ${std.join(', ')}</p></div><div class="actions"><a class="btn" href="worksheet.html?id=${id}" target="_blank" rel="noopener">활동지 열기</a></div></div>` +
+      (block
+        ? `<div class="hours">${x.hours.map(([t, s]) => `<div class="hour"><h5>${esc(t)}</h5><ol>${s.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>`).join('')}</div>${x.parts.map(p => `<section class="part"><h3>${esc(L[p].title)}</h3><p class="part-meta">${esc(L[p].pages)} · 생각하는 원리: ${esc(L[p].thinking)}</p>${body(p)}</section>`).join('')}<section class="part">${moreHtml(x.more)}</section>`
+        : `<div class="hours one"><div class="hour wide"><h5>50분 수업 흐름</h5><ol>${x.timeline.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></div>${body(id)}${moreHtml(x.more)}`);
+    document.querySelectorAll('[data-lab]').forEach(el => window.INFO_LABS[el.dataset.lab](el));
+  }
+  const open = (id, scroll) => { history.replaceState(null, '', '#' + id); render(id); if (scroll) $('#lessons').scrollIntoView(); };
+
+  // ---------- 고정 영역 ----------
+  const cell = (id, text) => id ? `<button class="linkish" data-go="${id}" data-scroll>${esc(text)}</button>` : esc(text);
+  $('#weeks').innerHTML = `<tr><th>주</th><th>진도 (2시간)</th><th>파이썬 (1시간)</th></tr>` + D.progressWeeks.map(([c, t, p, id], i) => { const [pt, pp, pid] = D.pythonHours[i]; return `<tr><td>${i + 1}주</td><td><b>${c}</b> ${cell(id, t)} <small>${p}</small></td><td>${cell(pid, pt)} <small>${pp}</small></td></tr>`; }).join('');
+  $('#principles').innerHTML = D.principles.map(([t, p, w]) => `<div><h3>${esc(t)}</h3><p>${esc(p)}</p><small>${esc(w)}</small></div>`).join('');
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.go) open(t.dataset.go, 'scroll' in t.dataset);
+    else if (t.dataset.track) open(t.dataset.track === 'progress' ? 'b1' : 'p1');
+    else if ('run' in t.dataset) runCode(t.closest('.runner'));
+    else if ('reset' in t.dataset && t.closest('.runner')) t.closest('.runner').querySelector('textarea').value = t.dataset.reset;
+    else if (t.closest('[data-quiz]')) {
+      const box = t.closest('[data-quiz]'), [id, i] = box.dataset.quiz.split(':'), q = L[id].quiz[i], ok = +t.dataset.o === q.a;
+      box.querySelectorAll('button').forEach(b => b.classList.remove('ok', 'no'));
+      t.classList.add(ok ? 'ok' : 'no');
+      box.lastElementChild.innerHTML = `<div class="answer">${ok ? '맞았습니다. ' + esc(q.e) : '다시 생각해 보세요.'}</div>`;
+    } else if (t.id === 'teacher') { const on = document.body.classList.toggle('teacher'); t.setAttribute('aria-pressed', on); t.textContent = on ? '교사용 메모 숨기기' : '교사용 메모 보기'; }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || e.shiftKey || !e.target.matches('.runner textarea')) return;
+    e.preventDefault(); e.target.setRangeText('    ', e.target.selectionStart, e.target.selectionEnd, 'end');
+  });
+  const fromHash = () => { const h = location.hash.slice(1); return isBlock(h) || PYTHON.includes(h) ? h : null; };
+  window.addEventListener('hashchange', () => { const h = fromHash(); if (h) render(h); });
+  render(fromHash() || 'b1');
+})();
