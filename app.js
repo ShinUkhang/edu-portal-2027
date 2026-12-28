@@ -22,7 +22,7 @@
   function loadState() {
     const fallback = {
       portalTitle: '2027 정보·AI·수학 통합 수업 포털',
-      mode: 'teacher', // 'teacher' | 'student'
+      mode: 'student', // 'teacher' | 'student'. 처음 여는 사람은 학생 모드
       boardZoom: false,
       currentView: 'home', // 'home' | 'winter' | 'overview-eval' | 'subject:<id>'
       currentTab: 'lessons', // 'lessons' | 'labs' | 'plan' | 'assessment' | 'study'
@@ -199,6 +199,53 @@
       if (!el) return;
       el.classList.toggle('active', el.getAttribute('data-view') === state.currentView);
     });
+  }
+
+  // ==================== URL HASH (단원별 링크) ====================
+  // #info/1-1 → 정보 1-1, #info/labs → 정보 실습실, #info → 정보 목차
+  const HASH_TABS = ['labs', 'plan', 'assessment', 'study'];
+
+  function findLesson(subj, test) {
+    return subj.units.flatMap((u) => u.lessons).find(test);
+  }
+
+  function currentHash() {
+    if (state.currentView === 'home') return '';
+    if (!state.currentView.startsWith('subject:')) return state.currentView;
+    const subj = getSubject(state.currentView.replace('subject:', ''));
+    if (!subj) return '';
+    const hidden = state.mode === 'student' && state.currentTab === 'study';
+    if (HASH_TABS.includes(state.currentTab) && !hidden) return subj.id + '/' + state.currentTab;
+    const lesson = findLesson(subj, (l) => l.id === state.unitFilter);
+    return lesson ? subj.id + '/' + lesson.code : subj.id;
+  }
+
+  // 주소에 맞게 화면 상태를 바꾼다. 알 수 없는 주소면 false
+  function applyHash(hash) {
+    const [head, part] = hash.split('/');
+    if (!head) {
+      state.currentView = 'home';
+      return true;
+    }
+    if (head === 'winter' || head === 'overview-eval') {
+      state.currentView = state.mode === 'student' ? 'home' : head;
+      return true;
+    }
+    const subj = getSubject(head);
+    if (!subj) return false;
+    const lesson = part && findLesson(subj, (l) => l.code === part);
+    state.currentView = 'subject:' + subj.id;
+    state.currentTab = HASH_TABS.includes(part) ? part : 'lessons';
+    if (state.mode === 'student' && state.currentTab === 'study') state.currentTab = 'lessons';
+    state.unitFilter = lesson ? lesson.id : 'all';
+    return true;
+  }
+
+  function syncHash(replace) {
+    const next = currentHash();
+    if (location.hash.slice(1) === next) return;
+    if (replace) location.replace('#' + next);
+    else location.hash = next;
   }
 
   function navigate(view, tab, lessonId) {
@@ -532,7 +579,7 @@
         ${labs.length ? `<button class="tab-btn ${tab === 'labs' ? 'active' : ''}" data-switch-tab="labs">🧪 인터랙티브 실습실 (${labs.length})</button>` : ''}
         <button class="tab-btn ${tab === 'plan' ? 'active' : ''}" data-switch-tab="plan">📋 교수학습·평가 계획</button>
         <button class="tab-btn ${tab === 'assessment' ? 'active' : ''}" data-switch-tab="assessment">🎯 수행평가 · 최소성취 · 세특</button>
-        <button class="tab-btn teacher-only ${tab === 'study' ? 'active' : ''}" data-switch-tab="study">❄️ 겨울방학 연구 노트</button>
+        ${state.mode === 'student' ? '' : `<button class="tab-btn ${tab === 'study' ? 'active' : ''}" data-switch-tab="study">❄️ 겨울방학 연구 노트</button>`}
       </nav>
 
       ${tabBody}
@@ -1120,14 +1167,36 @@
     const dropdown = document.getElementById('searchDropdown');
     if (!input || !dropdown) return;
 
+    // '사물인터넷'과 '사물 인터넷'을 모두 찾도록 띄어쓰기를 무시한다
+    const norm = (t) => t.toLowerCase().replace(/\s+/g, '');
+    let hits = [];
+    let active = 0;
+
+    const setActive = (i) => {
+      active = i;
+      dropdown.querySelectorAll('.search-hit').forEach((el, idx) => el.classList.toggle('active', idx === i));
+      const el = dropdown.querySelector('.search-hit.active');
+      if (el) el.scrollIntoView({ block: 'nearest' });
+    };
+
+    const openHit = (h) => {
+      if (!h) return;
+      hits = [];
+      dropdown.classList.add('hidden');
+      input.value = '';
+      input.blur();
+      navigate('subject:' + h.subjId, h.tab, h.lessonId);
+    };
+
     input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
+      const q = norm(input.value);
+      hits = [];
       if (!q) {
         dropdown.classList.add('hidden');
         dropdown.innerHTML = '';
         return;
       }
-      const hits = SEARCH_INDEX.filter((it) => it.text.toLowerCase().includes(q)).slice(0, 12);
+      hits = SEARCH_INDEX.filter((it) => norm(it.text).includes(q)).slice(0, 12);
       if (!hits.length) {
         dropdown.innerHTML = '<div class="search-hit"><div class="search-hit-title" style="color:var(--muted);">검색 결과가 없습니다.</div></div>';
       } else {
@@ -1139,15 +1208,32 @@
           </div>
         `).join('');
         dropdown.querySelectorAll('.search-hit').forEach((el, idx) => {
-          el.addEventListener('click', () => {
-            const h = hits[idx];
-            dropdown.classList.add('hidden');
-            input.value = '';
-            navigate('subject:' + h.subjId, h.tab, h.lessonId);
-          });
+          el.addEventListener('click', () => openHit(hits[idx]));
         });
+        setActive(0);
       }
       dropdown.classList.remove('hidden');
+    });
+
+    // Enter: 고른 결과 열기, ↑↓: 고르기, Esc: 닫기
+    let enterWhileComposing = false;
+    input.addEventListener('keydown', (e) => {
+      if (e.isComposing) { // 한글을 조합하는 중이면 글자가 완성된 뒤에 연다
+        enterWhileComposing = e.code === 'Enter' || e.code === 'NumpadEnter';
+        return;
+      }
+      if (dropdown.classList.contains('hidden') || !hits.length) return;
+      if (e.key === 'Enter') openHit(hits[active]);
+      else if (e.key === 'ArrowDown') setActive((active + 1) % hits.length);
+      else if (e.key === 'ArrowUp') setActive((active + hits.length - 1) % hits.length);
+      else if (e.key === 'Escape') dropdown.classList.add('hidden');
+      else return;
+      e.preventDefault();
+    });
+    input.addEventListener('compositionend', () => {
+      if (!enterWhileComposing) return;
+      enterWhileComposing = false;
+      setTimeout(() => openHit(hits[active]), 0);
     });
 
     document.addEventListener('click', (e) => {
@@ -1562,6 +1648,7 @@
     }
 
     bindCanvasEvents();
+    syncHash();
   }
 
   // ==================== STATIC TOPBAR / SIDEBAR CONTROLS ====================
@@ -1668,6 +1755,19 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initControls();
+    if (location.hash.length > 1) applyHash(location.hash.slice(1));
+    syncHash(true);
     render();
+    window.addEventListener('hashchange', () => {
+      const hash = location.hash.slice(1);
+      if (hash === currentHash()) return;
+      if (applyHash(hash)) {
+        saveState();
+        render();
+        window.scrollTo(0, 0);
+      } else {
+        syncHash(true);
+      }
+    });
   });
 })();
