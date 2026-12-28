@@ -18,6 +18,7 @@
   <script src="data-python3.js"></script>
   <script src="data-unit4.js"></script>
   <script src="data-unit5.js"></script>
+  <script src="data-ai.js"></script>
   <script>
     (() => {
       const D = window.INFO, asked = new URLSearchParams(location.search).get('id');
@@ -27,12 +28,12 @@
       const lines = n => '<div class="line"></div>'.repeat(n);
       const el = document.getElementById('sheet'), key = document.getElementById('key');
       document.getElementById('back').href = 'index.html#' + id;
-      const head = block ? `정보 ${block.chapter} · ${block.title}` : `파이썬 ${x.no}차시 · ${x.title}`;
+      const head = block ? `${block.deep ? `인공지능 심화 ${block.deep}` : `정보 ${block.chapter}`} · ${block.title}` : `파이썬 ${x.no}차시 · ${x.title}`;
       document.title = head + ' 활동지';
       const draw = () => {
         const k = key.checked; let n = 0;
         const q = (text, ans, rows, code) => `<div class="q"><b>${++n}.</b> ${esc(text)}${code ? `<pre>${esc(code)}</pre>` : ''}${k ? `<p class="key">${esc(ans)}</p>` : lines(rows)}</div>`;
-        el.innerHTML = `<h1>${esc(head)}</h1><p>교과서 ${esc(x.pages)}</p><div class="who"><span>2학년 ____반 ____번</span><span>이름 ______________</span></div>` +
+        el.innerHTML = `<h1>${esc(head)}</h1><p>${x.deep ? '' : '교과서 '}${esc(x.pages)}</p><div class="who"><span>2학년 ____반 ____번</span><span>이름 ______________</span></div>` +
           parts.map(p => { const l = D.lessons[p];
             return `<h2>${block ? esc(l.title) + ' · ' : ''}${esc(l.question)}</h2>` +
               (l.code ? l.code.slice(0, 2).map(c => q(c[0] + ': ' + c[1], c[3], 2, c[2])).join('') : '') +

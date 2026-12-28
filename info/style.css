@@ -267,3 +267,12 @@ pre.show { font-family: var(--mono); font-size: .88rem; background: #0f172a; col
 .u-msg { background: #f1f5f9; border-radius: 14px; padding: 16px; max-width: 520px; line-height: 2.1; } .u-msg > small { display: block; color: var(--muted); }
 .u-msg button { font: inherit; text-align: left; border: 0; border-bottom: 2px dotted #64748b; background: none; padding: 2px 3px; cursor: pointer; overflow-wrap: anywhere; } .u-msg .hit { background: #fecaca; } .u-msg .meh { background: #e2e8f0; }
 .lab input[type=range] { max-width: 100%; }
+
+/* 인공지능 심화 */
+.toc ol + h3 { margin-top: 28px; } .toc h3 + ol { margin-top: 12px; }
+.a-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin: 10px 0; }
+.a-row figure { margin: 0; } .a-row figcaption { font-size: .84rem; color: var(--muted); margin-top: 4px; }
+.a-img { display: grid; grid-template-columns: repeat(var(--w), 34px); gap: 2px; }
+.a-img > * { height: 34px; display: grid; place-items: center; font-family: var(--mono); font-size: .74rem; font-weight: 600; border: 1px solid #cbd5e1; border-radius: 4px; padding: 0; }
+.a-img button { cursor: pointer; } .a-img .on { outline: 3px solid #1d4ed8; outline-offset: -2px; }
+.a-img.big { grid-template-columns: repeat(var(--w), 40px); } .a-img.big > * { height: 40px; }

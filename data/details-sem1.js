@@ -365,6 +365,7 @@ window.LESSON_DETAILS = {
 
   // ==================== 2학년 1학기: 인공지능 수학 ====================
   'am-1-1': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m1">퍼셉트론</a></div></div>',
     labId: 'am-perceptron',
     flow: [
       { phase: '도입 (5분)', text: '영화 속 AI와 현실 AI 비교 — 컴퓨터의 인지·추론·판단 뒤에 벡터·행렬·확률·미분이 숨어 있음을 안내' },
@@ -394,6 +395,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-2-1': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m2">텍스트 분석</a></div></div>',
     labId: 'am-text',
     flow: [
       { phase: '도입 (5분)', text: '컴퓨터는 한글 문장을 그대로 이해하지 못하므로 “단어를 숫자(집합·벡터)로 바꾸는 규칙”이 필요함을 동기 유발' },
@@ -408,6 +410,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-2-2': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m2">텍스트 분석</a></div></div>',
     labId: 'am-text',
     flow: [
       { phase: '도입 (5분)', text: '영화 리뷰의 긍정/부정 자동 분류와 추천 시스템의 문서 유사도 원리 소개' },
@@ -423,6 +426,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-3-1': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m3">이미지 처리</a></div></div>',
     labId: 'am-matrix',
     flow: [
       { phase: '도입 (5분)', text: '디지털 사진을 확대하면 보이는 작은 네모(픽셀)가 곧 행렬의 성분(0~255 정수)임을 시각화' },
@@ -437,6 +441,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-3-2': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m1">퍼셉트론</a> <a class="btn sm primary" href="info/index.html#m3">이미지 처리</a></div></div>',
     labId: 'am-matrix',
     flow: [
       { phase: '도입 (5분)', text: '손글씨 숫자 이미지를 인공지능이 자동으로 분류할 때 “행렬 간 차이”와 “특징 필터”를 쓰는 원리 소개' },
@@ -464,6 +469,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-4-2': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m4">경사하강법과 활성화 함수</a></div></div>',
     labId: 'am-gd',
     flow: [
       { phase: '도입 (5분)', text: '수많은 후보 추세선 중 “가장 오차가 작은 단 하나의 최적 추세선”을 수학적으로 찾는 방법 질문' },
@@ -479,6 +485,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-5-1': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m5">모델 만들고 평가하기</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '실시간 교통 도로 상황 예측, 단어 임베딩(한국-서울+도쿄=일본) 등 수학이 합리적 의사 결정에 쓰이는 사례 탐색' },
       { phase: '전개 (35분)', text: 'AI 윤리의 수학적 탐색 토의 → 5단계 인공지능 수학 탐구 프로젝트(주제선정-자료수집-수학원리 적용-탐구수행-발표) 실행' },
