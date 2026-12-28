@@ -37,7 +37,12 @@
 
   // 제미나이가 그린 고양이 다섯 장. 발끝(y = 27)과 몸 크기가 같아 보이도록 높이와 자리를 맞춘다.
   const pose = (name, x, w, h) => `<image class="p-${name}" href="img/cat-${name}.png" x="${x}" y="${27 - h}" width="${w}" height="${h}"/>`;
-  const CAT = `<g data-flip><g class="cat" data-pose="stand">${pose('stand', -45, 90, 80)}${pose('walk1', -45, 91, 80)}${pose('walk2', -45, 92, 80)}${pose('ask', -45, 96, 80)}${pose('collar', -45, 115, 86)}</g></g>`;
+  const CAT = `<ellipse class="shade" cy="27" rx="38" ry="4"/><g data-flip><g class="cat" data-pose="stand">${pose('stand', -45, 90, 80)}${pose('walk1', -45, 91, 80)}${pose('walk2', -45, 92, 80)}${pose('ask', -45, 96, 80)}${pose('collar', -45, 115, 86)}</g></g>`;
+
+  const PACE = 11, HOLD = 1400; // 1칸에 걸리는 시간, 목걸이를 바꾸며 서 있는 시간(밀리초)
+  const ANSWER = { same: { at: 'translate(212 306)', t: '저예요, BB!' }, diff: { at: 'translate(460 176)', t: 'R1이요!' } };
+  const walkTime = s => s.path.slice(1).reduce((t, p, i) => t + Math.hypot(AT[p][0] - AT[s.path[i]][0], AT[p][1] - AT[s.path[i]][1]) * PACE, s.swap ? HOLD : 0);
+  const sceneTime = s => Math.max(walkTime(s) + 1500, 2000 + s.d.length * 75);
 
   function cat(el) {
     const $ = box(el, '우편배달 고양이', '고양이는 패킷입니다. 조끼의 IP 주소는 최종 목적지, 목걸이의 맥 주소는 바로 다음에 들를 곳을 알려 줍니다.',
@@ -53,14 +58,15 @@
         ${house('me', 90, 118, '우리 집', MY, 'AA', '#2563eb')}${house('friend', 90, 308, '친구 집', FR, 'BB', '#0891b2')}${house('dst', 830, 118, '2반 서버', DST, 'CC', '#16a34a')}${house('etc', 830, 308, '2반 학생', '192.168.2.40', 'DD', '#65a30d')}
         ${sw('sw1', 265, 225)}${sw('sw2', 655, 225)}
         <g data-n="rt"><rect class="glow" x="366" y="184" width="188" height="128" rx="12"/><rect x="418" y="196" width="84" height="54" rx="8" fill="#7c3aed"/><text x="460" y="229" class="nm" style="fill:#fff">라우터</text><text x="460" y="268" class="nm">게이트웨이(출입문)</text><text x="460" y="286" class="mct">1반 쪽 192.168.1.1 · 맥 R1</text><text x="460" y="303" class="mct">2반 쪽 192.168.2.1 · 맥 R2</text></g>
+        <g class="talk" data-ask1><rect x="236" y="104" width="120" height="28" rx="9"/><text x="296" y="123">맥 주소가 뭐예요?</text></g><g class="talk late" data-ans><rect x="-48" y="-19" width="96" height="28" rx="9"/><text></text></g>
         <g data-cat>${CAT}<g transform="translate(0 -80)"><rect x="-78" y="-23" width="156" height="43" rx="9" fill="#fff" stroke="#475569" stroke-width="1.500"/><text y="-6" class="ipt" data-bi></text><text y="12" class="mct" data-bm></text></g></g>
       </svg></div>
-      <div class="row"><button class="btn small" data-prev>이전</button><button class="btn primary small" data-next>다음</button><button class="btn small" data-again>이 장면 다시 보기</button></div>
+      <div class="row"><button class="btn small" data-play>▶ 영상처럼 이어 보기</button><button class="btn small" data-prev>이전</button><button class="btn primary small" data-next>다음</button><button class="btn small" data-again>이 장면 다시 보기</button><a class="btn small" data-film download>동영상 파일 받기 (MP4)</a></div>
       <div class="out" data-o aria-live="polite"></div>
       <div class="table-wrap"><table class="cat-tag"><tr><th>고양이가 단 이름표</th><th>보내는 쪽</th><th>받는 쪽</th><th>출발할 때와 비교</th></tr><tr data-ri></tr><tr data-rm></tr></table></div>`);
 
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let key = 'same', n = 0, solved = false, run = 0;
+    let key = 'same', n = 0, solved = false, run = 0, timer = 0;
     const put = ([x, y]) => $('[data-cat]').setAttribute('transform', `translate(${x} ${y})`);
     const look = name => { $('[data-pose]').dataset.pose = name; };
     // 장면마다 처음 자세(first)로 잠깐 서 있다가 걷고, 다 걸으면 멈춘 자세가 된다.
@@ -70,7 +76,7 @@
       look(first);
       if (calm || pts.length < 2) return put(pts[pts.length - 1]);
       put(pts[0]);
-      let wait = first === 'stand' ? 0 : 1400;
+      let wait = first === 'stand' ? 0 : HOLD;
       const face = () => $('[data-flip]').setAttribute('transform', pts[i + 1][0] < pts[i][0] ? 'scale(-1 1)' : '');
       face();
       const frame = now => {
@@ -78,12 +84,18 @@
         if (start === null) start = now;
         if (wait) { if (now - start < wait) return requestAnimationFrame(frame); wait = 0; start = now; }
         look('walk');
-        const [a, b] = [pts[i], pts[i + 1]], ms = Math.hypot(b[0] - a[0], b[1] - a[1]) * 9, k = Math.min(1, (now - start) / ms);
+        const [a, b] = [pts[i], pts[i + 1]], ms = Math.hypot(b[0] - a[0], b[1] - a[1]) * PACE, k = Math.min(1, (now - start) / ms);
         put([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
         if (k === 1) { i++; start = null; if (i === pts.length - 1) return look('stand'); face(); }
         requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
+    };
+    // 이어 보기: 걷는 시간과 글을 읽을 시간을 따져 다음 장면으로 넘긴다.
+    const stop = () => { clearTimeout(timer); timer = 0; $('[data-play]').textContent = '▶ 영상처럼 이어 보기'; };
+    const play = () => {
+      draw(); $('[data-play]').textContent = '⏸ 멈추기';
+      timer = setTimeout(() => { if (n === MISSIONS[key].steps.length - 1) return stop(); n++; play(); }, sceneTime(MISSIONS[key].steps[n]));
     };
     const draw = () => {
       const m = MISSIONS[key], s = m.steps[n], to = m.to.split('.'), me = MY.split('.');
@@ -100,6 +112,9 @@
       $('[data-bm]').textContent = `맥 → ${mac[1]}`;
       el.querySelectorAll('[data-n]').forEach(g => g.classList.toggle('on', solved && s.hi.includes(g.dataset.n)));
       $('[data-ring]').classList.toggle('on', solved && !!s.ring);
+      $('[data-ask1]').classList.toggle('on', solved && !!s.ring); $('[data-ans]').classList.toggle('on', solved && !!s.ring);
+      $('[data-ans]').setAttribute('transform', ANSWER[key].at); $('[data-ans] text').textContent = ANSWER[key].t;
+      $('[data-film]').href = `video/cat-${key}.mp4`;
       // 답장은 첫 답장 장면과, 가는 길은 처음 정해진 맥 주소와 비교한다.
       const base = m.steps.find(x => !!x.back === !!s.back && x.mac[1] !== '?').mac, changed = mac[1] !== '?' && mac.join() !== base.join();
       $('[data-ri]').innerHTML = `<th>조끼 · IP 주소</th><td>${ip[0]}</td><td>${ip[1]}</td><td>${s.back ? '답장이라 서로 바뀜' : '그대로'}</td>`;
@@ -108,16 +123,19 @@
       say($('[data-o]'), `${s.t}\n${s.d}`, n === m.steps.length - 1 ? 'good' : '');
       walk(s.path, s.ring ? 'ask' : s.swap ? 'collar' : 'stand');
     };
-    el.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { key = b.dataset.m; n = 0; solved = false; draw(); }));
+    el.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { stop(); key = b.dataset.m; n = 0; solved = false; draw(); }));
     el.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => {
+      stop();
       if (b.dataset.g !== key) return say($('[data-o]'), key === 'same' ? '마지막 칸은 마스크가 0이라 비교하지 않습니다. 앞의 세 칸만 다시 보세요.' : '세 번째 칸을 다시 보세요. 마스크가 255인데 숫자가 서로 다릅니다.', 'bad');
       solved = true; draw(); $('[data-next]').focus({ preventScroll: true });
     }));
-    $('[data-prev]').addEventListener('click', () => { n--; draw(); });
-    $('[data-next]').addEventListener('click', () => { n++; draw(); });
-    $('[data-again]').addEventListener('click', draw);
+    $('[data-prev]').addEventListener('click', () => { stop(); n--; draw(); });
+    $('[data-next]').addEventListener('click', () => { stop(); n++; draw(); });
+    $('[data-again]').addEventListener('click', () => { stop(); draw(); });
+    $('[data-play]').addEventListener('click', () => { if (timer) return stop(); if (!solved || n === MISSIONS[key].steps.length - 1) n = 0; solved = true; play(); });
     draw();
   }
 
   window.INFO_LABS.cat = cat;
+  window.INFO_LABS.catFilm = { AT, MISSIONS, ANSWER, PACE, HOLD, walkTime, sceneTime };
 })();

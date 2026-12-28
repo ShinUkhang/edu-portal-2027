@@ -167,12 +167,21 @@ pre.show { font-family: var(--mono); font-size: .88rem; background: #0f172a; col
 .cat-map [data-ring].on circle + circle { animation-delay: 1.2s; }
 @keyframes cat-ring { from { r: 20px; opacity: .9; } to { r: 420px; opacity: .1; } }
 .cat-map .cat image { display: none; }
-.cat-map [data-pose=stand] .p-stand, .cat-map [data-pose=ask] .p-ask, .cat-map [data-pose=collar] .p-collar, .cat-map [data-pose=walk] .p-walk1, .cat-map [data-pose=walk] .p-walk2 { display: inline; }
-.cat-map [data-pose=walk] { animation: cat-bob .24s ease-in-out infinite alternate; }
-.cat-map [data-pose=walk] .p-walk1 { animation: cat-swap .48s step-end infinite; }
-.cat-map [data-pose=walk] .p-walk2 { animation: cat-swap .48s step-end -.24s infinite; }
-@keyframes cat-bob { to { transform: translateY(-3px); } }
-@keyframes cat-swap { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.cat-map [data-pose=stand] .p-stand, .cat-map [data-pose=ask] .p-ask, .cat-map [data-pose=collar] .p-collar, .cat-map [data-pose=walk] :is(.p-walk1, .p-walk2, .p-stand) { display: inline; }
+/* 걷기: 발 벌림 → 모음 → 반대로 벌림 → 모음 */
+.cat-map [data-pose=walk] { animation: cat-bob .32s ease-in-out infinite; }
+.cat-map [data-pose=walk] .p-walk1 { animation: cat-wide .64s step-end infinite; }
+.cat-map [data-pose=walk] .p-walk2 { animation: cat-wide .64s step-end -.32s infinite; }
+.cat-map [data-pose=walk] .p-stand { animation: cat-pass .32s step-end infinite; }
+.cat-map [data-pose=ask] { animation: cat-call .5s ease-in-out infinite alternate; }
+@keyframes cat-wide { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes cat-pass { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes cat-bob { 0%, 100% { transform: translateY(0); } 70% { transform: translateY(-4px); } }
+@keyframes cat-call { to { transform: translateY(-3px) rotate(-3deg); } }
+@keyframes cat-pop { from { opacity: 0; } to { opacity: 1; } }
+.cat-map .shade { fill: #0f172a; opacity: .14; }
+.cat-map .talk { display: none; } .cat-map .talk.on { display: inline; animation: cat-pop .3s both; } .cat-map .talk.late.on { animation-delay: 1.8s; }
+.cat-map .talk rect { fill: #fffbeb; stroke: #f59e0b; stroke-width: 2; } .cat-map .talk text { font-weight: 700; font-size: 13px; }
 .cat-ip { max-width: 560px; } .cat-ip td { text-align: center; font-family: var(--mono); }
 .same { background: #dcfce7; } .diff { background: #fee2e2; font-weight: 700; }
 .cat-tag { margin-top: 10px; }
