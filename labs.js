@@ -12,7 +12,7 @@
     'info': [
       { id: 'info-google-flow', unit: 'Ⅰ-1', title: '🏫 우리 학교 PC에서 구글(google.com) 접속하기 (6단계)', desc: '학교 컴퓨터의 네트워크 설정 화면을 본뜬 예시(IPv4·서브넷 마스크·게이트웨이·DNS·IPv6·MAC)을 바탕으로 google.com에 접속되는 6단계 과정을 단계별로 추적합니다.' },
       { id: 'info-network', unit: 'Ⅰ-1', title: 'IPv4(32비트) & IPv6(128비트) 실시간 비트 계산기', desc: 'IPv4 4개 옥텟(0~255)을 8비트 2진수 자릿값(128·64·…·1)으로 직접 켜고 끄며 계산하고, IPv6 16진수 블록의 16비트·128비트 구조를 체험합니다.' },
-      { id: 'info-iot', unit: 'Ⅰ-2', title: '스마트 교실 IoT 센서·액추에이터 시뮬레이터', desc: '인체감지(PIR)·조도·온도 센서 입력에 따라 LED·환기팬이 자동 제어되는 MicroPython 로직을 실시간으로 체험합니다.' },
+      { id: 'info-iot', unit: 'Ⅰ-2', title: '스마트 교실 IoT 센서·액추에이터 시뮬레이터', desc: '인체감지(PIR)·조도·온도 센서 입력에 따라 LED·환기팬이 자동 제어되는 파이썬 로직을 실시간으로 체험합니다.' },
       { id: 'info-crypto', unit: 'Ⅱ-1', title: '데이터 압축(RLE) & 시저 암호 체험기', desc: '런렝스(RLE) 무손실 압축률과 시저 치환 암호의 암호화·복호화 과정을 실시간으로 실험합니다.' },
       { id: 'info-sort', unit: 'Ⅲ-1', title: '정렬(버블/삽입) & 탐색(순차/이진) 시각화 스텝퍼', desc: '정렬과 탐색 알고리즘의 단계별 동작과 비교·교환 횟수를 막대 그래프로 비교 분석합니다.' }
     ],
@@ -467,7 +467,7 @@
       <div class="lab-box" data-lab-mount="info-iot">
         <div class="lab-head">
           <strong>🔌 스마트 교실 IoT 센서·액추에이터 시뮬레이터 (Ⅰ-2)</strong>
-          <span class="pill">입력(센서) → 처리(ESP32) → 출력(액추에이터)</span>
+          <span class="pill">입력(센서) → 처리(라즈베리 파이) → 출력(액추에이터)</span>
         </div>
         <div class="lab-grid-2">
           <div class="lab-panel">
@@ -489,7 +489,7 @@
             </div>
           </div>
           <div class="lab-panel">
-            <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:700;">실시간 MicroPython 제어 로직 실행 상태</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:700;">실시간 파이썬 제어 로직 실행 상태</div>
             <pre class="code-pre" data-iot-code></pre>
           </div>
         </div>

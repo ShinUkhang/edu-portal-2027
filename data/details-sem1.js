@@ -211,20 +211,20 @@ window.LESSON_DETAILS = {
     labId: 'info-iot',
     flow: [
       { phase: '도입 (5분)', text: '빈 교실의 켜진 전등·냉난방기 낭비 사례를 제시하며 사물 인터넷(IoT) 필요성 동기 유발' },
-      { phase: '전개 (35분)', text: 'IoT 4요소(센서·제어·출력·통신) 분석 → 인터랙티브 IoT 시뮬레이터 & MicroPython(LED/PIR) 실습 → 스마트 교실 설계' },
+      { phase: '전개 (35분)', text: 'IoT 4요소(센서·제어·출력·통신) 분석 → 인터랙티브 IoT 시뮬레이터 & 라즈베리 파이 파이썬(LED/PIR) 실습 → 스마트 교실 설계' },
       { phase: '정리 (10분)', text: 'IoT 도입의 편의성과 프라이버시·보안 이슈 토의 및 수행계획서(pp.42~43) 안내' }
     ],
     deepNotes: [
-      { title: '사물 인터넷(IoT) 4단계 동작 구조', items: ['입력(센서): 온도·조도·인체감지(PIR)·초음파 등 물리적 환경 신호 감지', '처리(마이크로컨트롤러): ESP32/마이크로비트 등이 조건 로직 판단', '출력(액추에이터): LED·모터·부저·릴레이 등으로 물리적 동작 수행', '통신(네트워크): Wi-Fi/블루투스로 스마트폰·클라우드와 실시간 데이터 연동'] }
+      { title: '사물 인터넷(IoT) 4단계 동작 구조', items: ['입력(센서): 온도·조도·인체감지(PIR)·초음파 등 물리적 환경 신호 감지', '처리(제어 보드): 라즈베리 파이가 조건 로직 판단', '출력(액추에이터): LED·모터·부저·릴레이 등으로 물리적 동작 수행', '통신(네트워크): Wi-Fi/블루투스로 스마트폰·클라우드와 실시간 데이터 연동'] }
     ],
     codeExample: {
-      title: 'MicroPython — 인체감지(PIR) 센서 기반 자동 전등 제어 패턴',
+      title: '라즈베리 파이 — 인체감지(PIR) 센서 기반 자동 전등 제어 패턴',
       lang: 'python',
-      code: `# 내장 LED 핀 번호는 보드마다 다릅니다(2번이 아닐 수 있음).\n# 인체감지 센서는 전원을 켠 뒤 1분 안팎이 지나야 안정됩니다.\n# 감지 유지 시간은 센서의 가변저항을 돌려 조절합니다.\nfrom machine import Pin\nimport time\n\npir = Pin(13, Pin.IN)      # 인체감지 센서 입력\nled = Pin(2, Pin.OUT)      # LED(전등) 출력\n\nwhile True:\n    if pir.value() == 1:   # 움직임 감지 시\n        led.value(1)       # 전등 켜기\n        print("사람 감지 → 전등 ON")\n    else:\n        led.value(0)       # 전등 끄기\n    time.sleep(0.5)`
+      code: `# 괄호 안의 수는 핀의 위치가 아니라 GPIO 번호입니다.\n# 인체감지 센서는 전원을 켠 뒤 1분 안팎이 지나야 안정됩니다.\n# 감지 유지 시간은 센서의 가변저항을 돌려 조절합니다.\nfrom gpiozero import LED, MotionSensor\nfrom time import sleep\n\npir = MotionSensor(17)     # 인체감지 센서 입력\nled = LED(18)              # LED(전등) 출력\n\nwhile True:\n    if pir.value == 1:     # 움직임 감지 시\n        led.on()           # 전등 켜기\n        print("사람 감지 → 전등 ON")\n    else:\n        led.off()          # 전등 끄기\n    sleep(0.5)`
     },
     quiz: [
       { q: '사물 인터넷 시스템에서 주변의 빛·온도·움직임을 감지해 전기 신호로 바꾸는 입력 장치는?', options: ['센서(Sensor)', '액추에이터(Actuator)', '라우터(Router)', '모니터(Monitor)'], ans: 0, exp: '센서는 외부 물리량을 감지하는 입력 장치이고, 액추에이터는 LED·모터처럼 결과를 물리적으로 실행하는 출력 장치입니다.' },
-      { q: '스마트 화분이 흙이 마르면 물을 준다. 동작 순서를 바르게 나열한 것은?', options: ['펌프 작동 → 수분 측정 → 물이 필요한지 판단', '수분 측정 → 물이 필요한지 판단 → 펌프 작동', '물이 필요한지 판단 → 펌프 작동 → 수분 측정', '수분 측정 → 펌프 작동 → 물이 필요한지 판단'], ans: 1, exp: '센서로 입력을 받고(수분 측정), 마이크로컨트롤러가 처리하고(판단), 액추에이터가 출력합니다(펌프 작동). 통신을 더하면 스마트폰으로 상태를 볼 수 있습니다.' },
+      { q: '스마트 화분이 흙이 마르면 물을 준다. 동작 순서를 바르게 나열한 것은?', options: ['펌프 작동 → 수분 측정 → 물이 필요한지 판단', '수분 측정 → 물이 필요한지 판단 → 펌프 작동', '물이 필요한지 판단 → 펌프 작동 → 수분 측정', '수분 측정 → 펌프 작동 → 물이 필요한지 판단'], ans: 1, exp: '센서로 입력을 받고(수분 측정), 제어 보드가 처리하고(판단), 액추에이터가 출력합니다(펌프 작동). 통신을 더하면 스마트폰으로 상태를 볼 수 있습니다.' },
       { q: '교실에 사람이 있는지 확인해 전등을 끄는 시스템을 만들려고 한다. 사생활 침해 걱정을 가장 줄이는 방법은?', options: ['카메라로 교실을 계속 녹화한다', '학생의 스마트폰 위치를 수집한다', '마이크로 대화를 녹음해 판단한다', '누구인지 알 수 없는 인체 감지 센서를 쓴다'], ans: 3, exp: '목적에 꼭 필요한 데이터만 모으는 것이 원칙입니다. 전등을 끄는 데는 사람이 있는지만 알면 되고, 누구인지는 필요하지 않습니다.' },
       { q: '어두운 복도에 사람이 지나갈 때만 불을 켜려고 한다. 가장 알맞은 장치의 조합은?', options: ['조도 센서 + 인체 감지 센서 + LED', '온도 센서 + 부저', '수분 센서 + 펌프', '초음파 센서 + 스피커'], ans: 0, exp: '어두운지는 조도 센서로, 사람이 있는지는 인체 감지 센서로 확인하고 LED로 불을 켭니다. 조건이 두 가지이므로 센서도 두 가지가 필요합니다.' }
     ]
@@ -382,7 +382,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-1-2': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a3b">빅데이터와 편향</a></div></div>',
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a3b">빅데이터와 편향</a> <a class="btn sm primary" href="aimath/index.html#r1">Ⅰ단원 마무리</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '맞춤형 복지 정책 예측 사례로 빅데이터가 사회 문제를 해결하는 방식 소개' },
       { phase: '전개 (35분)', text: '정형·비정형 데이터와 빅데이터 5V(규모·속도·다양성·정확성·가치) 정리 → 불균형·사회적 차별 데이터 편향성 사례 분석' },
@@ -396,7 +396,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-2-1': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m2">텍스트 분석</a></div></div>',
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a4">문장을 집합과 벡터로</a> <a class="btn sm primary" href="aimath/index.html#a5">TF-IDF로 핵심어 찾기</a> <a class="btn sm" href="info/index.html#m2">심화: 텍스트 분석</a></div></div>',
     labId: 'am-text',
     flow: [
       { phase: '도입 (5분)', text: '컴퓨터는 한글 문장을 그대로 이해하지 못하므로 “단어를 숫자(집합·벡터)로 바꾸는 규칙”이 필요함을 동기 유발' },
@@ -411,7 +411,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-2-2': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m2">텍스트 분석</a></div></div>',
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a6">감성 점수와 자카드 유사도</a> <a class="btn sm primary" href="aimath/index.html#a7">유클리드와 코사인 유사도</a> <a class="btn sm" href="info/index.html#m2">심화: 텍스트 분석</a></div></div>',
     labId: 'am-text',
     flow: [
       { phase: '도입 (5분)', text: '영화 리뷰의 긍정/부정 자동 분류와 추천 시스템의 문서 유사도 원리 소개' },

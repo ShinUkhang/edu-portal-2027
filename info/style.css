@@ -292,3 +292,5 @@ pre.show { font-family: var(--mono); font-size: .88rem; background: #0f172a; col
 .n-expr { min-height: 56px; border: 2px dashed #94a3b8; border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 1.25rem; font-weight: 700; overflow-wrap: anywhere; }
 .n-steps { list-style: none; padding: 0; display: grid; gap: 8px; margin: 10px 0; } .n-steps li { border-left: 4px solid var(--border); padding: 6px 12px; color: var(--muted); } .n-steps .on { border-color: #1d4ed8; background: #eff6ff; color: var(--text); }
 .s-map .hot { stroke: #1d4ed8; stroke-width: 4; } .s-map .cold { stroke: #94a3b8; stroke-width: 2; }
+.n-word[aria-pressed=true] { text-decoration: line-through; color: var(--muted); } .n-cell { width: 58px; border: 1px solid #94a3b8; border-radius: 8px; padding: 6px; background: #fff; font: inherit; }
+.n-cloud { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; min-height: 150px; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin: 10px 0; line-height: 1.15; font-weight: 700; } .n-cloud .top { color: #1d4ed8; }

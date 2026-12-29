@@ -133,7 +133,7 @@ window.INFO_LABS = (() => {
   }
 
   function pir(el) {
-    const code = ['from machine import Pin', 'import time', 'LED = Pin(2, Pin.OUT)', 'PIR = Pin(13, Pin.IN)', 'while True:', '    if PIR.value() == 1:', '        LED.value(1)', '    else:', '        LED.value(0)'];
+    const code = ['from gpiozero import LED, MotionSensor', 'from time import sleep', 'led = LED(18)', 'pir = MotionSensor(17)', 'while True:', '    if pir.value == 1:', '        led.on()', '    else:', '        led.off()', '    sleep(0.1)'];
     const $ = box(el, '스마트 조명 시뮬레이터', '움직임을 만들어 보고, 어느 줄이 실행되는지 확인하세요. 누르기 전에 결과를 먼저 예측합니다.',
       `<div class="pir"><div class="room" data-room><strong data-led></strong><span data-val></span></div><div class="code-lines">${code.map((c, i) => `<div data-l="${i}">${c}</div>`).join('')}</div></div>
        <div class="row"><button class="btn primary small" data-move>움직이기</button><label>감지 유지 시간 <input type="range" min="1" max="8" value="3" data-s> <b data-sv></b></label></div><div class="out" data-o aria-live="polite"></div>`);
@@ -141,8 +141,8 @@ window.INFO_LABS = (() => {
     const set = v => {
       $('[data-room]').classList.toggle('lit', !!v);
       $('[data-led]').textContent = v ? 'LED 켜짐' : 'LED 꺼짐';
-      $('[data-val]').textContent = `PIR.value() = ${v}`;
-      const run = v ? [4, 5, 6] : [4, 5, 7, 8];
+      $('[data-val]').textContent = `pir.value = ${v}`;
+      const run = v ? [4, 5, 6, 9] : [4, 5, 7, 8, 9];
       el.querySelectorAll('[data-l]').forEach(d => d.classList.toggle('run', run.includes(+d.dataset.l)));
       say($('[data-o]'), v ? '센서값이 1이므로 if 아래가 실행되어 LED가 켜집니다.' : '센서값이 0이므로 else 아래가 실행되어 LED가 꺼집니다. 반복은 계속되고 있습니다.');
     };
@@ -153,7 +153,7 @@ window.INFO_LABS = (() => {
   }
 
   function cloud(el) {
-    const steps = ['스마트폰 앱', '플랫폼(Blynk)', '와이파이', 'ESP32', 'LED'];
+    const steps = ['스마트폰 앱', '플랫폼(Blynk)', '와이파이', '라즈베리 파이', 'LED'];
     const faults = { none: ['고장 없음', 9], app: ['앱이 로그아웃됨', 0], wifi: ['집 와이파이가 꺼짐', 2], pin: ['LED 신호선이 빠짐', 4] };
     const $ = box(el, '원격 조명, 어디에서 멈췄을까?', '무작위 고장을 만든 뒤 앱 버튼을 눌러 신호가 어디까지 갔는지 보고 원인을 맞혀 보세요.',
       `<div class="row"><button class="btn small" data-new>무작위 고장 만들기</button><button class="btn primary small" data-go>앱에서 켜기</button></div><div class="chips" data-c></div>

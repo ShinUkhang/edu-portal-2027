@@ -272,6 +272,49 @@
     el.addEventListener('input', draw); draw();
   }
 
-  Object.assign(window.INFO_LABS, { rulefind, learnkind, neuron, logiccard, gate, xornet, expert, flow, datakind, bias });
+  // ---------- 연습 문제 ----------
+  // makers의 함수는 부를 때마다 숫자가 다른 문제 { kind, q, ask: [[이름, 답], …], why }를 만든다. 답은 문자열로 견준다.
+  function drill(el, title, desc, makers) {
+    const $ = box(el, title, desc, '<div data-q></div><div class="row"><button class="btn primary small" data-go>확인하기</button><button class="btn small" data-new>다음 문제</button><button class="btn small" data-why>풀이 보기</button></div><div class="out" data-o aria-live="polite"></div>');
+    let at = 0, right = 0, solved, p;
+    const clean = s => { const t = String(s).replace(/\s/g, ''); return /^-?\d+(\.\d+)?$/.test(t) && !/^0\d/.test(t) ? String(+t) : t; };
+    const next = () => {
+      p = makers[at++ % makers.length](); solved = false;
+      $('[data-q]').innerHTML = `<p><b>${p.kind}</b></p><p style="white-space:pre-line">${p.q}</p><div class="row">${p.ask.map(([n], i) => `<label>${n} <input type="text" size="7" autocomplete="off" data-a="${i}"></label>`).join('')}</div>`;
+      say($('[data-o]'), `맞힌 문제 ${right}개. 종이에 풀고 답을 넣으세요.`);
+    };
+    const check = () => {
+      const ok = p.ask.map(([, a], i) => clean($(`[data-a="${i}"]`).value) === clean(a)), n = ok.filter(Boolean).length;
+      if (n < ok.length) return say($('[data-o]'), `${ok.length}칸 가운데 ${n}칸이 맞았습니다. ${p.ask.filter((_, i) => !ok[i]).map(a => a[0]).join(', ')}을(를) 다시 확인하세요.`);
+      if (!solved) { solved = true; right++; }
+      say($('[data-o]'), `맞았습니다. 맞힌 문제 ${right}개\n${p.why}`, 'good');
+    };
+    el.addEventListener('click', e => { const d = e.target.dataset; if ('go' in d) check(); else if ('new' in d) next(); else if ('why' in d) { solved = true; say($('[data-o]'), p.why); } });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) check(); });
+    next();
+  }
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick = a => a[rnd(0, a.length - 1)];
+  const DRILL1 = {
+    neuron: () => {
+      const x = [rnd(1, 3), rnd(0, 3), rnd(-2, 2)], w = [rnd(1, 4), rnd(-3, 3), rnd(-3, 3)], s = x.reduce((a, v, i) => a + v * w[i], 0), c = s + rnd(-1, 1);
+      return { kind: '퍼셉트론의 계산', q: `입력값이 ${x.join(', ')}이고 가중치가 차례로 ${w.join(', ')}입니다. 임곗값이 ${c}일 때, 곱해 더한 값과 출력을 구하세요.`, ask: [['곱해 더한 값', s], ['출력', +(s >= c)]], why: `${x.map((v, i) => `${par(v)} × ${par(w[i])}`).join(' + ')} = ${s}. ${s} ${s >= c ? '≥' : '<'} ${c}이므로 출력은 ${+(s >= c)}` };
+    },
+    range: () => {
+      const w = rnd(1, 9), v = rnd(1, 9), and = pick([0, 1]), lo = and ? Math.max(w, v) : 0, hi = and ? w + v : Math.min(w, v);
+      return { kind: '임곗값의 범위', q: `가중치가 ${w}, ${v}인 퍼셉트론이 논리${and ? '곱(AND)' : '합(OR)'}이 되는 임곗값 c의 범위를 "□ < c ≤ △" 꼴로 구하세요.`, ask: [['□', lo], ['△', hi]], why: `네 경우의 합은 0, ${v}, ${w}, ${w + v}입니다. 출력이 0이어야 하는 가장 큰 합 ${lo}보다 크고, 1이어야 하는 가장 작은 합 ${hi}보다 크지 않아야 합니다.` };
+    },
+    truth: () => {
+      const F = [['~p ∧ q', (p, q) => !p && q], ['p ∨ ~q', (p, q) => p || !q], ['~(p ∨ q)', (p, q) => !(p || q)], ['~(p ∧ q)', (p, q) => !(p && q)], ['~p ⊕ q', (p, q) => !p !== !!q], ['(p ∨ q) ∧ ~p', (p, q) => (p || q) && !p], ['p ⊕ (p ∧ q)', (p, q) => !!p !== !!(p && q)]], [n, f] = pick(F), a = PAIRS.map(([p, q]) => +!!f(p, q));
+      return { kind: '진리표', q: `(p, q)가 (0, 0), (0, 1), (1, 0), (1, 1)일 때 ${n}의 진릿값을 차례로 이어 쓰세요. 예: 0110`, ask: [['진릿값 네 개', a.join('')]], why: `차례로 ${a.join(', ')}입니다. 괄호 안과 ~를 먼저 계산합니다.` };
+    },
+    group: () => {
+      const a = rnd(16, 19) * 4, b = rnd(1, 9), n = a + b;
+      return { kind: '집단별 정확도', q: `인공지능이 A집단 80명 가운데 ${a}명, B집단 20명 가운데 ${b}명을 맞혔습니다. 전체 정확도와 B집단의 정확도는 각각 몇 %일까요? 수만 쓰세요.`, ask: [['전체', n], ['B집단', b * 5]], why: `전체는 (${a} + ${b}) ÷ 100 = ${n}%, B집단은 ${b} ÷ 20 = ${b * 5}%입니다. 전체만 보면 B집단의 결과가 가려집니다.` };
+    }
+  };
+  const drill1 = el => drill(el, 'Ⅰ단원 연습 문제', '누를 때마다 숫자가 바뀌는 문제가 나옵니다. 퍼셉트론, 임곗값, 진리표, 정확도의 차례로 돌아갑니다.', Object.values(DRILL1));
+
+  Object.assign(window.INFO_LABS.helpers, { num, table, val, drill, rnd, pick, DRILL1 });
+  Object.assign(window.INFO_LABS, { drill1, rulefind, learnkind, neuron, logiccard, gate, xornet, expert, flow, datakind, bias });
   window.INFO_LABS.helpers.logic = { readCards, FEWEST };
 })();
