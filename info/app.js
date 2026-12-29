@@ -89,13 +89,18 @@ def _run(code):
   const practiceHtml = p => `<h4>${esc(p.title)}</h4><ol class="more">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${p.code ? `<pre class="show">${esc(p.code)}</pre>` : ''}<details><summary>해 보고 나서 확인하기</summary><div class="answer">${esc(p.answer)}</div></details>`;
   const wiring = `<h4>회로 연결 (저항이 들어 있는 LED 모듈 기준)</h4><div class="table-wrap"><table><tr><th>장치</th><th>V (전원)</th><th>G (접지)</th><th>S (신호)</th></tr><tr><td>인체 감지 센서</td><td>VIN</td><td>GND</td><td><b>D13</b></td></tr><tr><td>LED</td><td>3V3</td><td>GND</td><td><b>D2</b></td></tr></table></div>`;
 
+  // 센서와 보드를 쓰는 차시(l.hardware)에서 함께 여는 실습 사이트. 전원과 신호를 나누어 보는 설명을 우리 회로에 맞게 옮겼다.
+  const LAB_SITE = 'https://shinukhang.github.io/hardware-convergence-lab/';
+  const hardware = `<h4>하드웨어 실습 자료</h4><p>라즈베리 파이 4로 초음파 센서, LED, 작은 화면(OLED)을 연결하는 실습입니다. 수업의 ESP32와 보드와 핀 번호는 다르지만, 전기가 돌아오는 길과 신호가 오가는 방향을 보는 방법은 같습니다.</p><div class="row">${[['signal-flow', '전기와 신호의 흐름'], ['wiring', '배선과 핀 연결표'], ['code-secrets', '거리와 화면 좌표 시뮬레이터'], ['troubleshooting', '오류 해결']].map(([h, t], i) => `<a class="btn${i ? '' : ' primary'} small" href="${LAB_SITE}#${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
+  const paths = `<h4>전기의 길과 신호의 길 나누어 보기</h4><div class="table-wrap"><table><tr><th>장치</th><th>전기의 길 (나갔다가 돌아온다)</th><th>신호의 방향</th></tr><tr><td>인체 감지 센서</td><td>VIN → 센서 → GND</td><td>센서 → ESP32 (D13, 입력)</td></tr><tr><td>LED 모듈</td><td>3V3 → 모듈 → GND</td><td>ESP32 → LED 모듈 (D2, 출력)</td></tr></table></div>`;
+
   function body(id) {
     const l = L[id];
     return `<p class="question">${esc(l.question)}</p>
       <ul class="goals">${l.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
       <h4>핵심 정리</h4><div class="concepts">${l.concepts.map(([t, p]) => `<div><strong>${esc(t)}</strong><p>${esc(p)}</p></div>`).join('')}</div>
       ${l.cases ? `<h4>사례로 따져 보기</h4><div class="table-wrap"><table><tr><th>사례</th><th>얻는 것</th><th>내주는 것</th><th>대처 방안</th></tr>${l.cases.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
-      ${l.wiring ? wiring : ''}
+      ${l.wiring ? wiring + paths : ''}${l.hardware ? hardware : ''}
       ${l.guides ? `<h4>따라 하기</h4><div class="guides">${l.guides.map(([t, s, n]) => `<div><strong>${esc(t)}</strong><ol>${s.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${esc(n)}</p></div>`).join('')}</div>` : ''}
       ${(l.labs || []).map(k => `<div data-lab="${k}"></div>`).join('')}
       ${l.practice ? practiceHtml(l.practice) : ''}
@@ -110,9 +115,9 @@ def _run(code):
     const move = (k, text) => k ? `<button class="btn small" data-go="${k}">${text}</button>` : '';
     document.querySelectorAll('[data-lesson-nav]').forEach(n => n.innerHTML = move(ids[at - 1], '이전 차시') + '<button class="btn small" data-go="">목차</button>' + move(ids[at + 1], '다음 차시'));
     const std = block ? [...new Set(block.parts.flatMap(p => L[p].std))] : x.std;
-    $('#panel').innerHTML = `<div class="panel-top"><div><div class="kicker">${block ? `${x.py ? `파이썬 ${x.py}` : x.deep ? `인공지능 심화 ${x.deep}` : `챕터 ${x.chapter}`} · ${x.task ? '수행평가 ' : ''}2시간(100분)` : `파이썬 ${x.no}차시 · 50분`} · ${x.deep ? '' : '교과서 '}${esc(x.pages)}</div><h3>${esc(x.title)}</h3>${std.length ? `<p class="part-meta">성취기준 ${std.join(', ')}</p>` : ''}</div><div class="actions"><a class="btn" href="worksheet.html?id=${id}" target="_blank" rel="noopener">활동지 열기</a></div></div>` +
+    $('#panel').innerHTML = `<div class="panel-top"><div><div class="kicker">${block ? `${x.py ? `파이썬 ${x.py}` : x.deep ? `인공지능 심화 ${x.deep}` : `챕터 ${x.chapter}`} · ${x.task ? '수행평가 ' : ''}${x.hours.length === 1 ? '1시간(50분)' : '2시간(100분)'}` : `파이썬 ${x.no}차시 · 50분`} · ${x.deep ? '' : '교과서 '}${esc(x.pages)}</div><h3>${esc(x.title)}</h3>${std.length ? `<p class="part-meta">성취기준 ${std.join(', ')}</p>` : ''}</div><div class="actions"><a class="btn" href="worksheet.html?id=${id}" target="_blank" rel="noopener">활동지 열기</a></div></div>` +
       (block
-        ? `<div class="hours">${x.hours.map(([t, s]) => `<div class="hour"><h5>${esc(t)}</h5><ol>${s.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>`).join('')}</div>${x.parts.map(p => `<section class="part" id="part-${p}"><h3>${esc(L[p].title)}</h3><p class="part-meta">${esc(L[p].pages)} · 생각하는 원리: ${esc(L[p].thinking)}</p>${body(p)}</section>`).join('')}<section class="part">${moreHtml(x.more)}${x.link ? `<h4>더 깊이 배우기 (인공지능 심화)</h4><div class="row">${x.link.map(k => `<button class="btn small" data-go="${k}">${esc(D.blocks[k].title)}</button>`).join('')}</div>` : ''}</section>`
+        ? `<div class="hours${x.hours.length === 1 ? ' one' : ''}">${x.hours.map(([t, s]) => `<div class="hour"><h5>${esc(t)}</h5><ol>${s.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>`).join('')}</div>${x.parts.map(p => `<section class="part" id="part-${p}"><h3>${esc(L[p].title)}</h3><p class="part-meta">${esc(L[p].pages)} · 생각하는 원리: ${esc(L[p].thinking)}</p>${body(p)}</section>`).join('')}<section class="part">${moreHtml(x.more)}${x.link ? `<h4>더 깊이 배우기 (인공지능 심화)</h4><div class="row">${x.link.map(k => `<button class="btn small" data-go="${k}">${esc(D.blocks[k].title)}</button>`).join('')}</div>` : ''}</section>`
         : `<div class="hours one"><div class="hour wide"><h5>50분 수업 흐름</h5><ol>${x.timeline.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></div>${body(id)}${moreHtml(x.more)}`);
     document.querySelectorAll('[data-lab]').forEach(el => window.INFO_LABS[el.dataset.lab](el));
   }

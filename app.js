@@ -284,6 +284,7 @@
           </div>
           <h1>${esc(state.portalTitle)}</h1>
           <p>겨울방학 교재 연구부터 연간 교수학습·평가 운영계획, 수행평가 루브릭, 1년간 차시별 수업 진행까지 5개 과목을 하나의 웹 페이지에서 통합 운영합니다.</p>
+          <p class="no-print" style="margin-top:14px;"><a href="${HARDWARE_SITE}#signal-flow" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border-radius:10px;background:#fff;color:#0f172a;font-weight:700;text-decoration:none;">하드웨어 실습 열기: 센서, LED, 화면 연결하기</a></p>
         </div>
         <div class="hero-stats">
           <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-lbl">담당 과목</div></div>
@@ -601,6 +602,24 @@
     `;
   }
 
+  // 센서와 보드를 쓰는 소단원에서 함께 여는 하드웨어 실습 사이트
+  const HARDWARE_SITE = 'https://shinukhang.github.io/hardware-convergence-lab/';
+  const HARDWARE_LESSONS = {
+    'info-1-2': '수업에서 쓰는 ESP32와 보드, 핀 번호는 다르지만 전기가 돌아오는 길과 신호가 오가는 방향을 보는 방법은 같습니다.',
+    'sw-2-1': '교과서의 라즈베리 파이 피코와 보드, 핀 번호는 다릅니다. 센서(입력)와 LED, 화면(출력)이 어떻게 이어지는지 살펴보세요.',
+    'sw-2-2': '창작물을 설계할 때 배선, 신호의 방향, 오류를 찾는 순서를 참고하세요. 피코를 쓴다면 핀 번호는 따로 확인합니다.'
+  };
+  function renderHardwareCard(l) {
+    if (!HARDWARE_LESSONS[l.id]) return '';
+    const links = [['signal-flow', '전기와 신호의 흐름'], ['wiring', '배선과 핀 연결표'], ['code-secrets', '거리와 화면 좌표 시뮬레이터'], ['troubleshooting', '오류 해결']];
+    return `
+      <div class="visual-card" style="margin-top:14px;">
+        <div class="visual-card-head"><strong>하드웨어 실습: 라즈베리 파이 4로 초음파 센서, LED, 화면 연결하기</strong></div>
+        <p style="margin:0 0 10px;font-size:13.5px;">전원에서 나온 전기는 장치를 지나 접지(GND)로 돌아옵니다. 신호는 센서에서 보드로 들어오고, 보드에서 LED와 화면으로 나갑니다. ${esc(HARDWARE_LESSONS[l.id])}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">${links.map(([h, t], i) => `<a class="btn sm ${i ? '' : 'primary'}" href="${HARDWARE_SITE}#${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>
+      </div>`;
+  }
+
   function renderLessonDetailBlock(l, subj) {
     const det = (window.LESSON_DETAILS || {})[l.id];
     if (!det) return '';
@@ -732,6 +751,7 @@
                     </div>
                   </div>
 
+                  ${renderHardwareCard(l)}
                   ${renderLessonDetailBlock(l, subj)}
 
                   <div class="teacher-drawer teacher-only">
