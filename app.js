@@ -620,6 +620,28 @@
       </div>`;
   }
 
+  // 라즈베리 파이 전용 모드: 단계별 코드와 줄마다의 설명 (details의 piMode)
+  function renderPiMode(id, m) {
+    return `
+      <div class="visual-card pi-mode">
+        <div class="visual-card-head"><strong>🍓 ${esc(m.title)}</strong></div>
+        <p>${esc(m.intro)}</p>
+        <details class="pi-ready"><summary>실행하기 전에</summary><ol>${m.ready.map((r) => `<li>${esc(r)}</li>`).join('')}</ol></details>
+        <div class="pi-tabs no-print">${m.steps.map((s, i) => `<button type="button" class="btn sm ${i ? '' : 'primary'}" data-pi-step="${i}" aria-pressed="${!i}">${esc(s.tab)}</button>`).join('')}</div>
+        ${m.steps.map((s, i) => `
+          <section class="pi-step ${i ? 'is-off' : ''}" data-pi-panel="${i}">
+            <h5>${esc(s.title)}</h5>
+            <p>${esc(s.about)}</p>
+            <div class="code-card">
+              <div class="code-card-head"><span>💻 파이썬 (gpiozero)</span><button class="btn sm" data-copy-code="${id}-pi${i}">📋 코드 복사</button></div>
+              <pre class="code-pre" id="code-${id}-pi${i}">${esc(s.code)}</pre>
+            </div>
+            <table class="pi-explain"><thead><tr><th>코드</th><th>하는 일</th></tr></thead><tbody>${s.explain.map(([c, d]) => `<tr><td><code>${esc(c)}</code></td><td>${esc(d)}</td></tr>`).join('')}</tbody></table>
+            <p class="pi-fix"><strong>잘 안 될 때</strong> ${esc(s.fix)}</p>
+          </section>`).join('')}
+      </div>`;
+  }
+
   function renderLessonDetailBlock(l, subj) {
     const det = (window.LESSON_DETAILS || {})[l.id];
     if (!det) return '';
@@ -632,7 +654,7 @@
           </button>
           ${det.labId ? `<button class="btn sm" data-switch-tab="labs" data-lab-target="${det.inlineLabs ? det.inlineLabs[0] : det.labId}">🧪 이 단원 시뮬레이터 열기</button>` : ''}
         </div>
-        <span style="font-size:12px;color:var(--muted);">수업 흐름 · 핵심 정리${det.codeExample ? ' · 실습 코드' : ''}${det.quiz ? ' · 형성퀴즈 ' + det.quiz.length + '문항' : ''}</span>
+        <span style="font-size:12px;color:var(--muted);">수업 흐름 · 핵심 정리${det.codeExample || det.piMode ? ' · 실습 코드' : ''}${det.quiz ? ' · 형성퀴즈 ' + det.quiz.length + '문항' : ''}</span>
       </div>
       ${isOpen ? `
         <div class="detail-body">
@@ -649,6 +671,7 @@
               </div>
             `).join('')}
           </div>
+          ${det.piMode ? renderPiMode(l.id, det.piMode) : ''}
           ${det.codeExample ? `
             <div class="code-card">
               <div class="code-card-head">
@@ -1496,6 +1519,18 @@
         state.expandedLessons[lid] = state.expandedLessons[lid] === false;
         saveState();
         render();
+      });
+    });
+
+    // 라즈베리 파이 전용 모드의 단계 바꾸기
+    canvas.querySelectorAll('[data-pi-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = btn.closest('.pi-mode');
+        box.querySelectorAll('[data-pi-step]').forEach((b) => {
+          b.classList.toggle('primary', b === btn);
+          b.setAttribute('aria-pressed', b === btn);
+        });
+        box.querySelectorAll('[data-pi-panel]').forEach((p) => p.classList.toggle('is-off', p.dataset.piPanel !== btn.dataset.piStep));
       });
     });
 

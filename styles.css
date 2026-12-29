@@ -1263,3 +1263,18 @@ table.data-table select {
   body.printing-worksheet .modal-sheet { box-shadow: none; max-width: 100%; }
   body.printing-worksheet .worksheet-paper { padding: 0; }
 }
+
+/* 라즈베리 파이 전용 모드 */
+.pi-mode { margin-top: 14px; }
+.pi-mode p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; }
+.pi-mode h5 { margin: 0 0 6px; font-size: 14.5px; }
+.pi-ready { margin: 0 0 12px; font-size: 13.5px; line-height: 1.7; }
+.pi-ready summary { cursor: pointer; font-weight: 700; }
+.pi-ready ol { margin: 6px 0 0; padding-left: 22px; }
+.pi-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pi-step.is-off { display: none; }
+.pi-explain { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; line-height: 1.6; }
+.pi-explain th, .pi-explain td { border: 1px solid var(--line, #d9dee8); padding: 8px 10px; text-align: left; vertical-align: top; }
+.pi-explain td:first-child { width: 38%; }
+.pi-explain code { overflow-wrap: anywhere; }
+@media print { .pi-step.is-off { display: block; } }

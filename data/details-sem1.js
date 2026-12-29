@@ -217,10 +217,56 @@ window.LESSON_DETAILS = {
     deepNotes: [
       { title: '사물 인터넷(IoT) 4단계 동작 구조', items: ['입력(센서): 온도·조도·인체감지(PIR)·초음파 등 물리적 환경 신호 감지', '처리(제어 보드): 라즈베리 파이가 조건 로직 판단', '출력(액추에이터): LED·모터·부저·릴레이 등으로 물리적 동작 수행', '통신(네트워크): Wi-Fi/블루투스로 스마트폰·클라우드와 실시간 데이터 연동'] }
     ],
-    codeExample: {
-      title: '라즈베리 파이 — 인체감지(PIR) 센서 기반 자동 전등 제어 패턴',
-      lang: 'python',
-      code: `# 괄호 안의 수는 핀의 위치가 아니라 GPIO 번호입니다.\n# 인체감지 센서는 전원을 켠 뒤 1분 안팎이 지나야 안정됩니다.\n# 감지 유지 시간은 센서의 가변저항을 돌려 조절합니다.\nfrom gpiozero import LED, MotionSensor\nfrom time import sleep\n\npir = MotionSensor(17)     # 인체감지 센서 입력\nled = LED(18)              # LED(전등) 출력\n\nwhile True:\n    if pir.value == 1:     # 움직임 감지 시\n        led.on()           # 전등 켜기\n        print("사람 감지 → 전등 ON")\n    else:\n        led.off()          # 전등 끄기\n    sleep(0.5)`
+    piMode: {
+      title: '라즈베리 파이 전용 모드',
+      intro: '교과서 36~38쪽의 코드는 ESP32용이라 라즈베리 파이에서 실행되지 않습니다. 아래 코드를 번호 순서대로 쓰세요.',
+      ready: ['전원을 끄고 전선을 꽂은 뒤 다시 켭니다.', '라즈베리 파이에서 Thonny를 열고 코드를 붙여 넣어 저장합니다.', '초록색 실행 단추를 누릅니다. 끝낼 때는 정지 단추를 누릅니다.', 'gpiozero가 없다는 오류가 나오면 터미널에서 sudo apt install python3-gpiozero 를 실행합니다.'],
+      steps: [
+        {
+          tab: `1. LED 켜고 끄기`,
+          title: `LED 켜고 끄기 (교과서 p.36을 라즈베리 파이용으로)`,
+          about: `출력 장치 하나만 연결해 배선이 맞는지 먼저 확인합니다. LED의 긴 다리는 저항 220Ω을 거쳐 GPIO 18에, 짧은 다리는 GND에 연결합니다.`,
+          code: `# LED를 1초마다 켜고 끄기\nfrom gpiozero import LED\nfrom time import sleep\n\nled = LED(18)          # LED는 GPIO 18에 연결\n\nwhile True:\n    led.on()           # 켜기\n    print("LED 켜짐")\n    sleep(1)\n    led.off()          # 끄기\n    print("LED 꺼짐")\n    sleep(1)`,
+          explain: [
+            [`from gpiozero import LED`, `라즈베리 파이의 핀을 다루는 gpiozero에서 LED 기능을 가져옵니다. 교과서의 machine은 ESP32용이라 쓰지 않습니다.`],
+            [`led = LED(18)`, `GPIO 18에 연결한 LED를 led라고 부르기로 합니다. 18은 GPIO 번호이고, 보드에서 세는 자리는 12번입니다.`],
+            [`while True:`, `아래에 들여 쓴 줄을 멈출 때까지 되풀이합니다.`],
+            [`led.on(), led.off()`, `신호를 내보내 LED를 켜고, 신호를 멈춰 LED를 끕니다.`],
+            [`sleep(1)`, `1초 동안 기다립니다. 이 줄이 없으면 너무 빨리 깜빡여 계속 켜진 것처럼 보입니다.`]
+          ],
+          fix: `불이 켜지지 않으면 LED의 다리 방향, 저항, GND, GPIO 번호 순서로 확인하세요.`
+        },
+        {
+          tab: `2. 자동 전등`,
+          title: `인체 감지 센서로 자동 전등 만들기 (교과서 p.37을 라즈베리 파이용으로)`,
+          about: `1번 회로에 센서를 더합니다. 센서의 VCC는 5V, GND는 GND, OUT은 GPIO 17에 연결합니다. 센서는 전원을 켠 뒤 1분쯤 지나야 값이 안정됩니다.`,
+          code: `# 사람이 움직이면 전등 켜기\nfrom gpiozero import LED, MotionSensor\nfrom time import sleep\n\npir = MotionSensor(17)     # 인체 감지 센서 입력\nled = LED(18)              # LED(전등) 출력\n\nwhile True:\n    if pir.value == 1:     # 움직임을 감지하면\n        led.on()\n        print("움직임 감지: 전등 켜짐")\n    else:\n        led.off()\n        print("움직임 없음: 전등 꺼짐")\n    sleep(0.5)`,
+          explain: [
+            [`from gpiozero import LED, MotionSensor`, `출력에 쓸 LED와 입력에 쓸 인체 감지 센서 기능을 함께 가져옵니다.`],
+            [`pir = MotionSensor(17)`, `GPIO 17로 들어오는 센서의 신호를 읽습니다. 센서는 입력 장치이므로 LED(17)이라고 쓰면 안 됩니다.`],
+            [`if pir.value == 1:`, `센서값이 1이면 움직임을 감지한 것이고, 0이면 감지하지 못한 것입니다.`],
+            [`else:`, `움직임이 없을 때 할 일을 정합니다. 여기에서는 전등을 끕니다.`],
+            [`sleep(0.5)`, `0.5초마다 센서를 다시 확인합니다.`]
+          ],
+          fix: `움직임이 없는데도 계속 켜져 있으면 1분쯤 기다려 보고, 센서의 가변저항을 돌려 감지 유지 시간을 줄여 보세요.`
+        },
+        {
+          tab: `3. 앱으로 원격 제어`,
+          title: `스마트폰 앱으로 전등 제어하기 (교과서 p.38을 라즈베리 파이용으로)`,
+          about: `회로는 1번과 같습니다. 와이파이는 라즈베리 파이의 화면에서 미리 연결합니다. Blynk에서 0과 1을 보내는 가상 핀 V2를 만들고 앱의 버튼과 이어 두세요.`,
+          code: `# 스마트폰 앱(Blynk)의 버튼으로 전등 켜고 끄기\nfrom urllib.request import urlopen\nfrom time import sleep\nfrom gpiozero import LED\n\nled = LED(18)\ntoken = input("Blynk 인증키를 붙여 넣으세요: ").strip()\nurl = "https://blynk.cloud/external/api/get?token=" + token + "&v2"\n\nwhile True:\n    try:\n        value = urlopen(url, timeout=5).read().decode()\n        if float(value) == 1:      # 앱 버튼이 켜짐이면\n            led.on()\n            print("앱 버튼 켜짐: 전등 켜짐")\n        else:\n            led.off()\n            print("앱 버튼 꺼짐: 전등 꺼짐")\n    except (OSError, ValueError):\n        print("값을 받지 못함: 와이파이, 인증키, V2 설정 확인")\n    sleep(2)`,
+          explain: [
+            [`from urllib.request import urlopen`, `인터넷 주소에 접속해 값을 받아 오는 기능입니다. 파이썬에 들어 있어 따로 설치하지 않습니다.`],
+            [`token = input(...)`, `인증키를 실행할 때 입력합니다. 코드에 적어 두지 않으므로 파일을 나누어도 인증키가 새어 나가지 않습니다.`],
+            [`url = "https://blynk.cloud/..."`, `Blynk에 저장된 V2의 값을 묻는 주소입니다. 주소 안에 인증키가 있으니 화면에 출력하거나 공유하지 않습니다.`],
+            [`value = urlopen(url, timeout=5).read().decode()`, `V2의 값을 글자로 받아 옵니다. 5초 동안 답이 없으면 기다리지 않습니다.`],
+            [`if float(value) == 1:`, `받은 글자를 수로 바꾸어 1인지 확인합니다.`],
+            [`except (OSError, ValueError):`, `인터넷이 끊기거나 값이 이상해도 프로그램이 멈추지 않고 안내한 뒤 다시 시도합니다.`],
+            [`sleep(2)`, `2초마다 값을 확인합니다. 그래서 앱을 누른 뒤 전등이 바뀌기까지 조금 걸립니다.`]
+          ],
+          fix: `앱의 버튼 → Blynk의 V2 값 → 와이파이 → 인증키 → LED 배선처럼 신호가 지나는 순서로 확인하세요. 학교망에서 막히면 시뮬레이터로 대신합니다.`
+        }
+      ]
     },
     quiz: [
       { q: '사물 인터넷 시스템에서 주변의 빛·온도·움직임을 감지해 전기 신호로 바꾸는 입력 장치는?', options: ['센서(Sensor)', '액추에이터(Actuator)', '라우터(Router)', '모니터(Monitor)'], ans: 0, exp: '센서는 외부 물리량을 감지하는 입력 장치이고, 액추에이터는 LED·모터처럼 결과를 물리적으로 실행하는 출력 장치입니다.' },
