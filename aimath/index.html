@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2학년 1학기 인공지능 수학 수업</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../info/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#">2학년 1학기 인공지능 수학</a>
+      <a href="#">목차</a>
+      <a href="#plan">17주 운영표</a>
+      <a href="#thinking">생각하는 원리</a>
+      <a href="../index.html">통합 포털</a>
+      <button class="btn small" id="teacher" aria-pressed="false">교사용 메모 보기</button>
+    </div>
+  </header>
+
+  <section class="hero" data-view="toc">
+    <div class="container hero-grid">
+      <div>
+        <h1>인공지능 속에서<br><span>수학이 하는 일</span></h1>
+        <p>일주일 3시간, 두 시간씩 묶어 한 가지 원리를 배웁니다. 손으로 먼저 계산하고, 실험실에서 숫자를 바꾸어 확인합니다.</p>
+      </div>
+      <div class="rhythm">
+        <h2>두 시간 수업의 흐름</h2>
+        <dl>
+          <dt>1교시</dt><dd>질문으로 시작해 개념을 배우고 손으로 계산하기</dd>
+          <dt>2교시</dt><dd>실험실에서 숫자를 바꾸고 까닭을 설명하기</dd>
+          <dt>마무리</dt><dd>그럴듯한 설명이 맞는지 근거를 들어 판단하기</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" data-view="toc">
+      <div class="container">
+        <h2>목차</h2>
+        <p class="lead">수업할 묶음을 누르면 그 묶음만 화면에 나옵니다. 점선으로 된 묶음은 자료를 준비하고 있습니다.</p>
+        <div class="toc" id="toc"></div>
+      </div>
+    </section>
+
+    <section class="section" data-view="lesson" hidden>
+      <div class="container">
+        <nav class="lesson-nav" data-lesson-nav aria-label="차시 이동"></nav>
+        <article class="panel" id="panel"></article>
+        <nav class="lesson-nav" data-lesson-nav aria-label="차시 이동"></nav>
+      </div>
+    </section>
+    <section class="section" data-view="plan" hidden>
+      <div class="container">
+        <h2>17주 운영표</h2>
+        <p class="lead">밑줄이 있는 수업은 자료가 준비되어 있습니다. 시험과 학교 행사 일정에 맞춰 조정하세요.</p>
+        <div class="table-wrap"><table id="weeks"></table></div>
+      </div>
+    </section>
+
+    <section class="section" data-view="thinking" hidden>
+      <div class="container">
+        <h2>이 수업에서 가져갈 생각하는 원리</h2>
+        <p class="lead">공식은 다시 찾아볼 수 있습니다. 문제를 바라보는 방법은 오래 남습니다.</p>
+        <div class="principles" id="principles"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">씨마스 『인공지능 수학』 교과서의 단원과 쪽수를 기준으로 재구성했습니다. 교과서 원문과 그림은 싣지 않았습니다.</div></footer>
+
+  <script src="data.js"></script>
+  <script src="data-unit1.js"></script>
+  <script src="../info/labs.js"></script>
+  <script src="labs-unit1.js"></script>
+  <script src="../info/app.js"></script>
+</body>
+</html>

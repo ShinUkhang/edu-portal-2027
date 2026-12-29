@@ -30,8 +30,8 @@ window.CURRICULUM_DB['ai-math'] = {
     { name: 'Teachable Machine (티처블 머신)', usage: 'Ⅳ단원 확률을 이용한 이미지 분류 예측 탐구 활동', type: '웹 기반' }
   ],
   defaultAssessments: [
-    { id: 'am-mid', type: '지필', name: '1차 지필평가 (중간)', weight: 30, timing: '5월 초', scope: 'Ⅰ. 인공지능과 빅데이터 ~ Ⅱ. 텍스트 데이터 처리', method: '선택형 + 서·논술형' },
-    { id: 'am-fin', type: '지필', name: '2차 지필평가 (기말)', weight: 30, timing: '7월 초', scope: 'Ⅲ. 이미지 데이터 처리 ~ Ⅳ. 예측과 최적화', method: '선택형 + 서·논술형' },
+    { id: 'am-mid', type: '지필', name: '1차 지필평가 (중간)', weight: 30, timing: '5월 초', scope: 'Ⅰ. 인공지능과 빅데이터 ~ Ⅲ-1. 이미지 데이터의 표현과 처리 (묶음 1~10)', method: '선택형 + 서·논술형' },
+    { id: 'am-fin', type: '지필', name: '2차 지필평가 (기말)', weight: 30, timing: '7월 초', scope: 'Ⅲ-2. 이미지 데이터 분석 ~ Ⅴ. 인공지능과 수학 탐구 (묶음 11~20)', method: '선택형 + 서·논술형' },
     { id: 'am-p1', type: '수행', name: '텍스트·이미지 수학적 표현 탐구 활동', weight: 20, timing: '5월 말', scope: 'Ⅱ. 텍스트 데이터 · Ⅲ. 이미지 데이터', method: '과정 중심 활동지·보고서' },
     { id: 'am-p2', type: '수행', name: '실생활 데이터 최적화 및 인공지능 수학 탐구 프로젝트', weight: 20, timing: '6월 말', scope: 'Ⅳ. 예측과 최적화 · Ⅴ. 인공지능과 수학 탐구', method: '포트폴리오·발표·토론' }
   ],

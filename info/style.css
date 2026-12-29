@@ -286,3 +286,9 @@ pre.show { font-family: var(--mono); font-size: .88rem; background: #0f172a; col
 .a-img > * { height: 34px; display: grid; place-items: center; font-family: var(--mono); font-size: .74rem; font-weight: 600; border: 1px solid #cbd5e1; border-radius: 4px; padding: 0; }
 .a-img button { cursor: pointer; } .a-img .on { outline: 3px solid #1d4ed8; outline-offset: -2px; }
 .a-img.big { grid-template-columns: repeat(var(--w), 40px); } .a-img.big > * { height: 40px; }
+
+/* 인공지능 수학 */
+.toc button:disabled { background: transparent; border-style: dashed; color: var(--muted); cursor: default; } .toc button:disabled:hover { border-color: var(--border); } .toc button:disabled b { color: var(--muted); }
+.n-expr { min-height: 56px; border: 2px dashed #94a3b8; border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 1.25rem; font-weight: 700; overflow-wrap: anywhere; }
+.n-steps { list-style: none; padding: 0; display: grid; gap: 8px; margin: 10px 0; } .n-steps li { border-left: 4px solid var(--border); padding: 6px 12px; color: var(--muted); } .n-steps .on { border-color: #1d4ed8; background: #eff6ff; color: var(--text); }
+.s-map .hot { stroke: #1d4ed8; stroke-width: 4; } .s-map .cold { stroke: #94a3b8; stroke-width: 2; }

@@ -128,12 +128,23 @@ def _run(code):
   }
   // ---------- 고정 영역 ----------
   const cell = (id, text) => id ? `<button class="linkish" data-go="${id}">${esc(text)}</button>` : esc(text);
+  const item = (id, no, title, meta) => `<li><button data-go="${id}"><b>${no}</b><span>${esc(title)}<small>${esc(meta)}</small></span></button></li>`;
+  // D.course가 있는 과목(인공지능 수학)은 계획표에서 목차와 운영표를 만든다. 아직 자료가 없는 묶음은 누를 수 없게 둔다.
+  function courseTables({ plan, weeks }) {
+    const wait = (no, title, meta) => `<li><button disabled><b>${no}</b><span>${esc(title)}<small>${esc(meta)} · 준비 중</small></span></button></li>`;
+    const find = k => plan.find(p => p.id === k);
+    $('#weeks').innerHTML = '<tr><th>주</th><th>수업 (3시간)</th></tr>' + weeks.map((w, i) => `<tr><td>${i + 1}주</td><td>${w.map(([k, h]) => { const p = find(k); return p ? `<b>${p.no}</b> ${cell(D.blocks[k] && k, p.title)} <small>${h} · ${p.pages}</small>` : `<b>${esc(k)}</b> <small>${h}</small>`; }).join('<br>')}</td></tr>`).join('');
+    const unit = u => `<h3>${u}단원</h3><ol>${plan.filter(p => p.no[0] === u).map(p => (D.blocks[p.id] ? item(p.id, p.no, p.title, `${p.time || '2시간'} · ${p.pages}`) : wait(p.no, p.title, `${p.time || '2시간'} · ${p.pages}`))).join('')}</ol>`;
+    $('#toc').innerHTML = `<div>${['Ⅰ', 'Ⅱ', 'Ⅴ'].map(unit).join('')}</div><div>${['Ⅲ', 'Ⅳ'].map(unit).join('')}</div>`;
+  }
+  function infoTables() {
   $('#weeks').innerHTML = `<tr><th>주</th><th>진도 (2시간)</th><th>파이썬 (1시간)</th></tr>` + D.progressWeeks.map((w, i) => { const [pt, pp, pid] = D.pythonHours[i]; return `<tr><td>${i + 1}주</td><td>${Array.isArray(w) ? w.map(([k, h]) => `<b>${D.blocks[k].chapter}</b> ${cell(k, D.blocks[k].title)} <small>${h} · ${D.blocks[k].pages}</small>`).join('<br>') : `<b>평가</b> ${esc(w)}`}</td><td>${cell(pid, pt)} <small>${pp}</small></td></tr>`; }).join('') +
     `<tr><th colspan="3">수행평가 · 시행 날짜와 시간은 학교 평가 계획에 맞춰 따로 정합니다</th></tr>` + BLOCKS.filter(k => D.blocks[k].task).map(k => `<tr><td>수행</td><td><b>${D.blocks[k].chapter}</b> ${cell(k, D.blocks[k].title)} <small>2시간 · ${D.blocks[k].pages}</small></td><td>권장 시기: ${D.blocks[k].task}</td></tr>`).join('');
-  const item = (id, no, title, meta) => `<li><button data-go="${id}"><b>${no}</b><span>${esc(title)}<small>${esc(meta)}</small></span></button></li>`;
   const units = [...new Set(BLOCKS.map(k => D.blocks[k].chapter[0]))];
   $('#toc').innerHTML = `<div><h3>진도 · 주 2시간</h3>${units.map(u => `<h4>${u}단원</h4><ol>${BLOCKS.filter(k => D.blocks[k].chapter[0] === u).map(k => item(k, D.blocks[k].chapter, D.blocks[k].title, `${D.blocks[k].task ? '수행평가 ' : ''}2시간 · ${D.blocks[k].pages}`)).join('')}</ol>`).join('')}</div>
     <div><h3>파이썬 · 주 1시간</h3><h4>3단원</h4><ol>${PYTHON.map(k => D.blocks[k] ? item(k, D.blocks[k].py, D.blocks[k].title, `2시간 · ${D.blocks[k].pages}`) : item(k, `${L[k].no}차시`, L[k].title, `1시간 · ${L[k].pages}`)).join('')}</ol><h3>인공지능 심화 · 골라 쓰기</h3><ol>${DEEP.map(k => item(k, `심화 ${D.blocks[k].deep}`, D.blocks[k].title, '2시간 · ' + D.blocks[k].pages)).join('')}</ol></div>`;
+  }
+  if (D.course) courseTables(D.course); else infoTables();
   $('#principles').innerHTML = D.principles.map(([t, p, w]) => `<div><h3>${esc(t)}</h3><p>${esc(p)}</p><small>${esc(w)}</small></div>`).join('');
 
   document.addEventListener('click', e => {

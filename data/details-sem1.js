@@ -365,7 +365,7 @@ window.LESSON_DETAILS = {
 
   // ==================== 2학년 1학기: 인공지능 수학 ====================
   'am-1-1': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m1">퍼셉트론</a></div></div>',
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a1">학습 방식과 퍼셉트론</a> <a class="btn sm primary" href="aimath/index.html#a2">논리 연산과 XOR</a> <a class="btn sm primary" href="aimath/index.html#a3">전문가 시스템과 빅데이터</a> <a class="btn sm" href="info/index.html#m1">심화: 퍼셉트론</a></div></div>',
     labId: 'am-perceptron',
     flow: [
       { phase: '도입 (5분)', text: '영화 속 AI와 현실 AI 비교 — 컴퓨터의 인지·추론·판단 뒤에 벡터·행렬·확률·미분이 숨어 있음을 안내' },
@@ -382,6 +382,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-1-2': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a3b">빅데이터와 편향</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '맞춤형 복지 정책 예측 사례로 빅데이터가 사회 문제를 해결하는 방식 소개' },
       { phase: '전개 (35분)', text: '정형·비정형 데이터와 빅데이터 5V(규모·속도·다양성·정확성·가치) 정리 → 불균형·사회적 차별 데이터 편향성 사례 분석' },

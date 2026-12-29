@@ -561,7 +561,7 @@
             </div>
             <h1><span>${subj.icon}</span> ${esc(subj.name)}</h1>
             <p>${esc(subj.summary)}</p>
-            ${subj.id === 'info' ? `<p style="margin-top:12px;"><a href="info/index.html" style="display:inline-block;padding:10px 16px;border-radius:10px;background:${subj.accent};color:#fff;font-weight:700;text-decoration:none;">수업 열기: 진도 2시간 + 파이썬 1시간</a></p>` : ''}
+            ${subj.id === 'info' ? `<p style="margin-top:12px;"><a href="info/index.html" style="display:inline-block;padding:10px 16px;border-radius:10px;background:${subj.accent};color:#fff;font-weight:700;text-decoration:none;">수업 열기: 진도 2시간 + 파이썬 1시간</a></p>` : subj.id === 'ai-math' ? `<p style="margin-top:12px;"><a href="aimath/index.html" style="display:inline-block;padding:10px 16px;border-radius:10px;background:${subj.accent};color:#fff;font-weight:700;text-decoration:none;">수업 열기: 2시간 묶음과 17주 운영표</a></p>` : ''}
           </div>
           <div class="teacher-only" style="min-width:190px;background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px 14px;">
             <div style="font-size:12px;color:var(--muted);font-weight:600;">❄️ 겨울방학 교재연구 진척</div>
