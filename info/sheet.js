@@ -16,7 +16,7 @@
       parts.map(p => { const l = D.lessons[p];
         return `<h2>${block ? esc(l.title) + ' · ' : ''}${esc(l.question)}</h2>` +
           (l.code ? l.code.slice(0, 2).map(c => q(c[0] + ': ' + c[1], c[3], 2, c[2])).join('') : '') +
-          l.sheet.map(s => q(s[0], s[1], s[2])).join('') +
+          l.sheet.map(s => q(...s)).join('') +
           q('다음 설명이 맞는지 판단하고 근거를 써 보자. "' + l.claim.text + '"', l.claim.answer, 3, l.claim.code || l.claim.show);
       }).join('') + `<h2>오늘 배운 생각하는 원리를 한 문장으로 써 보자.</h2>${lines(2)}`;
   };

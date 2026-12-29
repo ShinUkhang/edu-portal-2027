@@ -91,7 +91,8 @@ def _run(code):
 
   // 센서와 보드를 쓰는 차시(l.hardware)에서 함께 여는 실습 사이트. 전원과 신호를 나누어 보는 설명을 우리 회로에 맞게 옮겼다.
   const LAB_SITE = 'https://shinukhang.github.io/hardware-convergence-lab/';
-  const hardware = text => `<h4>하드웨어 실습 자료</h4><p>${esc(text)}</p><div class="row">${[['signal-flow', '전기와 신호의 흐름'], ['wiring', '배선과 핀 연결표'], ['code-secrets', '거리와 화면 좌표 시뮬레이터'], ['troubleshooting', '오류 해결']].map(([h, t], i) => `<a class="btn${i ? '' : ' primary'} small" href="${LAB_SITE}#${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
+  const LAB_LINKS = [['index.html#signal-flow', '전기와 신호의 흐름'], ['index.html#wiring', '배선과 핀 연결표'], ['index.html#code-secrets', '거리와 화면 좌표 시뮬레이터'], ['index.html#troubleshooting', '오류 해결']];
+  const hardware = (text, links = LAB_LINKS) => `<h4>하드웨어 실습 자료</h4><p>${esc(text)}</p><div class="row">${links.map(([h, t], i) => `<a class="btn${i ? '' : ' primary'} small" href="${LAB_SITE}${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
   const paths = `<h4>전기의 길과 신호의 길 나누어 보기</h4><div class="table-wrap"><table><tr><th>장치</th><th>전기의 길 (나갔다가 돌아온다)</th><th>신호의 방향</th></tr><tr><td>인체 감지 센서</td><td>5V → 센서 → GND</td><td>센서 → 라즈베리 파이 (GPIO 17, 입력)</td></tr><tr><td>LED</td><td>GPIO 18 → 저항 → LED → GND</td><td>라즈베리 파이 → LED (GPIO 18, 출력)</td></tr></table></div>`;
 
   function body(id) {
@@ -99,8 +100,8 @@ def _run(code):
     return `<p class="question">${esc(l.question)}</p>
       <ul class="goals">${l.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
       <h4>핵심 정리</h4><div class="concepts">${l.concepts.map(([t, p]) => `<div><strong>${esc(t)}</strong><p>${esc(p)}</p></div>`).join('')}</div>
-      ${l.cases ? `<h4>사례로 따져 보기</h4><div class="table-wrap"><table><tr><th>사례</th><th>얻는 것</th><th>내주는 것</th><th>대처 방안</th></tr>${l.cases.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
-      ${l.wiring ? wiring + paths : ''}${l.hardware ? hardware(l.hardware) : ''}
+      ${l.cases ? `<h4>사례로 따져 보기</h4><div class="table-wrap"><table><tr><th>사례</th><th>얻는 것</th><th>내주는 것</th><th>대처 방안</th></tr>${l.cases.map(r => `<tr>${r.map(c => `<td>${c ? esc(c) : '우리 조가 정하기'}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
+      ${l.wiring ? wiring + paths : ''}${l.hardware ? hardware(l.hardware, l.hardwareLinks) : ''}
       ${l.guides ? `<h4>따라 하기</h4><div class="guides">${l.guides.map(([t, s, n]) => `<div><strong>${esc(t)}</strong><ol>${s.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${esc(n)}</p></div>`).join('')}</div>` : ''}
       ${(l.labs || []).map(k => `<div data-lab="${k}"></div>`).join('')}
       ${l.practice ? practiceHtml(l.practice) : ''}

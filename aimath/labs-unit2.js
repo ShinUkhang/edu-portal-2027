@@ -191,6 +191,35 @@
     draw();
   }
 
-  Object.assign(window.INFO_LABS, { stopword, wordbag, tfidf, cloud, senti, jaccard, euclid, taste, simtable });
+  // ---------- 연습 문제 ----------
+  const { drill, rnd, pick } = window.INFO_LABS.helpers;
+  const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = rnd(0, i); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const plus = a => a.map(v => v < 0 ? `(${v})` : v).join(' + ');
+  const DRILL2 = {
+    tfidf: () => {
+      const df = pick([1, 2, 4]), tf = [rnd(1, 5), ...shuffle([1, 2, 3].map(i => i < df ? rnd(1, 5) : 0))], w = pick(['바다', '우주', '환경', '음악']);
+      return { kind: 'TF-IDF', q: `글 A, B, C, D에 "${w}"가 차례로 ${tf.join('번, ')}번 나옵니다. "${w}"의 DF와 글 A에서의 TF-IDF를 구하세요. IDF는 n/DF로 정합니다.`, ask: [['DF', df], ['TF-IDF', tf[0] * 4 / df]], why: `한 번이라도 나온 글은 ${df}개이므로 DF = ${df}, IDF = 4 ÷ ${df} = ${4 / df}입니다. TF-IDF = ${tf[0]} × ${4 / df} = ${tf[0] * 4 / df}` };
+    },
+    senti: () => {
+      const v = [1, 2, 3, 4, 5].map(() => rnd(-2, 2)), t = sum(v), k = t > 0 ? '긍정' : t < 0 ? '부정' : '중립';
+      return { kind: '감성 점수', q: `리뷰에 나온 단어의 감성 점수가 ${v.join(', ')}입니다. 점수의 합을 구하고 긍정, 중립, 부정 가운데 하나로 나누세요.`, ask: [['합', t], ['분류', k]], why: `${plus(v)} = ${t}. 합이 ${t > 0 ? '0보다 크므로' : t < 0 ? '0보다 작으므로' : '0이므로'} ${k}입니다.` };
+    },
+    jaccard: () => {
+      const w = shuffle(['산', '강', '바다', '하늘', '바람', '구름', '비', '눈', '별']), k = rnd(1, 3), a = rnd(1, 3), b = rnd(1, 3), A = shuffle(w.slice(0, k + a)), B = shuffle([...w.slice(0, k), ...w.slice(k + a, k + a + b)]);
+      return { kind: '자카드 유사도', q: `A = {${A.join(', ')}}\nB = {${B.join(', ')}}\n교집합과 합집합의 원소의 개수를 구하고, 자카드 유사도를 분수로 말해 보세요.`, ask: [['교집합', k], ['합집합', k + a + b]], why: `교집합 {${w.slice(0, k).join(', ')}}의 원소는 ${k}개, 합집합은 ${k + a} + ${k + b} - ${k} = ${k + a + b}개입니다. 자카드 유사도는 ${frac(k, k + a + b)}` };
+    },
+    euclid: () => {
+      const d = shuffle(pick([[1, 2, 2, 0], [0, 0, 3, 4], [1, 1, 1, 1], [2, 4, 4, 0], [1, 1, 3, 5]])).map(x => x * pick([1, -1])), b = d.map(x => rnd(0, 2) + Math.max(0, -x)), a = b.map((x, i) => x + d[i]), s = dist2(a, b);
+      return { kind: '유클리드 유사도', q: `두 벡터 a = ${vec(a)}, b = ${vec(b)}에서 성분의 차를 제곱해 모두 더한 값과 유클리드 유사도를 구하세요.`, ask: [['제곱의 합', s], ['유사도', Math.sqrt(s)]], why: `같은 자리의 차는 ${d.join(', ')}입니다. 제곱해 더하면 ${d.map(x => x * x).join(' + ')} = ${s}이고, 유클리드 유사도는 √${s} = ${Math.sqrt(s)}입니다. 0에 가까울수록 비슷합니다.` };
+    },
+    cosine: () => {
+      const V = [[1, 2, 2], [0, 3, 4], [2, 4, 4]], a = shuffle(pick(V)), b = shuffle(pick(V)), s = dot(a, b), la = Math.sqrt(dot(a, a)), lb = Math.sqrt(dot(b, b));
+      return { kind: '코사인 유사도', q: `두 벡터 a = ${vec(a)}, b = ${vec(b)}에서 같은 자리의 성분끼리 곱해 더한 값과 두 벡터의 크기의 곱을 구하세요.`, ask: [['곱의 합', s], ['크기의 곱', la * lb]], why: `곱의 합은 ${a.map((x, i) => x * b[i]).join(' + ')} = ${s}, 크기는 각각 ${la}, ${lb}이므로 곱은 ${la * lb}입니다. 코사인 유사도는 ${s === la * lb ? '1이고, 두 벡터의 방향이 같습니다.' : `${frac(s, la * lb)}${s ? ` ≒ ${num(s / (la * lb))}` : ''}입니다.`}` };
+    }
+  };
+  const drill2 = el => drill(el, 'Ⅱ단원 연습 문제', '누를 때마다 숫자가 바뀌는 문제가 나옵니다. TF-IDF, 감성 점수, 자카드, 유클리드, 코사인의 차례로 돌아갑니다.', Object.values(DRILL2));
+
+  Object.assign(window.INFO_LABS, { drill2, stopword, wordbag, tfidf, cloud, senti, jaccard, euclid, taste, simtable });
+  window.INFO_LABS.helpers.DRILL2 = DRILL2;
   window.INFO_LABS.helpers.sim = { dist2, dot, cos, frac };
 })();

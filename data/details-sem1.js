@@ -473,7 +473,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-3-1': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m3">이미지 처리</a></div></div>',
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a8">이미지를 행렬로</a> <a class="btn sm primary" href="aimath/index.html#a9">밝기와 흑백 변환</a> <a class="btn sm primary" href="aimath/index.html#a10">합성과 대칭</a> <a class="btn sm" href="info/index.html#m3">심화: 이미지 처리</a></div></div>',
     labId: 'am-matrix',
     flow: [
       { phase: '도입 (5분)', text: '디지털 사진을 확대하면 보이는 작은 네모(픽셀)가 곧 행렬의 성분(0~255 정수)임을 시각화' },
@@ -488,7 +488,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-3-2': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m1">퍼셉트론</a> <a class="btn sm primary" href="info/index.html#m3">이미지 처리</a></div></div>',
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a11">해밍 거리와 행렬의 곱셈</a> <a class="btn sm primary" href="aimath/index.html#a12">합성곱과 필터</a> <a class="btn sm" href="info/index.html#m1">심화: 퍼셉트론</a> <a class="btn sm" href="info/index.html#m3">심화: 이미지 처리</a></div></div>',
     labId: 'am-matrix',
     flow: [
       { phase: '도입 (5분)', text: '손글씨 숫자 이미지를 인공지능이 자동으로 분류할 때 “행렬 간 차이”와 “특징 필터”를 쓰는 원리 소개' },
