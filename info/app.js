@@ -100,7 +100,8 @@ def _run(code):
     return `<p class="question">${esc(l.question)}</p>
       <ul class="goals">${l.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
       <h4>핵심 정리</h4><div class="concepts">${l.concepts.map(([t, p]) => `<div><strong>${esc(t)}</strong><p>${esc(p)}</p></div>`).join('')}</div>
-      ${l.cases ? `<h4>사례로 따져 보기</h4><div class="table-wrap"><table><tr><th>사례</th><th>얻는 것</th><th>내주는 것</th><th>대처 방안</th></tr>${l.cases.map(r => `<tr>${r.map(c => `<td>${c ? esc(c) : '우리 조가 정하기'}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
+      ${(l.tables || []).map(([t, h, r]) => `<h4>${esc(t)}</h4><div class="table-wrap"><table><tr>${h.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${r.map(x => `<tr>${x.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')}
+      ${l.cases ? `<h4>사례로 따져 보기</h4><div class="table-wrap"><table><tr><th>사례</th><th>얻는 것</th><th>내주는 것</th><th>대처 방안</th></tr>${l.cases.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
       ${l.wiring ? wiring + paths : ''}${l.hardware ? hardware(l.hardware, l.hardwareLinks) : ''}
       ${l.guides ? `<h4>따라 하기</h4><div class="guides">${l.guides.map(([t, s, n]) => `<div><strong>${esc(t)}</strong><ol>${s.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${esc(n)}</p></div>`).join('')}</div>` : ''}
       ${(l.labs || []).map(k => `<div data-lab="${k}"></div>`).join('')}
