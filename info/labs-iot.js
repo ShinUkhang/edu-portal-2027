@@ -1,4 +1,4 @@
-// 사물 인터넷의 네 요소를 실제 서비스와 우리가 만든 장치로 살펴보는 실험실 두 가지.
+// 사물 인터넷의 네 요소를 장면 그림, 실제 서비스, 우리가 만든 장치로 살펴보는 실험실 세 가지.
 (() => {
   const { box, say } = INFO_LABS.helpers;
   const ZONES = { D: ['디바이스', '#0f766e', '#ccfbf1', 125], N: ['네트워크', '#1d4ed8', '#dbeafe', 355], P: ['플랫폼', '#6d28d9', '#ede9fe', 585], C: ['서비스', '#c2410c', '#ffedd5', 815] };
@@ -101,6 +101,38 @@
     $('[data-next]').addEventListener('click', () => { at++; draw(); });
     $('[data-first]').addEventListener('click', () => { at = -1; draw(); });
     $('[data-x]').addEventListener('change', () => { at = -1; draw(); });
+    draw();
+  };
+
+  // ---------- 장면에서 네 요소 찾기 (제미나이로 만든 그림): [요소, 이름, 가로 %, 세로 %], 보이지 않는 요소, 설명 ----------
+  const SCENES = {
+    bus: ['버스 정류장', '교복을 입은 학생 두 명이 정류장의 전광판을 보고, 파란 버스가 다가온다. 버스에서 기지국, 구름 서버, 전광판으로 화살표가 이어진다.', [['D', '버스의 단말기', 25, 94], ['N', '이동 통신망', 41.7, 12], ['P', '교통 정보 서버', 81, 16], ['C', '도착 안내 전광판', 89, 47]], '', '화살표를 따라가면 버스의 위치가 도착 안내로 바뀌는 순서가 됩니다. 전광판의 빈 화면에는 무엇이 나와야 할까요?'],
+    vending: ['스마트 자판기', '복도의 빨간 자판기 안에 초음파 센서와 초록색 보드가 있고 캔이 두 개 남았다. 관리하는 분이 휴대폰을 보며 상자를 실은 손수레를 끌고 온다.', [['D', '초음파 센서와 라즈베리 파이', 26, 6], ['C', '관리하는 분의 앱', 81, 28]], '네트워크(학교의 와이파이)와 플랫폼(재고 서버)', '관리하는 분은 캔이 적게 남은 것을 어떻게 알고 왔을까요? 보이지 않는 두 요소가 그 사이를 이었습니다.\n그림의 센서는 잘 보이도록 앞을 향하게 그렸습니다. 실제로는 음료 쪽을 향해야 거리를 잴 수 있습니다.'],
+    class: ['교실의 원격 조명', '왼쪽은 기차역에서 휴대폰의 단추를 누르는 학생, 오른쪽은 빈 교실의 라즈베리 파이와 켜진 빨간 LED. 휴대폰에서 구름 서버, 공유기, 보드로 화살표가 이어진다.', [['C', '앱의 단추', 38, 69], ['P', 'Blynk 서버', 50, 4], ['N', '교실의 와이파이', 85, 40], ['D', '라즈베리 파이와 LED', 72, 95]], '', '이번에는 서비스에서 출발해 디바이스에서 끝납니다. 버스 정류장과 화살표의 방향을 견주어 보세요.\n그림에는 저항이 보이지 않습니다. 실제로 연결할 때는 LED에 저항을 꼭 함께 연결합니다.'],
+    microbit: ['교실 온도 알리미', '더운 교실의 뒤 벽에 마이크로비트가 붙어 있고 전파가 퍼진다. 앞 책상에는 다른 마이크로비트가 라즈베리 파이에 이어져 있다. 창가의 학생이 휴대폰 알림을 보고 창문을 연다.', [['D', '온도를 재는 마이크로비트', 32, 22], ['N', '라디오와 게이트웨이', 24, 75], ['C', '휴대폰 알림', 83, 24]], '플랫폼(온도 기록 서버)', '벽의 마이크로비트에는 와이파이가 없습니다. 책상의 마이크로비트가 라디오로 받고, 선으로 이어진 라즈베리 파이가 인터넷으로 넘깁니다.'],
+    watch: ['스마트워치', '운동장에서 학생이 손목의 시계를 본다. 확대한 그림에서 시계의 초록빛이 손목을 비춘다. 주머니의 휴대폰에서 구름 서버로 화살표가 이어진다.', [['D', '시계의 맥박 센서', 61, 45], ['N', '블루투스와 인터넷', 54, 59], ['P', '건강 기록 서버', 83, 4]], '서비스(건강 앱의 그래프와 알림)', '휴대폰이 주머니에 있어 앱의 화면이 보이지 않습니다. 화면에는 무엇이 나오면 좋을까요?\n확대한 그림의 초록빛은 피부 아래를 지나는 피의 변화를 읽어 맥박을 세는 데 씁니다.'],
+    bike: ['공유 자전거', '대여소에 초록색 자전거 세 대가 있고 학생이 휴대폰으로 가운데 자전거를 빌린다. 휴대폰, 기지국, 구름 서버가 화살표로 이어진다.', [['D', '열린 잠금장치', 54, 73], ['N', '이동 통신망', 41.7, 12], ['P', '대여 서버', 80, 17], ['C', '대여 앱', 69, 34]], '', '처음 그림에는 빠진 길이 있습니다. 서버의 명령이 기지국을 거쳐 자전거로 가야 잠금이 풀립니다. 빨간 화살표가 그 길입니다.', 'M770 172 606 210M620 197 606 210 624 216M578 296 740 440M738 422 740 440 722 436']
+  };
+  INFO_LABS.iotphoto = el => {
+    const $ = box(el, '장면에서 네 요소 찾기', '이름표를 보기 전에 디바이스, 네트워크, 플랫폼, 서비스를 손가락으로 짚어 보세요. 그림에 보이지 않는 요소가 있는 장면도 있습니다.',
+      `<div class="row">${Object.entries(SCENES).map(([k, x]) => `<button class="btn small" data-k="${k}">${x[0]}</button>`).join('')}</div>
+       <div class="i-photo"><img data-img width="1344" height="756"><svg viewBox="0 0 1344 756" aria-hidden="true"><path data-way/></svg><div data-tags></div></div>
+       <div class="row"><button class="btn primary small" data-show></button><a class="btn small" data-big target="_blank" rel="noopener">그림만 크게 보기</a><small class="i-kind">제미나이로 만든 그림</small></div>
+       <div class="out" data-o aria-live="polite"></div>`);
+    let key = 'bus', open = false;
+    const draw = () => {
+      const [name, alt, tags, hidden, talk, way] = SCENES[key], src = `img/iot-${key}.jpg`, img = $('[data-img]');
+      el.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === key));
+      if (img.getAttribute('src') !== src) img.src = src;
+      img.alt = `${name}: ${alt}`;
+      $('[data-big]').href = src;
+      $('[data-way]').setAttribute('d', open && way ? way : '');
+      $('[data-tags]').innerHTML = open ? tags.map(([z, what, x, y]) => `<span class="i-tag" style="left:${x}%;top:clamp(13px,${y}%,calc(100% - 13px));background:${ZONES[z][1]}"><b>${ZONES[z][0]}</b><i>${what}</i></span>`).join('') : '';
+      $('[data-show]').textContent = open ? '이름표 숨기기' : '이름표 보기';
+      say($('[data-o]'), open ? [...tags.map(([z, what]) => `${ZONES[z][0]}: ${what}`), hidden && `그림에 보이지 않는 요소: ${hidden}`, talk].filter(Boolean).join('\n') : '네 요소를 모두 찾았나요? 보이지 않는 것이 있다면 무엇인지 짝에게 말한 뒤 [이름표 보기]를 누르세요.', open ? 'good' : '');
+    };
+    el.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { key = b.dataset.k; open = false; draw(); }));
+    $('[data-show]').addEventListener('click', () => { open = !open; draw(); });
     draw();
   };
 
