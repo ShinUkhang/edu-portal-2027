@@ -260,6 +260,21 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // 소단원에 이어진 수업 묶음마다 수업, 실험실, 코드, 활동지 단추를 만든다 (data/lesson-links.js)
+  function renderLessonLinks(id) {
+    const rows = (window.LESSON_LINKS || {})[id];
+    if (!rows) return '';
+    return `<ul class="go-list">${rows.map(([dir, hash, title, has, sheet]) => {
+      const page = `${dir}/index.html#${hash}`, name = esc(title);
+      return `<li><span>${name}</span><div class="pill-row">
+        <a class="btn primary" href="${page}" aria-label="${name} 수업 열기">수업 열기</a>
+        ${has.includes('l') ? `<a class="btn" href="${page}/labs" aria-label="${name} 실험실">실험실</a>` : ''}
+        ${has.includes('c') ? `<a class="btn" href="${page}/code" aria-label="${name} 코드">코드</a>` : ''}
+        <a class="btn" href="${dir}/worksheet.html?id=${sheet || hash}" aria-label="${name} 활동지">활동지</a>
+      </div></li>`;
+    }).join('')}</ul>`;
+  }
+
   // ==================== VIEW: HOME DASHBOARD ====================
   function renderHome() {
     const subjects = getSubjects();
@@ -276,6 +291,16 @@
     ];
 
     let html = `
+      <section class="card start-card no-print">
+        <h2>수업 시작하기</h2>
+        <div class="start-grid">
+          ${[['info', 'info', '진도 2시간 + 파이썬 1시간'], ['ai-math', 'aimath', '2시간 묶음과 단원 마무리']].map(([id, dir, note]) => {
+            const s = getSubject(id);
+            return `<a class="start-btn" href="${dir}/index.html"><strong>${s.icon} ${esc(s.name)} 수업 열기</strong><small>${esc(s.grade)} ${esc(s.semester)} · ${note}</small></a>`;
+          }).join('')}
+        </div>
+      </section>
+
       <section class="hero-banner">
         <div>
           <div class="pill-row" style="margin-bottom:8px;">
@@ -714,7 +739,7 @@
         <div class="card-title-row"><h3>목차</h3><span style="font-size:12.5px;color:var(--muted);">누른 소단원만 화면에 나옵니다. 모두 ${all.length}개</span></div>
         ${subj.units.map((u) => `
           <h4 class="toc-unit">${esc(u.code)}. ${esc(u.title)}</h4>
-          ${u.lessons.map((l) => `<button class="toc-item" data-unit-filter="${l.id}"><strong style="color:${subj.accent};">${esc(l.code)}</strong><span>${esc(l.title)}</span><small>${esc(l.pages)} · 약 ${l.hours}차시</small></button>`).join('')}
+          ${u.lessons.map((l) => `<button class="toc-item" data-unit-filter="${l.id}"><strong style="color:${subj.accent};">${esc(l.code)}</strong><span>${esc(l.title)}</span><small>${esc(l.pages)} · 약 ${l.hours}차시</small></button>${renderLessonLinks(l.id)}`).join('')}
         `).join('')}
       </div>`;
 
@@ -751,6 +776,8 @@
                       <div class="lesson-title">${esc(l.title)}</div>
                     </div>
                   </div>
+
+                  ${renderLessonLinks(l.id)}
 
                   <div class="lesson-grid">
                     <div class="lesson-box">

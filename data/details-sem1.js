@@ -353,7 +353,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'info-4-1': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>작은 단원별 2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#g1">지능 에이전트의 개념과 특성</a> <a class="btn sm primary" href="info/index.html#g2">인간과 인공지능의 역할</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '일반 자판기 vs 개인 취향을 학습해 추천하는 쇼핑·자율주행 시스템 비교' },
       { phase: '전개 (35분)', text: '지능 에이전트의 4단계(인식·학습·추론·행동) 분석 → 인간과 인공지능의 상호보완적 협력 역할 토의' },
@@ -367,7 +366,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'info-4-2': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>작은 단원별 2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#g3">기계학습의 개념과 유형</a> <a class="btn sm primary" href="info/index.html#g4">지도학습: 분류와 회귀</a> <a class="btn sm primary" href="info/index.html#g5">비지도학습: 군집</a> <a class="btn sm primary" href="info/index.html#g6">기계학습 활용</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '스마트폰 꽃 이름 인식(분류) vs 내일 초미세먼지 수치 예측(회귀)의 출력 형태 차이 질문' },
       { phase: '전개 (35분)', text: '지도학습(분류·회귀)과 비지도학습(k-평균 군집) 비교 → Orange3 실습(은하 분류·기계학습 모델 비교)' },
@@ -381,7 +379,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'info-5-1': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>작은 단원별 2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#k1">디지털 기술의 영향</a> <a class="btn sm primary" href="info/index.html#k2">디지털 기술의 발전과 진로 설계</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '축사 온·습도 센서와 AI로 가축 건강을 관리하는 스마트 축산 사례(p.210) 탐색' },
       { phase: '전개 (35분)', text: '디지털 전환에 따른 산업·직업 변화 분석 → 나의 희망 진로 + 디지털 기술(IoT·빅데이터·AI) 융합 설계' },
@@ -395,7 +392,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'info-5-2': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>작은 단원별 2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#k3">정보 보호와 정보 공유</a> <a class="btn sm primary" href="info/index.html#k4">정보 보안</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '스마트폰 이상 징후(미설치 앱·배터리 급감) 사례로 정보 보안 위협 체감' },
       { phase: '전개 (35분)', text: '보호할 정보 vs 공유할 정보 구분 → 개인정보 자기 결정권·보안 수칙 탐구 → 청소년 개인정보 보호 카드뉴스 기획' },
@@ -411,7 +407,6 @@ window.LESSON_DETAILS = {
 
   // ==================== 2학년 1학기: 인공지능 수학 ====================
   'am-1-1': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a1">학습 방식과 퍼셉트론</a> <a class="btn sm primary" href="aimath/index.html#a2">논리 연산과 XOR</a> <a class="btn sm primary" href="aimath/index.html#a3">전문가 시스템과 빅데이터</a> <a class="btn sm" href="info/index.html#m1">심화: 퍼셉트론</a></div></div>',
     labId: 'am-perceptron',
     flow: [
       { phase: '도입 (5분)', text: '영화 속 AI와 현실 AI 비교 — 컴퓨터의 인지·추론·판단 뒤에 벡터·행렬·확률·미분이 숨어 있음을 안내' },
@@ -428,7 +423,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-1-2': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a3b">빅데이터와 편향</a> <a class="btn sm primary" href="aimath/index.html#r1">Ⅰ단원 마무리</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '맞춤형 복지 정책 예측 사례로 빅데이터가 사회 문제를 해결하는 방식 소개' },
       { phase: '전개 (35분)', text: '정형·비정형 데이터와 빅데이터 5V(규모·속도·다양성·정확성·가치) 정리 → 불균형·사회적 차별 데이터 편향성 사례 분석' },
@@ -442,7 +436,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-2-1': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a4">문장을 집합과 벡터로</a> <a class="btn sm primary" href="aimath/index.html#a5">TF-IDF로 핵심어 찾기</a> <a class="btn sm" href="info/index.html#m2">심화: 텍스트 분석</a></div></div>',
     labId: 'am-text',
     flow: [
       { phase: '도입 (5분)', text: '컴퓨터는 한글 문장을 그대로 이해하지 못하므로 “단어를 숫자(집합·벡터)로 바꾸는 규칙”이 필요함을 동기 유발' },
@@ -457,7 +450,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-2-2': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a6">감성 점수와 자카드 유사도</a> <a class="btn sm primary" href="aimath/index.html#a7">유클리드와 코사인 유사도</a> <a class="btn sm" href="info/index.html#m2">심화: 텍스트 분석</a></div></div>',
     labId: 'am-text',
     flow: [
       { phase: '도입 (5분)', text: '영화 리뷰의 긍정/부정 자동 분류와 추천 시스템의 문서 유사도 원리 소개' },
@@ -473,7 +465,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-3-1': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a8">이미지를 행렬로</a> <a class="btn sm primary" href="aimath/index.html#a9">밝기와 흑백 변환</a> <a class="btn sm primary" href="aimath/index.html#a10">합성과 대칭</a> <a class="btn sm" href="info/index.html#m3">심화: 이미지 처리</a></div></div>',
     labId: 'am-matrix',
     flow: [
       { phase: '도입 (5분)', text: '디지털 사진을 확대하면 보이는 작은 네모(픽셀)가 곧 행렬의 성분(0~255 정수)임을 시각화' },
@@ -488,7 +479,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-3-2': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a11">해밍 거리와 행렬의 곱셈</a> <a class="btn sm primary" href="aimath/index.html#a12">합성곱과 필터</a> <a class="btn sm" href="info/index.html#m1">심화: 퍼셉트론</a> <a class="btn sm" href="info/index.html#m3">심화: 이미지 처리</a></div></div>',
     labId: 'am-matrix',
     flow: [
       { phase: '도입 (5분)', text: '손글씨 숫자 이미지를 인공지능이 자동으로 분류할 때 “행렬 간 차이”와 “특징 필터”를 쓰는 원리 소개' },
@@ -503,7 +493,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-4-1': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a13">확률로 예측하기</a> <a class="btn sm primary" href="aimath/index.html#a14">추세선으로 예측하기</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '감염병 진단 검사(양성/음성)와 폐합성수지류 발생량 연도별 데이터로 “확률”과 “추세선” 예측의 필요성 제기' },
       { phase: '전개 (35분)', text: '상대도수·조건부 확률 계산 → 산점도와 직선 추세선 f(x)=ax+b → 오차(실제값-예측값) 해석 및 공학 도구 탐구' },
@@ -517,7 +506,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-4-2': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a15">손실함수와 최적 추세선</a> <a class="btn sm primary" href="aimath/index.html#a16">접선의 기울기와 미분계수</a> <a class="btn sm primary" href="aimath/index.html#a17">경사하강법과 학습률</a> <a class="btn sm primary" href="aimath/index.html#r4">Ⅳ단원 마무리</a> <a class="btn sm" href="info/index.html#m4">심화: 경사하강법과 활성화 함수</a></div></div>',
     labId: 'am-gd',
     flow: [
       { phase: '도입 (5분)', text: '수많은 후보 추세선 중 “가장 오차가 작은 단 하나의 최적 추세선”을 수학적으로 찾는 방법 질문' },
@@ -533,7 +521,6 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-5-1': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a18">합리적 의사 결정과 인공지능 윤리</a> <a class="btn sm primary" href="aimath/index.html#a19">인공지능 수학 탐구 5단계</a> <a class="btn sm primary" href="aimath/index.html#a20">모둠 탐구와 발표</a> <a class="btn sm" href="info/index.html#m5">심화: 모델 만들고 평가하기</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '실시간 교통 도로 상황 예측, 단어 임베딩(한국-서울+도쿄=일본) 등 수학이 합리적 의사 결정에 쓰이는 사례 탐색' },
       { phase: '전개 (35분)', text: 'AI 윤리의 수학적 탐색 토의 → 5단계 인공지능 수학 탐구 프로젝트(주제선정-자료수집-수학원리 적용-탐구수행-발표) 실행' },

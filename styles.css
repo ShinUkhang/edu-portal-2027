@@ -1015,6 +1015,15 @@ table.data-table select {
 .toc-unit { margin: 16px 0 8px; font-size: 14px; color: var(--ink-2); }
 .toc-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; width: 100%; text-align: left; font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 14px; margin-bottom: 8px; cursor: pointer; }
 .toc-item:hover { border-color: var(--primary); }
+.go-list { list-style: none; margin: 0 0 16px; padding: 0 0 0 14px; border-left: 3px solid var(--border); display: grid; gap: 8px; }
+.go-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+.go-list li > span { font-weight: 600; }
+.go-list .btn { text-decoration: none; }
+.start-card { margin-bottom: 18px; } .start-card h2 { margin: 0 0 12px; }
+.start-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.start-btn { display: grid; gap: 4px; padding: 18px 20px; border-radius: 12px; background: var(--primary); color: #fff; text-decoration: none; }
+.start-btn:hover { filter: brightness(1.06); }
+.start-btn strong { font-size: 20px; } .start-btn small { font-size: 13.5px; }
 .toc-item small { margin-left: auto; font-weight: 500; color: var(--muted); }
 .ip-msg { font-size: 12.5px; font-weight: 700; color: var(--danger); min-height: 20px; margin-top: 4px; }
 
@@ -1237,7 +1246,10 @@ table.data-table select {
 /* Responsive */
 @media (max-width: 1024px) {
   .workspace-grid { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+  /* 좁은 화면에서는 과목 이름을 한 줄로 놓아 수업 단추가 바로 보이게 한다 */
+  .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; gap: 4px; padding: 8px 12px; }
+  .sidebar-section { flex-direction: row; flex-wrap: wrap; }
+  .sidebar .nav-item { width: auto; } .sidebar-group-title, .sidebar-divider { display: none; }
   .timeline-grid { grid-template-columns: repeat(2, 1fr); }
   .lesson-grid, .lab-grid-2, .flow-strip { grid-template-columns: minmax(0, 1fr); }
   .main-canvas { padding: 18px 16px 48px; }

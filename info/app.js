@@ -86,7 +86,7 @@ def _run(code):
   function runner([step, ask, code, answer]) {
     return `<div class="runner"><header><b>${esc(step)}</b><p>${esc(ask)}</p></header><textarea spellcheck="false" autocapitalize="off" aria-label="파이썬 코드" rows="${code.split('\n').length + 1}">${esc(code)}</textarea><div class="bar"><button class="btn primary small" data-run>실행하기</button><button class="btn small" data-reset="${esc(code)}">처음 코드로</button></div><pre aria-live="polite">실행 결과가 여기에 나옵니다.</pre>${answer ? `<details><summary>예측하고 나서 확인하기</summary><div class="answer">${esc(answer)}</div></details>` : ''}</div>`;
   }
-  const practiceHtml = p => `<h4>${esc(p.title)}</h4><ol class="more">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${p.code ? `<pre class="show">${esc(p.code)}</pre>` : ''}<details><summary>해 보고 나서 확인하기</summary><div class="answer">${esc(p.answer)}</div></details>`;
+  const practiceHtml = p => `<h4${p.code && !p.title.startsWith('골라 하기') ? ' data-spot="code"' : ''}>${esc(p.title)}</h4><ol class="more">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${p.code ? `<pre class="show">${esc(p.code)}</pre>` : ''}<details><summary>해 보고 나서 확인하기</summary><div class="answer">${esc(p.answer)}</div></details>`;
   const wiring = `<h4>회로 연결 (라즈베리 파이 4)</h4><div class="table-wrap"><table><tr><th>장치</th><th>연결할 곳</th><th>보드의 핀 위치</th><th>코드에 쓰는 번호</th></tr><tr><td rowspan="3">인체 감지 센서</td><td>VCC (전원) → 5V</td><td>4번</td><td>없음</td></tr><tr><td>GND (접지) → GND</td><td>20번</td><td>없음</td></tr><tr><td>OUT (신호) → GPIO 17</td><td>11번</td><td><b>17</b></td></tr><tr><td rowspan="2">LED</td><td>긴 다리(+) → 저항 220Ω → GPIO 18</td><td>12번</td><td><b>18</b></td></tr><tr><td>짧은 다리(-) → GND</td><td>14번</td><td>없음</td></tr></table></div><p>보드의 핀 위치는 1~40번으로 세는 자리이고, 코드에는 GPIO 번호를 씁니다. 전선은 전원을 끄고 꽂습니다.</p><h4>교과서 코드와 견주기</h4><div class="table-wrap"><table><tr><th>하는 일</th><th>교과서 (ESP32)</th><th>우리 수업 (라즈베리 파이)</th></tr><tr><td>준비</td><td><code>from machine import Pin</code></td><td><code>from gpiozero import LED, MotionSensor</code></td></tr><tr><td>LED는 출력</td><td><code>LED = Pin(2, Pin.OUT)</code></td><td><code>led = LED(18)</code></td></tr><tr><td>센서는 입력</td><td><code>PIR = Pin(13, Pin.IN)</code></td><td><code>pir = MotionSensor(17)</code></td></tr><tr><td>센서값 읽기</td><td><code>PIR.value()</code></td><td><code>pir.value</code></td></tr><tr><td>켜기, 끄기</td><td><code>LED.value(1)</code>, <code>LED.value(0)</code></td><td><code>led.on()</code>, <code>led.off()</code></td></tr></table></div>`;
 
   // 센서와 보드를 쓰는 차시(l.hardware)에서 함께 여는 실습 사이트. 전원과 신호를 나누어 보는 설명을 우리 회로에 맞게 옮겼다.
@@ -99,15 +99,15 @@ def _run(code):
     const l = L[id];
     return `<p class="question">${esc(l.question)}</p>
       <ul class="goals">${l.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
-      <h4>핵심 정리</h4><div class="concepts">${l.concepts.map(([t, p]) => `<div><strong>${esc(t)}</strong><p>${esc(p)}</p></div>`).join('')}</div>
+      <h4 data-spot="concept">핵심 정리</h4><div class="concepts">${l.concepts.map(([t, p]) => `<div><strong>${esc(t)}</strong><p>${esc(p)}</p></div>`).join('')}</div>
       ${(l.tables || []).map(([t, h, r]) => `<h4>${esc(t)}</h4><div class="table-wrap"><table><tr>${h.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${r.map(x => `<tr>${x.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')}
       ${l.cases ? `<h4>사례로 따져 보기</h4><div class="table-wrap"><table><tr><th>사례</th><th>얻는 것</th><th>내주는 것</th><th>대처 방안</th></tr>${l.cases.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
       ${l.wiring ? wiring + paths : ''}${l.hardware ? hardware(l.hardware, l.hardwareLinks) : ''}
       ${l.guides ? `<h4>따라 하기</h4><div class="guides">${l.guides.map(([t, s, n]) => `<div><strong>${esc(t)}</strong><ol>${s.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${esc(n)}</p></div>`).join('')}</div>` : ''}
-      ${(l.labs || []).map(k => `<div data-lab="${k}"></div>`).join('')}
+      ${(l.labs || []).map(k => `<div data-lab="${k}" data-spot="labs"></div>`).join('')}
       ${l.practice ? practiceHtml(l.practice) : ''}
-      ${l.code ? `<h4>코드 실습</h4>${l.code.map(runner).join('')}` : ''}
-      <h4>검증과 확인</h4>${claimHtml(l.claim)}${l.quiz.map((q, i) => quizHtml(q, id + ':' + i)).join('')}
+      ${l.code ? `<h4 data-spot="code">코드 실습</h4>${l.code.map(runner).join('')}` : ''}
+      <h4 data-spot="check">검증과 확인</h4>${claimHtml(l.claim)}${l.quiz.map((q, i) => quizHtml(q, id + ':' + i)).join('')}
       <div class="tip"><b>교사용 메모</b><br>${esc(l.tip)}</div>`;
   }
 
@@ -117,25 +117,42 @@ def _run(code):
     const move = (k, text) => k ? `<button class="btn small" data-go="${k}">${text}</button>` : '';
     document.querySelectorAll('[data-lesson-nav]').forEach(n => n.innerHTML = move(ids[at - 1], '이전 차시') + '<button class="btn small" data-go="">목차</button>' + move(ids[at + 1], '다음 차시'));
     const std = block ? [...new Set(block.parts.flatMap(p => L[p].std))] : x.std;
-    $('#panel').innerHTML = `<div class="panel-top"><div><div class="kicker">${block ? `${x.py ? `파이썬 ${x.py}` : x.deep ? `인공지능 심화 ${x.deep}` : `챕터 ${x.chapter}`} · ${x.task ? '수행평가 ' : ''}${x.hours.length === 1 ? '1시간(50분)' : '2시간(100분)'}` : `파이썬 ${x.no}차시 · 50분`} · ${x.deep ? '' : '교과서 '}${esc(x.pages)}</div><h3>${esc(x.title)}</h3>${std.length ? `<p class="part-meta">성취기준 ${std.join(', ')}</p>` : ''}</div><div class="actions"><a class="btn" href="worksheet.html?id=${id}" target="_blank" rel="noopener">활동지 열기</a></div></div>` +
+    $('#panel').innerHTML = `<div class="panel-top"><div><div class="kicker">${block ? `${x.py ? `파이썬 ${x.py}` : x.deep ? `인공지능 심화 ${x.deep}` : `챕터 ${x.chapter}`} · ${x.task ? '수행평가 ' : ''}${x.hours.length === 1 ? '1시간(50분)' : '2시간(100분)'}` : `파이썬 ${x.no}차시 · 50분`} · ${x.deep ? '' : '교과서 '}${esc(x.pages)}</div><h3>${esc(x.title)}</h3>${std.length ? `<p class="part-meta">성취기준 ${std.join(', ')}</p>` : ''}</div></div><nav class="spots no-print" aria-label="이 수업에서 바로 가기"></nav>` +
       (block
         ? `<div class="hours${x.hours.length === 1 ? ' one' : ''}">${x.hours.map(([t, s]) => `<div class="hour"><h5>${esc(t)}</h5><ol>${s.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>`).join('')}</div>${x.parts.map(p => `<section class="part" id="part-${p}"><h3>${esc(L[p].title)}</h3><p class="part-meta">${esc(L[p].pages)} · 생각하는 원리: ${esc(L[p].thinking)}</p>${body(p)}</section>`).join('')}<section class="part">${moreHtml(x.more)}${x.link ? `<h4>더 깊이 배우기 (인공지능 심화)</h4><div class="row">${x.link.map(k => `<button class="btn small" data-go="${k}">${esc(D.blocks[k].title)}</button>`).join('')}</div>` : ''}</section>`
         : `<div class="hours one"><div class="hour wide"><h5>50분 수업 흐름</h5><ol>${x.timeline.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></div>${body(id)}${moreHtml(x.more)}`);
     document.querySelectorAll('[data-lab]').forEach(el => window.INFO_LABS[el.dataset.lab](el));
+    // 화면에 붙어 다니는 바로 가기. 같은 것이 여러 개면 누를 때마다 다음 것으로 간다.
+    const count = k => document.querySelectorAll(`#panel [data-spot=${k}]`).length;
+    $('.spots').innerHTML = `<button class="btn small" data-jump="top">수업 흐름</button>` + SPOTS.filter(([k]) => count(k)).map(([k, name]) => `<button class="btn small" data-jump="${k}">${name}${count(k) > 1 ? ` <small>${count(k)}</small>` : ''}</button>`).join('') + `<a class="btn primary small" href="worksheet.html?id=${id}">활동지</a>`;
+  }
+  const SPOTS = [['concept', '핵심 정리'], ['labs', '실험실'], ['code', '코드'], ['check', '확인 문제']];
+  function jump(kind, first) {
+    if (kind === 'top') return window.scrollTo({ top: 0, behavior: 'instant' });
+    const line = $('.spots').getBoundingClientRect().height + ($('.navbar').getBoundingClientRect().bottom > 0 ? $('.navbar').offsetHeight : 0) + 12;
+    const all = [...document.querySelectorAll(`#panel [data-spot=${kind}]`)], y = el => el.getBoundingClientRect().top - line;
+    const el = first ? all[0] : all.find(e => y(e) > 8) || all[0];
+    if (el) window.scrollTo({ top: window.scrollY + y(el), behavior: 'instant' });
   }
   // 주소의 # 뒤를 보고 목차, 차시, 운영표, 원리 가운데 하나만 보여 준다.
   function route() {
-    const h = location.hash.slice(1), owner = Object.keys(D.blocks).find(k => D.blocks[k].parts.includes(h));
+    // #b2/code처럼 쓰면 그 수업의 코드로 바로 간다.
+    const [h, spot] = location.hash.slice(1).split('/'), owner = Object.keys(D.blocks).find(k => D.blocks[k].parts.includes(h));
     const id = isBlock(h) || PYTHON.includes(h) ? h : owner;
     const view = id ? 'lesson' : h === 'plan' || h === 'thinking' ? h : 'toc';
     document.querySelectorAll('[data-view]').forEach(s => s.hidden = s.dataset.view !== view);
     if (id) render(id);
     const part = owner && document.getElementById('part-' + h);
     if (part) part.scrollIntoView({ behavior: 'instant' }); else window.scrollTo({ top: 0, behavior: 'instant' });
+    if (id && spot) jump(spot, !part);
   }
   // ---------- 고정 영역 ----------
   const cell = (id, text) => id ? `<button class="linkish" data-go="${id}">${esc(text)}</button>` : esc(text);
-  const item = (id, no, title, meta) => `<li><button data-go="${id}"><b>${no}</b><span>${esc(title)}<small>${esc(meta)}</small></span></button></li>`;
+  const links = id => {
+    const parts = (isBlock(id) ? D.blocks[id].parts : [id]).map(p => L[p]);
+    return `<div class="go"><a class="btn primary small" href="#${id}">수업 열기</a>${parts.some(l => (l.labs || []).length) ? `<a class="btn small" href="#${id}/labs">실험실</a>` : ''}${parts.some(l => l.code || (l.practice && l.practice.code)) ? `<a class="btn small" href="#${id}/code">코드</a>` : ''}<a class="btn small" href="worksheet.html?id=${id}">활동지</a></div>`;
+  };
+  const item = (id, no, title, meta) => `<li><button data-go="${id}"><b>${no}</b><span>${esc(title)}<small>${esc(meta)}</small></span></button>${links(id)}</li>`;
   // D.course가 있는 과목(인공지능 수학)은 계획표에서 목차와 운영표를 만든다. 아직 자료가 없는 묶음은 누를 수 없게 둔다.
   function courseTables({ plan, weeks }) {
     const wait = (no, title, meta) => `<li><button disabled><b>${no}</b><span>${esc(title)}<small>${esc(meta)} · 준비 중</small></span></button></li>`;
@@ -156,7 +173,8 @@ def _run(code):
 
   document.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
-    if ('go' in t.dataset && !t.closest('.lab')) location.hash = t.dataset.go;
+    if ('jump' in t.dataset && t.closest('.spots')) jump(t.dataset.jump);
+    else if ('go' in t.dataset && !t.closest('.lab')) location.hash = t.dataset.go;
     else if ('run' in t.dataset) runCode(t.closest('.runner'));
     else if ('reset' in t.dataset && t.closest('.runner')) t.closest('.runner').querySelector('textarea').value = t.dataset.reset;
     else if (t.closest('[data-quiz]')) {
