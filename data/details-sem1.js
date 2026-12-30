@@ -503,6 +503,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-4-1': {
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a13">확률로 예측하기</a> <a class="btn sm primary" href="aimath/index.html#a14">추세선으로 예측하기</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '감염병 진단 검사(양성/음성)와 폐합성수지류 발생량 연도별 데이터로 “확률”과 “추세선” 예측의 필요성 제기' },
       { phase: '전개 (35분)', text: '상대도수·조건부 확률 계산 → 산점도와 직선 추세선 f(x)=ax+b → 오차(실제값-예측값) 해석 및 공학 도구 탐구' },
@@ -516,7 +517,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-4-2': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m4">경사하강법과 활성화 함수</a></div></div>',
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a15">손실함수와 최적 추세선</a> <a class="btn sm primary" href="aimath/index.html#a16">접선의 기울기와 미분계수</a> <a class="btn sm primary" href="aimath/index.html#a17">경사하강법과 학습률</a> <a class="btn sm primary" href="aimath/index.html#r4">Ⅳ단원 마무리</a> <a class="btn sm" href="info/index.html#m4">심화: 경사하강법과 활성화 함수</a></div></div>',
     labId: 'am-gd',
     flow: [
       { phase: '도입 (5분)', text: '수많은 후보 추세선 중 “가장 오차가 작은 단 하나의 최적 추세선”을 수학적으로 찾는 방법 질문' },

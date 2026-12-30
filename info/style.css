@@ -294,3 +294,13 @@ pre.show { font-family: var(--mono); font-size: .88rem; background: #0f172a; col
 .s-map .hot { stroke: #1d4ed8; stroke-width: 4; } .s-map .cold { stroke: #94a3b8; stroke-width: 2; }
 .n-word[aria-pressed=true] { text-decoration: line-through; color: var(--muted); } .n-cell { width: 58px; border: 1px solid #94a3b8; border-radius: 8px; padding: 6px; background: #fff; font: inherit; }
 .n-cloud { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; min-height: 150px; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin: 10px 0; line-height: 1.15; font-weight: 700; } .n-cloud .top { color: #1d4ed8; }
+
+/* 사물 인터넷의 네 요소 */
+.i-map { display: block; width: 100%; min-width: 720px; } .i-map text { text-anchor: middle; font-weight: 700; }
+.i-map .token { transition: transform .7s ease-in-out, opacity .3s; } .i-map .token rect { fill: #fef08a; stroke: #a16207; stroke-width: 3; } .i-map .token text { font-size: 16px; fill: #422006; }
+.i-map .token.bad rect { fill: #dc2626; stroke: #7f1d1d; } .i-map .token.bad text { fill: #fff; }
+.i-map .wave { opacity: .35; } .i-map .on .wave { opacity: 1; animation: i-wave 1.2s infinite; } .i-map .on .wave + .wave { animation-delay: .2s; } .i-map .on .wave + .wave + .wave { animation-delay: .4s; }
+@keyframes i-wave { 0%, 60%, 100% { opacity: 1; } 30% { opacity: .15; } }
+.i-kind { margin-left: 6px; font-weight: 500; color: var(--muted); }
+.i-have td:not(:first-child):not(:last-child) { text-align: center; vertical-align: middle; } .i-have input { width: 22px; height: 22px; } .i-have td:last-child { min-width: 210px; } .i-have .s-yes { background: #dcfce7; } .i-have .s-not { background: #fee2e2; }
+@media (prefers-reduced-motion: reduce) { .i-map .token { transition: none; } .i-map .on .wave { animation: none; } }
