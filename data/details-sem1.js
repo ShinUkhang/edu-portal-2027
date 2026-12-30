@@ -533,7 +533,7 @@ window.LESSON_DETAILS = {
     ]
   },
   'am-5-1': {
-    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2026 수업 자료로 만든 2시간 심화 수업 열기</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="info/index.html#m5">모델 만들고 평가하기</a></div></div>',
+    visualHtml: '<div class="visual-card"><div class="visual-card-head"><strong>2시간 수업 열기 (실험실, 활동지 포함)</strong></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm primary" href="aimath/index.html#a18">합리적 의사 결정과 인공지능 윤리</a> <a class="btn sm primary" href="aimath/index.html#a19">인공지능 수학 탐구 5단계</a> <a class="btn sm primary" href="aimath/index.html#a20">모둠 탐구와 발표</a> <a class="btn sm" href="info/index.html#m5">심화: 모델 만들고 평가하기</a></div></div>',
     flow: [
       { phase: '도입 (5분)', text: '실시간 교통 도로 상황 예측, 단어 임베딩(한국-서울+도쿄=일본) 등 수학이 합리적 의사 결정에 쓰이는 사례 탐색' },
       { phase: '전개 (35분)', text: 'AI 윤리의 수학적 탐색 토의 → 5단계 인공지능 수학 탐구 프로젝트(주제선정-자료수집-수학원리 적용-탐구수행-발표) 실행' },

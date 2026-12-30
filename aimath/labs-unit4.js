@@ -355,6 +355,7 @@
   const drill4 = el => drill(el, 'Ⅳ단원 연습 문제', '누를 때마다 숫자가 바뀌는 문제가 나옵니다. 조건이 있는 확률, 오차, 손실함수, 최적 추세선, 미분계수, 경사하강법의 차례로 돌아갑니다.', Object.values(DRILL4));
 
   Object.assign(window.INFO_LABS, { relfreq, condprob, recommend, unknown, fitline, rangefit, overfit, errsq, lossbowl, lossgrid, blind, secant, tangent, gdstep, rate, drill4 });
+  window.INFO_LABS.helpers.graph = { plane, side, press, josa, BLUE, RED, GREEN, INK };
   window.INFO_LABS.helpers.DRILL4 = DRILL4;
   window.INFO_LABS.helpers.opt = { fit, loss, coef, best, walk, together, avgErr, MODELS, SEEN, FRESH, CUP, DRINK, RULER, SPROUT, WALK };
 })();

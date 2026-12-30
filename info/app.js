@@ -142,7 +142,7 @@ def _run(code):
     const find = k => plan.find(p => p.id === k);
     $('#weeks').innerHTML = '<tr><th>주</th><th>수업 (3시간)</th></tr>' + weeks.map((w, i) => `<tr><td>${i + 1}주</td><td>${w.map(([k, h]) => { const p = find(k); return p ? `<b>${p.no}</b> ${cell(D.blocks[k] && k, p.title)} <small>${h} · ${p.pages}</small>` : `<b>${esc(k)}</b> <small>${h}</small>`; }).join('<br>')}</td></tr>`).join('');
     const unit = u => `<h3>${u}단원</h3><ol>${plan.filter(p => p.no[0] === u).map(p => (D.blocks[p.id] ? item(p.id, p.no, p.title, `${p.time || '2시간'} · ${p.pages}`) : wait(p.no, p.title, `${p.time || '2시간'} · ${p.pages}`))).join('')}</ol>`;
-    $('#toc').innerHTML = `<div>${['Ⅰ', 'Ⅱ', 'Ⅴ'].map(unit).join('')}</div><div>${['Ⅲ', 'Ⅳ'].map(unit).join('')}</div>`;
+    $('#toc').innerHTML = `<div>${['Ⅰ', 'Ⅱ', 'Ⅲ'].map(unit).join('')}</div><div>${['Ⅳ', 'Ⅴ'].map(unit).join('')}</div>`;
   }
   function infoTables() {
   $('#weeks').innerHTML = `<tr><th>주</th><th>진도 (2시간)</th><th>파이썬 (1시간)</th></tr>` + D.progressWeeks.map((w, i) => { const [pt, pp, pid] = D.pythonHours[i]; return `<tr><td>${i + 1}주</td><td>${Array.isArray(w) ? w.map(([k, h]) => `<b>${D.blocks[k].chapter}</b> ${cell(k, D.blocks[k].title)} <small>${h} · ${D.blocks[k].pages}</small>`).join('<br>') : `<b>평가</b> ${esc(w)}`}</td><td>${cell(pid, pt)} <small>${pp}</small></td></tr>`; }).join('') +
