@@ -195,6 +195,8 @@ pre.show { font-family: var(--mono); font-size: .88rem; background: #0f172a; col
 .sheet .q { margin-top: 14px; break-inside: avoid; }
 .sheet .line { border-bottom: 1px solid #94a3b8; height: 32px; }
 .sheet pre { font-family: var(--mono); font-size: .86rem; border: 1px solid #94a3b8; padding: 10px 12px; margin: 6px 0; white-space: pre-wrap; }
+.sheet .pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0; } .sheet .pics figure { margin: 0; } .sheet .pics img { display: block; width: 100%; height: auto; border: 1px solid #94a3b8; } .sheet .pics figcaption { font-size: .84rem; text-align: center; margin-top: 4px; }
+@media screen and (max-width: 600px) { .sheet .pics { grid-template-columns: 1fr; } }
 .sheet .key { color: #b91c1c; font-size: .92rem; margin-top: 4px; }
 @media print {
   .no-print { display: none !important; }

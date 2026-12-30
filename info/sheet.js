@@ -11,7 +11,8 @@
   document.title = head + ' 활동지';
   const draw = () => {
     const k = key.checked; let n = 0;
-    const q = (text, ans, rows, code) => `<div class="q"><b>${++n}.</b> ${esc(text)}${code ? `<pre>${esc(code)}</pre>` : ''}${k ? `<p class="key">${esc(ans)}</p>` : lines(rows)}</div>`;
+    // 활동지 문항: [질문, 답, 줄 수, 상자 글자, [[그림 파일, 이름, 그림 설명], …]]
+    const q = (text, ans, rows, code, pics) => `<div class="q"><b>${++n}.</b> ${esc(text)}${pics ? `<div class="pics">${pics.map(([src, name, alt]) => `<figure><img src="${esc(src)}" alt="${esc(alt)}"><figcaption>${esc(name)}</figcaption></figure>`).join('')}</div>` : ''}${code ? `<pre>${esc(code)}</pre>` : ''}${k ? `<p class="key">${esc(ans)}</p>` : lines(rows)}</div>`;
     el.innerHTML = `<h1>${esc(head)}</h1><p>${x.deep ? '' : '교과서 '}${esc(x.pages)}</p><div class="who"><span>2학년 ____반 ____번</span><span>이름 ______________</span></div>` +
       parts.map(p => { const l = D.lessons[p];
         return `<h2>${block ? esc(l.title) + ' · ' : ''}${esc(l.question)}</h2>` +
