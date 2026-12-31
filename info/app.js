@@ -122,12 +122,13 @@ def _run(code):
       (block
         ? `<div class="hours${x.hours.length === 1 ? ' one' : ''}">${x.hours.map(([t, s]) => `<div class="hour"><h5>${esc(t)}</h5><ol>${s.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>`).join('')}</div>${x.parts.map(p => `<section class="part" id="part-${p}"><h3>${esc(L[p].title)}</h3><p class="part-meta">${esc(L[p].pages)} · 생각하는 원리: ${esc(L[p].thinking)}</p>${body(p)}</section>`).join('')}<section class="part">${moreHtml(x.more)}${x.link ? `<h4>더 깊이 배우기 (인공지능 심화)</h4><div class="row">${x.link.map(k => `<button class="btn small" data-go="${k}">${esc(D.blocks[k].title)}</button>`).join('')}</div>` : ''}</section>`
         : `<div class="hours one"><div class="hour wide"><h5>50분 수업 흐름</h5><ol>${x.timeline.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></div>${body(id)}${moreHtml(x.more)}`);
+    if (window.PUBLIC_DATA) $('#panel').insertAdjacentHTML('beforeend', window.PUBLIC_DATA.html(id, 'tip'));
     document.querySelectorAll('[data-lab]').forEach(el => window.INFO_LABS[el.dataset.lab](el));
     // 화면에 붙어 다니는 바로 가기. 같은 것이 여러 개면 누를 때마다 다음 것으로 간다.
     const count = k => document.querySelectorAll(`#panel [data-spot=${k}]`).length;
     $('.spots').innerHTML = `<button class="btn small" data-jump="top">수업 흐름</button>` + SPOTS.filter(([k]) => count(k)).map(([k, name]) => `<button class="btn small" data-jump="${k}">${name}${count(k) > 1 ? ` <small>${count(k)}</small>` : ''}</button>`).join('') + `<a class="btn primary small" href="worksheet.html?id=${id}">활동지</a>`;
   }
-  const SPOTS = [['concept', '핵심 정리'], ['labs', '실험실'], ['code', '코드'], ['check', '확인 문제']];
+  const SPOTS = [['concept', '핵심 정리'], ['labs', '실험실'], ['code', '코드'], ['check', '확인 문제'], ['public', '공공데이터']];
   function jump(kind, first) {
     if (kind === 'top') return window.scrollTo({ top: 0, behavior: 'instant' });
     const line = $('.spots').getBoundingClientRect().height + ($('.navbar').getBoundingClientRect().bottom > 0 ? $('.navbar').offsetHeight : 0) + 12;

@@ -1290,3 +1290,19 @@ table.data-table select {
 .pi-explain td:first-child { width: 38%; }
 .pi-explain code { overflow-wrap: anywhere; }
 @media print { .pi-step.is-off { display: block; } }
+
+/* 실제 공공데이터로 탐구하기 (data/public-data.js). styles.css와 info/style.css에 같은 내용을 둔다 */
+.public-data { margin-top: 24px; padding: 18px 20px; border: 1px solid #99d5cc; border-radius: 12px; background: #f0fdfa; }
+.public-data h4 { margin: 0 0 10px; font-size: 1.05rem; }
+.public-data small { color: #475569; font-weight: 500; }
+.public-data ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.public-data ul li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-bottom: 14px; border-bottom: 1px solid #ccebe5; }
+.public-data ul li > div:first-child { flex: 1 1 240px; }
+.public-data li p { margin: 4px 0 0; }
+.public-go { display: flex; flex-wrap: wrap; gap: 6px; }
+.public-go .btn { text-decoration: none; }
+.public-data details { margin-top: 12px; }
+.public-data summary { cursor: pointer; font-weight: 700; }
+.public-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 10px; }
+.public-steps ol { margin: 6px 0 0; padding-left: 20px; }
+.public-data .teacher-only { margin-top: 12px; color: #78350f; font-size: 13.5px; }

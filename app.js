@@ -310,7 +310,8 @@
           </div>
           <h1>${esc(state.portalTitle)}</h1>
           <p>겨울방학 교재 연구부터 연간 교수학습·평가 운영계획, 수행평가 루브릭, 1년간 차시별 수업 진행까지 5개 과목을 하나의 웹 페이지에서 통합 운영합니다.</p>
-          <p class="no-print" style="margin-top:14px;"><a href="${HARDWARE_SITE}#signal-flow" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border-radius:10px;background:#fff;color:#0f172a;font-weight:700;text-decoration:none;">하드웨어 실습 열기: 센서, LED, 화면 연결하기</a></p>
+          <p class="no-print" style="margin-top:14px;"><a href="${HARDWARE_SITE}#signal-flow" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border-radius:10px;background:#fff;color:#0f172a;font-weight:700;text-decoration:none;">하드웨어 실습 열기: 센서, LED, 화면 연결하기</a>
+            <a href="${window.PUBLIC_DATA.SITE}#curriculum" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:10px 16px;border-radius:10px;background:#fff;color:#0f172a;font-weight:700;text-decoration:none;">공공데이터 탐구 열기: 기온, 인구, 지하철</a></p>
         </div>
         <div class="hero-stats">
           <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-lbl">담당 과목</div></div>
@@ -803,6 +804,7 @@
                   </div>
 
                   ${renderHardwareCard(l)}
+                  ${window.PUBLIC_DATA.html(l.id, 'teacher-only')}
                   ${renderLessonDetailBlock(l, subj)}
 
                   <div class="teacher-drawer teacher-only">
