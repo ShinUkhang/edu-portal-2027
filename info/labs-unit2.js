@@ -52,31 +52,48 @@
   }
 
   function lossy(el) {
-    const W = 240, H = 150;
-    const $ = box(el, '색 단계를 줄이면', '빨강, 초록, 파랑의 단계를 줄여 저장합니다. 몇 단계부터 차이가 눈에 띄나요?',
-      `<div class="row" style="align-items:flex-start"><figure><canvas width="${W}" height="${H}" data-a style="max-width:100%" role="img" aria-label="원본 그림"></canvas><figcaption>원본 (256단계)</figcaption></figure><figure><canvas width="${W}" height="${H}" data-b style="max-width:100%" role="img" aria-label="단계를 줄인 그림"></canvas><figcaption>단계를 줄인 그림</figcaption></figure></div><div class="row"><label>색마다 <select data-s><option>64</option><option selected>16</option><option>8</option><option>4</option><option>2</option></select> 단계</label></div><div class="out" data-o aria-live="polite"></div>`);
-    const a = $('[data-a]').getContext('2d'), b = $('[data-b]').getContext('2d');
-    let g = a.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2b6cb0'); g.addColorStop(1, '#fbd5a5');
-    a.fillStyle = g; a.fillRect(0, 0, W, H);
-    g = a.createRadialGradient(170, 60, 4, 170, 60, 34); g.addColorStop(0, '#fff7d6'); g.addColorStop(1, '#f59e0b');
-    a.fillStyle = g; a.beginPath(); a.arc(170, 60, 30, 0, 7); a.fill();
-    g = a.createLinearGradient(0, 95, 0, H); g.addColorStop(0, '#2f855a'); g.addColorStop(1, '#1c4532');
-    a.fillStyle = g; a.beginPath(); a.moveTo(0, 125); a.quadraticCurveTo(70, 70, 140, 118); a.quadraticCurveTo(190, 90, W, 120); a.lineTo(W, H); a.lineTo(0, H); a.fill();
-    const src = a.getImageData(0, 0, W, H).data;
+    const W = 480, H = 360, NAMES = ['빨강', '초록', '파랑'];
+    const pic = (k, label, cap) => `<figure style="flex:1 1 240px;max-width:${W}px;margin:0"><canvas width="${W}" height="${H}" ${k} style="width:100%;cursor:crosshair" role="img" aria-label="${label}"></canvas><figcaption>${cap}</figcaption></figure>`;
+    const $ = box(el, '색 단계를 줄이면', '사진의 한 점은 빨강, 초록, 파랑의 밝기로 저장합니다. 단계는 색 하나의 밝기를 가장 어두운 0부터 가장 밝은 값까지 몇 칸으로 나누는지를 뜻합니다. 몇 단계부터 차이가 눈에 띄나요?',
+      `<div class="row"><label>색마다 <select data-s><option value="256">256 (원본)</option><option>64</option><option selected>16</option><option>8</option><option>4</option><option>2</option></select> 단계</label></div>
+       <div class="row" style="align-items:flex-start">${pic('data-a', '원본 학교 사진', '원본 (256단계)')}${pic('data-b', '단계를 줄인 학교 사진', '단계를 줄인 사진')}</div>
+       <p style="margin:12px 0 4px"><b>빨강 하나만 보면</b> 위는 256단계, 아래는 고른 단계입니다.</p>
+       <canvas width="512" height="56" data-r style="width:100%;height:56px" role="img" aria-label="빨강의 밝기 단계 비교"></canvas>
+       <p style="margin:12px 0 4px"><b>동그라미 친 점의 색</b> 사진을 누르면 다른 점을 볼 수 있습니다.</p>
+       <div class="table-wrap" data-t></div><div class="out" data-o aria-live="polite"></div>`);
+    const a = $('[data-a]').getContext('2d', { willReadFrequently: true }), b = $('[data-b]').getContext('2d'), r = $('[data-r]').getContext('2d');
+    let src = null, px = 150, py = 200;
+    const level = (v, n) => Math.floor(v * n / 256), back = (k, n) => Math.round(k * 255 / (n - 1));
+    const ring = c => [['#000', 5], ['#fff', 2.5]].forEach(([color, w]) => { c.strokeStyle = color; c.lineWidth = w; c.beginPath(); c.arc(px, py, 10, 0, 7); c.stroke(); });
     const run = () => {
+      if (!src) return;
       const n = +$('[data-s]').value, bits = Math.log2(n), out = b.createImageData(W, H);
-      for (let i = 0; i < src.length; i++) {
-        if (i % 4 === 3) { out.data[i] = 255; continue; }
-        out.data[i] = Math.round(Math.floor(src[i] * n / 256) * 255 / (n - 1));
+      for (let i = 0; i < src.data.length; i++) out.data[i] = i % 4 === 3 ? 255 : back(level(src.data[i], n), n);
+      a.putImageData(src, 0, 0); b.putImageData(out, 0, 0); ring(a); ring(b);
+      for (let x = 0; x < 512; x++) {
+        const v = x >> 1;
+        r.fillStyle = `rgb(${v},0,0)`; r.fillRect(x, 0, 1, 26);
+        r.fillStyle = `rgb(${back(level(v, n), n)},0,0)`; r.fillRect(x, 30, 1, 26);
       }
-      b.putImageData(out, 0, 0);
+      const at = (py * W + px) * 4, was = [0, 1, 2].map(i => src.data[at + i]), now = was.map(v => back(level(v, n), n));
+      const chip = c => `<span style="display:inline-block;width:1.6em;height:1.1em;vertical-align:middle;border:1px solid #64748b;background:rgb(${c})"></span>`;
+      $('[data-t]').innerHTML = `<table><tr><th>색</th><th>원래 값 ${chip(was)}</th><th>몇 번 단계 (0~${n - 1})</th><th>저장하는 ${bits}비트</th><th>다시 볼 때 값 ${chip(now)}</th></tr>${NAMES.map((name, i) => { const k = level(was[i], n); return `<tr><td>${name}</td><td>${was[i]}</td><td>${k}</td><td>${k.toString(2).padStart(bits, '0')}</td><td>${now[i]}</td></tr>`; }).join('')}</table>`;
       const full = W * H * 3, small = full * bits / 8;
-      say($('[data-o]'), `한 색에 ${bits}비트 사용: ${full.toLocaleString()}바이트 → ${small.toLocaleString()}바이트, 압축비 ${ratio(full, small)}\n버린 단계는 되돌릴 수 없습니다.`);
+      say($('[data-o]'), `${n}단계 = 2의 ${bits}제곱 → 한 색에 ${bits}비트, 한 점에 ${bits} × 3 = ${bits * 3}비트\n만들 수 있는 색: ${n} × ${n} × ${n} = ${(n ** 3).toLocaleString()}가지\n크기: ${full.toLocaleString()}바이트 → ${small.toLocaleString()}바이트, 압축비 8 ÷ ${bits} = ${ratio(8, bits)}\n` + (n === 256 ? '원본과 같습니다. 단계를 줄여 보세요.' : `원래 값 ${256 / n}개가 한 단계로 묶입니다. 묶인 값은 서로 구별할 수 없어 원본으로 되돌릴 수 없습니다.`));
     };
+    ['[data-a]', '[data-b]'].forEach(k => $(k).addEventListener('click', e => {
+      const q = e.currentTarget.getBoundingClientRect();
+      px = Math.min(W - 1, Math.max(0, Math.floor((e.clientX - q.left) * W / q.width)));
+      py = Math.min(H - 1, Math.max(0, Math.floor((e.clientY - q.top) * H / q.height)));
+      run();
+    }));
     $('[data-s]').addEventListener('change', run);
-    run();
+    const img = new Image();
+    img.onload = () => { a.drawImage(img, 0, 0, W, H); src = a.getImageData(0, 0, W, H); run(); };
+    img.onerror = () => say($('[data-o]'), '사진을 불러오지 못했습니다. 페이지를 새로 고치세요.', 'bad');
+    img.src = window.PHOTO_SCHOOL || '';
+    if (!window.PHOTO_SCHOOL) img.onerror();
   }
-
   function frame(el) {
     const $ = box(el, '바뀐 칸만 저장하기', '한 장면은 25칸이고 한 칸은 10바이트입니다. 물체 하나가 옆으로 움직이면 떠난 칸과 도착한 칸, 두 칸이 바뀝니다.',
       `<div class="row"><label>장면 수 <input type="number" min="2" max="60" value="3" data-n></label><label>움직이는 물체 <select data-k>${[0, 1, 2, 3, 4, 5].map(k => `<option${k === 1 ? ' selected' : ''}>${k}</option>`).join('')}</select> 개</label><label><input type="checkbox" data-c> 카메라도 움직임</label></div><div class="frame" data-g role="img"></div><div class="out" data-o aria-live="polite"></div>`);
