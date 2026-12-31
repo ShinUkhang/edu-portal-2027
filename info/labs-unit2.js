@@ -95,15 +95,30 @@
     if (!window.PHOTO_SCHOOL) img.onerror();
   }
   function frame(el) {
-    const $ = box(el, '바뀐 칸만 저장하기', '한 장면은 25칸이고 한 칸은 10바이트입니다. 물체 하나가 옆으로 움직이면 떠난 칸과 도착한 칸, 두 칸이 바뀝니다.',
-      `<div class="row"><label>장면 수 <input type="number" min="2" max="60" value="3" data-n></label><label>움직이는 물체 <select data-k>${[0, 1, 2, 3, 4, 5].map(k => `<option${k === 1 ? ' selected' : ''}>${k}</option>`).join('')}</select> 개</label><label><input type="checkbox" data-c> 카메라도 움직임</label></div><div class="frame" data-g role="img"></div><div class="out" data-o aria-live="polite"></div>`);
+    const $ = box(el, '바뀐 칸만 저장하기', '영상은 사진(장면)을 여러 장 이어 놓은 것입니다. 공(●)이 한 장면마다 오른쪽으로 한 칸씩 갑니다. 한 장면은 25칸이고, 한 칸을 저장하는 데 10바이트가 듭니다.',
+      `<div class="row"><label>장면 수 <input type="number" min="2" max="60" value="3" data-n></label><label>움직이는 공 <select data-k>${[0, 1, 2, 3, 4, 5].map(k => `<option${k === 1 ? ' selected' : ''}>${k}</option>`).join('')}</select> 개</label><label><input type="checkbox" data-c> 카메라도 움직임</label></div>
+       <p class="fr-h"><b>① 화면에 보이는 장면</b> 모두 저장하면 장면마다 25칸을 다 저장합니다.</p><div class="fr" data-a></div>
+       <p class="fr-h"><b>② 바뀐 칸만 저장</b> 첫 장면은 통째로, 다음부터는 앞 장면과 달라진 칸만 저장합니다. 점선 칸은 앞 장면을 그대로 씁니다.</p><div class="fr" data-g></div>
+       <div class="out" data-o aria-live="polite"></div>`);
     const run = () => {
       const n = +$('[data-n]').value, k = +$('[data-k]').value, cam = $('[data-c]').checked;
-      if (!Number.isInteger(n) || n < 2 || n > 60) return say($('[data-o]'), '장면 수는 2부터 60까지의 정수로 입력하세요.', 'bad');
-      const ch = cam ? 25 : 2 * k, all = 250 * n, diff = 250 + (n - 1) * ch * 10;
-      $('[data-g]').innerHTML = Array.from({ length: 25 }, (_, i) => `<span class="${cam || (Math.floor(i / 5) < k && [1, 2].includes(i % 5)) ? 'on' : ''}"></span>`).join('');
-      $('[data-g]').setAttribute('aria-label', `25칸 중 ${ch}칸이 바뀜`);
-      say($('[data-o]'), `장면마다 바뀌는 칸(파란색): ${ch}칸\n모두 저장: 10 × 25 × ${n} = ${all.toLocaleString()}바이트\n바뀐 칸만 저장: 10 × (25 + ${ch} × ${n - 1}) = ${diff.toLocaleString()}바이트\n압축비 ${ratio(all, diff)}` + (cam ? '\n화면 전체가 바뀌면 이 방법만으로는 줄일 수 없습니다.' : ''), cam ? 'bad' : 'good');
+      if (!Number.isInteger(n) || n < 2 || n > 60) { $('[data-a]').innerHTML = $('[data-g]').innerHTML = ''; return say($('[data-o]'), '장면 수는 2부터 60까지의 정수로 입력하세요.', 'bad'); }
+      const ch = cam ? 25 : 2 * k, all = 250 * n, diff = 250 + (n - 1) * ch * 10, show = Math.min(n, 4);
+      const scene = (j, part) => { // j번째 장면(0부터). part면 앞 장면과 달라진 칸만 남긴다
+        const cells = Array.from({ length: 25 }, (_, i) => {
+          const r = Math.floor(i / 5), c = i % 5, ball = r < k && c === j, left = r < k && c === j - 1;
+          if (part && j && !cam && !ball && !left) return '<span class="keep"></span>';
+          return `<span class="${(c + (cam ? j : 0)) % 2 ? 'b' : ''}${part && j ? ' new' : ''}">${ball ? '●' : ''}</span>`;
+        }).join('');
+        const count = part && j ? ch : 25;
+        return `<figure><figcaption>장면 ${j + 1}</figcaption><div class="frame" role="img" aria-label="장면 ${j + 1}, 저장하는 칸 ${count}개">${cells}</div><p>${count}칸 × 10<br><b>${count * 10}바이트</b></p></figure>`;
+      };
+      const more = n > show ? `<p class="fr-more">… 장면 ${n}까지<br>같은 방법</p>` : '';
+      $('[data-a]').innerHTML = Array.from({ length: show }, (_, j) => scene(j, false)).join('') + more;
+      $('[data-g]').innerHTML = Array.from({ length: show }, (_, j) => scene(j, true)).join('') + more;
+      const sum = (x, y) => n <= 4 ? [x, ...Array(n - 1).fill(y)].join(' + ') : `${x} + ${y} × ${n - 1}장`;
+      say($('[data-o]'), `① 모두 저장: ${sum(250, 250)} = ${all.toLocaleString()}바이트\n② 바뀐 칸만 저장: ${sum(250, ch * 10)} = ${diff.toLocaleString()}바이트\n압축비: ${all.toLocaleString()} ÷ ${diff.toLocaleString()} = ${ratio(all, diff)}\n`
+        + (cam ? '카메라가 움직이면 배경까지 모든 칸이 바뀌어 하나도 줄지 않습니다.' : k ? `공 하나가 움직이면 공이 떠난 칸과 도착한 칸, 2칸이 바뀝니다. 공이 ${k}개이므로 장면마다 2 × ${k} = ${ch}칸입니다.` : '움직이는 것이 없으면 첫 장면만 저장하면 됩니다.'), cam ? 'bad' : 'good');
     };
     el.addEventListener('input', run);
     run();
@@ -112,18 +127,73 @@
   // ---------- 암호 ----------
   const shift = (s, k) => s.toUpperCase().replace(/[A-Z]/g, c => String.fromCharCode((c.charCodeAt(0) - 65 + k + 260) % 26 + 65));
   function caesar(el) {
-    const $ = box(el, '카이사르 암호 만들고 깨기', '영문자를 키만큼 밀어 암호로 바꿉니다. 암호문을 짝에게 보내고, 짝은 키 없이 깨 보세요.',
-      `<div class="row"><input type="text" value="SEE YOU AT LUNCH" maxlength="60" aria-label="문장" style="flex:1;min-width:200px"><label>키 <input type="number" min="1" max="25" value="3" data-k></label></div><div class="row"><button class="btn primary small" data-e>암호화</button><button class="btn small" data-d>복호화</button><button class="btn small" data-b>모든 키로 풀어 보기</button></div><div class="out" data-o aria-live="polite"></div>`);
-    const go = dir => {
-      const k = +$('[data-k]').value;
-      if (!/[A-Za-z]/.test($('input[type=text]').value)) return say($('[data-o]'), '영문 문장을 입력하세요.', 'bad');
-      if (!Number.isInteger(k) || k < 1 || k > 25) return say($('[data-o]'), '키는 1부터 25까지의 정수입니다.', 'bad');
-      say($('[data-o]'), `${dir > 0 ? '암호문' : '평문'}: ${shift($('input[type=text]').value, dir * k)}`, 'good');
+    const AZ = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'], mod = n => (n % 26 + 26) % 26;
+    const row = (k, name) => `<div class="cz-row" data-${k} role="group" aria-label="${name} 알파벳">${AZ.map((c, i) => `<button type="button" data-i="${i}" aria-label="${name} ${c}">${c}<small></small></button>`).join('')}</div>`;
+    const $ = box(el, '카이사르 암호 만들고 깨기', '알파벳을 누르면 짝이 되는 글자를 화살표로 보여 줍니다. 평문 줄을 누르면 암호화, 암호문 줄을 누르면 복호화입니다. 키를 바꾸며 화살표가 어떻게 달라지는지 보세요.',
+      `<div class="row"><input type="text" value="SEE YOU AT LUNCH" maxlength="60" aria-label="문장" style="flex:1;min-width:200px"><label>키 <input type="number" min="1" max="25" value="3" data-k></label></div><div class="row"><button class="btn primary small" data-e>암호화</button><button class="btn small" data-d>복호화</button><button class="btn small" data-b>모든 키로 풀어 보기</button></div>
+       <div class="cz"><b class="cz-lp">평문</b>${row('p', '평문')}<svg data-w aria-hidden="true"></svg>${row('c', '암호문')}<b class="cz-lc">암호문</b></div>
+       <p class="cz-say" data-t aria-live="polite"></p><div class="cz-text" data-s role="group" aria-label="문장의 글자 짝"></div><div class="out" data-o aria-live="polite"></div>`);
+    let mode = 1, dir = 1, at = 18; // at: 화살표가 출발하는 글자의 번호, dir: 1이면 암호화
+    const key = () => { const k = +$('[data-k]').value; return Number.isInteger(k) && k >= 1 && k <= 25 ? k : 0; };
+    const text = () => $('input[type=text]').value;
+
+    const arrow = () => {
+      const svg = $('[data-w]'), r = svg.getBoundingClientRect(), k = key(), w = r.width, h = r.height;
+      if (!w || !k) { svg.innerHTML = ''; return; }
+      const tall = matchMedia('(max-width: 700px)').matches, step = (tall ? h : w) / 26, end = tall ? w : h;
+      const line = from => { // from: 출발 칸. 끝을 넘으면 26칸 옮긴 선을 하나 더 그려 반대쪽에서 이어지게 한다
+        const p = (i, d) => tall ? [d, (i + .5) * step] : [(i + .5) * step, d];
+        const [x1, y1] = p(from, dir > 0 ? 3 : end - 3), [x2, y2] = p(from + dir * k, dir > 0 ? end - 3 : 3);
+        const n = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / n, uy = (y2 - y1) / n, bx = x2 - ux * 15, by = y2 - uy * 15;
+        return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}"/><polygon points="${x2},${y2} ${bx - uy * 8},${by + ux * 8} ${bx + uy * 8},${by - ux * 8}"/>`;
+      };
+      const to = at + dir * k;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.innerHTML = line(at) + (to > 25 || to < 0 ? line(at - dir * 26) : '');
     };
-    $('[data-e]').addEventListener('click', () => go(1));
-    $('[data-d]').addEventListener('click', () => go(-1));
-    $('[data-b]').addEventListener('click', () => say($('[data-o]'), '위 문장을 암호문으로 보고 25개 키를 모두 해 본 결과입니다. 읽히는 줄을 찾으세요.\n' + Array.from({ length: 25 }, (_, i) => `키 ${i + 1}: ${shift($('input[type=text]').value, -(i + 1))}`).join('\n')));
-    go(1);
+
+    const draw = () => {
+      const k = key(), to = mod(at + dir * k), p = dir > 0 ? at : to, c = dir > 0 ? to : at;
+      [['p', p, dir < 0], ['c', c, dir > 0]].forEach(([name, on, arrive]) => el.querySelectorAll(`[data-${name}] button`).forEach((b, i) => {
+        const n = mod(dir * (i - at)), pass = k && arrive && n <= k; // 도착하는 줄에서 몇 칸째인지 센다
+        b.className = (k && i === on ? 'on' : pass ? 'pass' : '');
+        b.setAttribute('aria-pressed', !!k && i === on);
+        b.lastChild.textContent = pass ? n : '';
+      }));
+      $('[data-t]').innerHTML = k ? `<b class="${dir > 0 ? 'p' : 'c'}">${AZ[at]}</b> → <b class="${dir > 0 ? 'c' : 'p'}">${AZ[to]}</b> ${dir > 0 ? '암호화: 뒤로' : '복호화: 앞으로'} ${k}칸 갑니다.${at + dir * k > 25 ? ' Z 다음은 다시 A입니다.' : at + dir * k < 0 ? ' A 앞은 다시 Z입니다.' : ''}` : '';
+      const s = text().toUpperCase();
+      $('[data-s]').innerHTML = k ? [...s].map(ch => {
+        const i = AZ.indexOf(ch);
+        if (i < 0) return `<span class="cz-gap">${esc(ch)}</span>`;
+        const a = mode > 0 ? i : mod(i - k), b = mod(a + k);
+        return `<button type="button" data-from="${i}" class="${a === p ? 'on' : ''}" aria-label="평문 ${AZ[a]}, 암호문 ${AZ[b]}"><span>${AZ[a]}</span><i>${mode > 0 ? '↓' : '↑'}</i><span>${AZ[b]}</span></button>`;
+      }).join('') : '';
+      arrow();
+    };
+
+    const go = () => {
+      const k = key();
+      draw();
+      if (!k) return say($('[data-o]'), '키는 1부터 25까지의 정수입니다.', 'bad');
+      if (!/[A-Za-z]/.test(text())) return say($('[data-o]'), '영문 문장을 입력하세요.', 'bad');
+      say($('[data-o]'), `${mode > 0 ? '암호문' : '평문'}: ${shift(text(), mode * k)}`, 'good');
+    };
+    const start = m => { mode = dir = m; const f = letters(text())[0]; if (f) at = AZ.indexOf(f); go(); };
+    $('[data-p]').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dir = 1; at = +b.dataset.i; draw(); } });
+    $('[data-c]').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dir = -1; at = +b.dataset.i; draw(); } });
+    $('[data-s]').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const n = [...$('[data-s]').children].indexOf(b);
+      dir = mode; at = +b.dataset.from; draw();
+      $('[data-s]').children[n].focus({ preventScroll: true });
+    });
+    $('[data-e]').addEventListener('click', () => start(1));
+    $('[data-d]').addEventListener('click', () => start(-1));
+    $('[data-k]').addEventListener('input', go);
+    $('input[type=text]').addEventListener('input', go);
+    $('[data-b]').addEventListener('click', () => say($('[data-o]'), '위 문장을 암호문으로 보고 25개 키를 모두 해 본 결과입니다. 읽히는 줄을 찾으세요.\n' + Array.from({ length: 25 }, (_, i) => `키 ${i + 1}: ${shift(text(), -(i + 1))}`).join('\n')));
+    if (window.ResizeObserver) new ResizeObserver(arrow).observe($('.cz'));
+    start(1);
   }
 
   const permute = (s, key, dec) => {
