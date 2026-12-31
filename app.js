@@ -266,6 +266,7 @@
     if (!rows) return '';
     return `<ul class="go-list">${rows.map(([dir, hash, title, has, sheet]) => {
       const page = `${dir}/index.html#${hash}`, name = esc(title);
+      if (hash.startsWith('test:')) return `<li><span>${name}</span><div class="pill-row"><a class="btn primary" href="${dir}/test.html?id=${hash.slice(5)}" aria-label="${name} 보기">시험 보기</a></div></li>`;
       return `<li><span>${name}</span><div class="pill-row">
         <a class="btn primary" href="${page}" aria-label="${name} 수업 열기">수업 열기</a>
         ${has.includes('l') ? `<a class="btn" href="${page}/labs" aria-label="${name} 실험실">실험실</a>` : ''}

@@ -49,6 +49,7 @@ code { font-family: var(--mono); background: #e2e8f0; padding: 1px 6px; border-r
 .toc b { color: var(--primary); }
 .toc li { background: #fff; border: 1px solid var(--border); border-radius: 10px; }
 .toc li > button { background: none; border: 0; }
+.toc .t-item { display: grid; grid-template-columns: 102px 1fr; gap: 8px; font-weight: 700; } .toc .t-item > b { padding: 12px 0 0 14px; } .toc .t-item > span { padding: 12px 14px 0 0; } .toc .t-item .go { grid-column: 1 / -1; }
 .toc .go { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 12px; }
 .spots { position: sticky; top: 60px; z-index: 10; display: flex; flex-wrap: wrap; gap: 6px; background: #fff; border-bottom: 1px solid var(--border); padding: 10px 0; margin-bottom: 18px; }
 .spots small { font-weight: 500; color: var(--muted); margin-left: 5px; }
@@ -315,3 +316,28 @@ pre.show { font-family: var(--mono); font-size: .88rem; background: #0f172a; col
 .i-kind { margin-left: 6px; font-weight: 500; color: var(--muted); }
 .i-have td:not(:first-child):not(:last-child) { text-align: center; vertical-align: middle; } .i-have input { width: 22px; height: 22px; } .i-have td:last-child { min-width: 210px; } .i-have .s-yes { background: #dcfce7; } .i-have .s-not { background: #fee2e2; }
 @media (prefers-reduced-motion: reduce) { .i-map .token { transition: none; } .i-map .on .wave { animation: none; } }
+
+/* 단원 마무리 시험 */
+.t-panel { max-width: 860px; margin: 0 auto; }
+.t-big { font-size: 1.05rem; padding: 14px 24px; }
+.t-q { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-top: 12px; min-width: 0; }
+.t-q legend { float: left; width: 100%; font-size: 1.05rem; margin-bottom: 12px; } .t-q legend + * { clear: both; }
+.t-q small { color: var(--muted); }
+.t-q input[type=text] { border: 1px solid #94a3b8; border-radius: 8px; padding: 10px 12px; margin: 0 8px; width: 210px; max-width: 70%; background: #fff; }
+.t-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.t-opts label { display: flex; align-items: center; gap: 8px; border: 1px solid #94a3b8; border-radius: 10px; padding: 10px 18px; min-width: 84px; font-weight: 700; cursor: pointer; }
+.t-opts label:has(:checked) { border-color: var(--primary); background: #dbeafe; }
+/* ○ 보기와 헷갈리지 않게 라디오 동그라미는 감추고 칸 전체를 단추로 쓴다 */
+.t-opts label { position: relative; justify-content: center; } .t-opts input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .t-opts label:has(:focus-visible) { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.t-blank { display: inline-block; min-width: 88px; text-align: center; border-bottom: 2px solid var(--text); color: var(--muted); font-size: .85em; }
+.t-bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; background: #fff; border-top: 1px solid var(--border); padding: 12px 0; margin-top: 18px; font-weight: 700; } .t-bar button { margin-left: auto; }
+.t-score { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; background: #eff6ff; border-radius: 12px; padding: 16px 20px; margin: 14px 0; } .t-score strong { font-size: 2rem; color: var(--primary-dark); }
+.t-r { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-top: 14px; display: grid; gap: 8px; break-inside: avoid; }
+.t-r.good .t-mine > b:first-child { color: #166534; } .t-r.bad { border-color: #fca5a5; } .t-r.bad .t-mine > b:first-child { color: #b91c1c; }
+.t-idea { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px 14px; } .t-idea a, .t-score a { color: var(--primary-dark); }
+.t-q legend, .t-text { white-space: pre-line; }
+.t-fields { display: grid; gap: 10px; } .t-fill { font-weight: 700; } .t-pick { display: grid; gap: 6px; }
+.t-tools { display: flex; gap: 8px; margin-top: 12px; }
+.t-say p { margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-size: .95rem; border: 1px solid; }
+.t-hint { background: #fffbeb; border-color: #fcd34d !important; } .t-ok { background: #f0fdf4; border-color: #86efac !important; } .t-no { background: #fef2f2; border-color: #fca5a5 !important; }
+.t-score small { color: var(--muted); }
