@@ -326,5 +326,5 @@
   const drill3 = el => drill(el, 'Ⅲ단원 연습 문제', '누를 때마다 숫자가 바뀌는 문제가 나옵니다. 밝기, 흑백, 겹치기, 해밍 거리, 행렬의 곱셈, 합성곱의 차례로 돌아갑니다.', Object.values(DRILL3));
 
   Object.assign(window.INFO_LABS, { pixeldraw, resolution, rgbmix, brightness, partlight, togray, overlap, cutpaste, transpose, handwriting, layer, convolve, filterlab, drill3 });
-  window.INFO_LABS.helpers.image = { conv, matmul, ham, DIGIT, DRILL3 };
+  window.INFO_LABS.helpers.image = { conv, matmul, ham, DIGIT, DRILL3, grid, setHtml, tiles: side };
 })();
