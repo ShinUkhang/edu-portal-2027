@@ -550,15 +550,11 @@
             <input type="text" class="lab-input" data-rle-in value="BBBBKKKKAAABBTTTPPPP" placeholder="반복 문자를 입력하세요..." />
             <div class="lab-result" data-rle-out></div>
           </div>
-          <div class="lab-panel">
-            <h4 style="margin:0 0 8px;">2) 시저 암호화 / 복호화 (영문 대소문자)</h4>
-            <input type="text" class="lab-input" data-cae-in value="HELLO INFO CLASS" placeholder="영문 평문 입력..." />
-            <label class="lab-ctrl" style="margin-top:8px;">
-              <span>🔑 암호 키 (이동 칸 수): <strong data-cae-key-val>3</strong></span>
-              <input type="range" min="1" max="25" value="3" data-cae-key />
-            </label>
-            <div class="lab-result" data-cae-out></div>
-          </div>
+        </div>
+        <div class="lab-panel cz-panel" data-cae>
+          <h4>2) 시저(카이사르) 암호</h4>
+          <p>${window.CAESAR_LAB.desc}</p>
+          ${window.CAESAR_LAB.html}
         </div>
       </div>
     `;
@@ -567,9 +563,6 @@
   function bindInfoCrypto(box) {
     const rleIn = box.querySelector('[data-rle-in]');
     const rleOut = box.querySelector('[data-rle-out]');
-    const caeIn = box.querySelector('[data-cae-in]');
-    const caeKey = box.querySelector('[data-cae-key]');
-    const caeOut = box.querySelector('[data-cae-out]');
 
     function updateRle() {
       const s = rleIn.value;
@@ -587,28 +580,9 @@
         (Number(ratio) > 0 ? `✅ 용량 ${ratio}% 절감 (반복 패턴이 많아 효율적)` : `⚠️ 용량 ${Math.abs(ratio)}% 증가 (반복이 적은 데이터는 RLE에 비효율적)`) + `</div>`;
     }
 
-    function shiftText(text, k) {
-      return text.replace(/[a-zA-Z]/g, (ch) => {
-        const base = ch <= 'Z' ? 65 : 97;
-        return String.fromCharCode(((ch.charCodeAt(0) - base + k + 26) % 26) + base);
-      });
-    }
-
-    function updateCaesar() {
-      const k = Number(caeKey.value);
-      box.querySelector('[data-cae-key-val]').textContent = '+' + k;
-      const cipher = shiftText(caeIn.value, k);
-      const restored = shiftText(cipher, -k);
-      caeOut.innerHTML =
-        `<div>🔒 암호문 (+${k}): <code class="mono-hl">${esc(cipher)}</code></div>` +
-        `<div style="margin-top:4px;">🔓 복호문 (-${k}): <code>${esc(restored)}</code></div>`;
-    }
-
     rleIn.addEventListener('input', updateRle);
-    caeIn.addEventListener('input', updateCaesar);
-    caeKey.addEventListener('input', updateCaesar);
     updateRle();
-    updateCaesar();
+    window.CAESAR_LAB.bind(box.querySelector('[data-cae]'));
   }
 
   // ==================== 3. INFO: Sorting & Search Visualizer ====================
