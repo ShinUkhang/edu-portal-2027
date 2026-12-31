@@ -92,7 +92,7 @@ th { background: var(--alt); white-space: nowrap; }
 .quiz .opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
 .opts button.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
 .opts button.no { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
-.answer { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #f0fdf4; border: 1px solid #bbf7d0; font-size: .93rem; }
+.answer { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #f0fdf4; border: 1px solid #bbf7d0; font-size: .93rem; white-space: pre-line; }
 details summary { cursor: pointer; font-weight: 700; color: var(--primary); padding: 4px 0; }
 .more { padding-left: 20px; display: grid; gap: 10px; }
 .tip { display: none; margin-top: 16px; background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 10px; padding: 14px 16px; font-size: .93rem; }

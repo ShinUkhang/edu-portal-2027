@@ -99,7 +99,7 @@ def _run(code):
     const l = L[id];
     return `<p class="question">${esc(l.question)}</p>
       <ul class="goals">${l.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
-      <h4 data-spot="concept">핵심 정리</h4><div class="concepts">${l.concepts.map(([t, p]) => `<div><strong>${esc(t)}</strong><p>${esc(p)}</p></div>`).join('')}</div>
+      <h4 data-spot="concept">${esc(l.conceptTitle || '핵심 정리')}</h4><div class="concepts">${l.concepts.map(([t, p]) => `<div><strong>${esc(t)}</strong><p>${esc(p)}</p></div>`).join('')}</div>
       ${(l.tables || []).map(([t, h, r]) => `<h4>${esc(t)}</h4><div class="table-wrap"><table><tr>${h.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${r.map(x => `<tr>${x.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')}
       ${l.cases ? `<h4>사례로 따져 보기</h4><div class="table-wrap"><table><tr><th>사례</th><th>얻는 것</th><th>내주는 것</th><th>대처 방안</th></tr>${l.cases.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
       ${l.wiring ? wiring + paths : ''}${l.hardware ? hardware(l.hardware, l.hardwareLinks) : ''}
@@ -107,6 +107,7 @@ def _run(code):
       ${(l.labs || []).map(k => `<div data-lab="${k}" data-spot="labs"></div>`).join('')}
       ${l.practice ? practiceHtml(l.practice) : ''}
       ${l.code ? `<h4 data-spot="code">코드 실습</h4>${l.code.map(runner).join('')}` : ''}
+      ${l.colab ? `<h4>${esc(l.colab[0])}</h4><p>${esc(l.colab[1])}</p><div class="row"><a class="btn primary small" href="https://colab.research.google.com/github/ShinUkhang/edu-portal-2027/blob/main/aimath/${l.colab[2]}" target="_blank" rel="noopener">코랩에서 열기</a><a class="btn small" href="${l.colab[2]}" download>노트북 내려받기</a></div>` : ''}
       <h4 data-spot="check">검증과 확인</h4>${claimHtml(l.claim)}${l.quiz.map((q, i) => quizHtml(q, id + ':' + i)).join('')}
       <div class="tip"><b>교사용 메모</b><br>${esc(l.tip)}</div>`;
   }
@@ -117,7 +118,7 @@ def _run(code):
     const move = (k, text) => k ? `<button class="btn small" data-go="${k}">${text}</button>` : '';
     document.querySelectorAll('[data-lesson-nav]').forEach(n => n.innerHTML = move(ids[at - 1], '이전 차시') + '<button class="btn small" data-go="">목차</button>' + move(ids[at + 1], '다음 차시'));
     const std = block ? [...new Set(block.parts.flatMap(p => L[p].std))] : x.std;
-    $('#panel').innerHTML = `<div class="panel-top"><div><div class="kicker">${block ? `${x.py ? `파이썬 ${x.py}` : x.deep ? `인공지능 심화 ${x.deep}` : `챕터 ${x.chapter}`} · ${x.task ? '수행평가 ' : ''}${x.hours.length === 1 ? '1시간(50분)' : '2시간(100분)'}` : `파이썬 ${x.no}차시 · 50분`} · ${x.deep ? '' : '교과서 '}${esc(x.pages)}</div><h3>${esc(x.title)}</h3>${std.length ? `<p class="part-meta">성취기준 ${std.join(', ')}</p>` : ''}</div></div><nav class="spots no-print" aria-label="이 수업에서 바로 가기"></nav>` +
+    $('#panel').innerHTML = `<div class="panel-top"><div><div class="kicker">${block ? `${x.py ? `파이썬 ${x.py}` : x.deep ? `인공지능 심화 ${x.deep}` : x.project ? esc(x.project) : `챕터 ${x.chapter}`} · ${x.task ? '수행평가 ' : ''}${x.hours.length === 1 ? '1시간(50분)' : '2시간(100분)'}` : `파이썬 ${x.no}차시 · 50분`} · ${x.deep ? '' : '교과서 '}${esc(x.pages)}</div><h3>${esc(x.title)}</h3>${std.length ? `<p class="part-meta">성취기준 ${std.join(', ')}</p>` : ''}</div></div><nav class="spots no-print" aria-label="이 수업에서 바로 가기"></nav>` +
       (block
         ? `<div class="hours${x.hours.length === 1 ? ' one' : ''}">${x.hours.map(([t, s]) => `<div class="hour"><h5>${esc(t)}</h5><ol>${s.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>`).join('')}</div>${x.parts.map(p => `<section class="part" id="part-${p}"><h3>${esc(L[p].title)}</h3><p class="part-meta">${esc(L[p].pages)} · 생각하는 원리: ${esc(L[p].thinking)}</p>${body(p)}</section>`).join('')}<section class="part">${moreHtml(x.more)}${x.link ? `<h4>더 깊이 배우기 (인공지능 심화)</h4><div class="row">${x.link.map(k => `<button class="btn small" data-go="${k}">${esc(D.blocks[k].title)}</button>`).join('')}</div>` : ''}</section>`
         : `<div class="hours one"><div class="hour wide"><h5>50분 수업 흐름</h5><ol>${x.timeline.map(([m, d]) => `<li><b>${m}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></div>${body(id)}${moreHtml(x.more)}`);
@@ -154,12 +155,12 @@ def _run(code):
   };
   const item = (id, no, title, meta) => `<li><button data-go="${id}"><b>${no}</b><span>${esc(title)}<small>${esc(meta)}</small></span></button>${links(id)}</li>`;
   // D.course가 있는 과목(인공지능 수학)은 계획표에서 목차와 운영표를 만든다. 아직 자료가 없는 묶음은 누를 수 없게 둔다.
-  function courseTables({ plan, weeks }) {
+  function courseTables({ plan, weeks, projects = [] }) {
     const wait = (no, title, meta) => `<li><button disabled><b>${no}</b><span>${esc(title)}<small>${esc(meta)} · 준비 중</small></span></button></li>`;
     const find = k => plan.find(p => p.id === k);
     $('#weeks').innerHTML = '<tr><th>주</th><th>수업 (3시간)</th></tr>' + weeks.map((w, i) => `<tr><td>${i + 1}주</td><td>${w.map(([k, h]) => { const p = find(k); return p ? `<b>${p.no}</b> ${cell(D.blocks[k] && k, p.title)} <small>${h} · ${p.pages}</small>` : `<b>${esc(k)}</b> <small>${h}</small>`; }).join('<br>')}</td></tr>`).join('');
     const unit = u => `<h3>${u}단원</h3><ol>${plan.filter(p => p.no[0] === u).map(p => (D.blocks[p.id] ? item(p.id, p.no, p.title, `${p.time || '2시간'} · ${p.pages}`) : wait(p.no, p.title, `${p.time || '2시간'} · ${p.pages}`))).join('')}${testItem('am' + ('ⅠⅡⅢⅣⅤ'.indexOf(u) + 1))}</ol>`;
-    $('#toc').innerHTML = `<div>${['Ⅰ', 'Ⅱ', 'Ⅲ'].map(unit).join('')}</div><div>${['Ⅳ', 'Ⅴ'].map(unit).join('')}</div>`;
+    $('#toc').innerHTML = `<div>${['Ⅰ', 'Ⅱ', 'Ⅲ'].map(unit).join('')}</div><div>${['Ⅳ', 'Ⅴ'].map(unit).join('')}${projects.map(p => `<h3>${esc(p.title)}</h3><ol>${p.items.map(([k, no]) => item(k, no, D.blocks[k].title, `2시간 · 교과서 ${D.blocks[k].pages}`)).join('')}</ol>`).join('')}</div>`;
   }
   // 단원 마무리 시험(data-test*.js)이 있는 단원은 목차 끝에 붙인다. id는 u1(정보), am1(인공지능 수학)처럼 쓴다.
   const testItem = id => { const t = (window.UNIT_TESTS || {})[id]; return t ? `<li class="t-item"><b>마무리</b><span>${esc(t.title)}<small>${t.q.length}문항 · 약 ${t.minutes}분 · ${esc(t.book)}</small></span><div class="go"><a class="btn primary small" href="../info/test.html?id=${id}">시험 보기</a></div></li>` : ''; };
